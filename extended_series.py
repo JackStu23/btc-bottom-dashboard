@@ -5,12 +5,13 @@ import io
 import json
 import re
 import zipfile
+from xml.etree import ElementTree
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
 from html import unescape
 from html.parser import HTMLParser
 
-from market_series import daily_values, daily_window
+from market_series import daily_values, daily_window, utc_day
 
 BG_REPORTS = "https://bgeometrics.com/reports/daily"
 ETF_CSV = "https://21btc.cc/etf/flows.csv"
@@ -18,6 +19,11 @@ ETF = "https://farside.co.uk/bitcoin-etf-flow-all-data/"
 OI = "https://liqwall.com/open-interest/btc"
 COST = "https://btcbtfd.com/bitcoin-production-cost"
 FED_ODDS = "https://cdes.com/dashboards/fed-rates"
+BEA_RELEASES = "https://www.bea.gov/news/current-releases"
+BLS_CPI = "https://www.bls.gov/news.release/cpi.nr0.htm"
+NASDAQ = "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?range=3mo&interval=1d"
+TREASURY = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml"
+            "?data=daily_treasury_yield_curve&field_tdr_date_value=")
 FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv?id="
 FRED_SERIES = ("PCEPI", "PCEPILFE", "CPIAUCSL", "NASDAQCOM", "DGS10", "DFEDTARU")
 
@@ -199,9 +205,12 @@ def cost_reading(raw, close):
     return make_reading(day, label, 100 if ratio < 1 else 0, source, ratios)
 
 
+def page_text(raw):
+    return " ".join(unescape(re.sub(r"<[^>]+>", " ", raw.decode("utf-8", errors="replace"))).split())
+
+
 def fed_futures_reading(raw, today):
-    page = raw.decode("utf-8", errors="replace")
-    text = " ".join(unescape(re.sub(r"<[^>]+>", " ", page)).split())
+    text = page_text(raw)
     dated = re.search(r"30-Day Fed Funds futures\s*\(closes to ([A-Z][a-z]{2} \d{1,2}, \d{4}),", text)
     odds = re.search(r"Fed funds futures price a (\d{1,3})% chance of a (\d+) bp (hike|cut)", text)
     if not dated or not odds:
@@ -245,13 +254,11 @@ def macro_reading(rows, futures):
     pce, core, nasdaq, treasury = (series(code) for code in ("PCEPI", "PCEPILFE", "NASDAQCOM", "DGS10"))
     if not all((pce, core, nasdaq, treasury)):
         return None
-    inflation_day, day, rate_day = min(max(pce), max(core)), max(nasdaq), max(treasury)
+    inflation_day = min(max(pce), max(core))
     previous_year = inflation_day.replace(year=inflation_day.year - 1)
     if any(d not in values or values[d] <= 0 for values in (pce, core) for d in (inflation_day, previous_year)):
         return None
     total, underlying = ((values[inflation_day] / values[previous_year] - 1) * 100 for values in (pce, core))
-    equity_window = [d for d in nasdaq if day - timedelta(days=30) <= d <= day]
-    equity_change = (nasdaq[day] / nasdaq[min(equity_window)] - 1) * 100
     cpi = series("CPIAUCSL")
     cpi_label = ""
     if cpi:
@@ -267,14 +274,29 @@ def macro_reading(rows, futures):
                 cpi_label = f"CPI {cpi_mom:+.1f}% m/m ({day_cpi:%b %Y}) · "
     fed = series("DFEDTARU")
     fed_label = f"Fed target upper {fed[max(fed)]:.2f}% ({max(fed):%d %b}) · " if fed else ""
+    prior_month = (inflation_day - timedelta(days=1)).replace(day=1)
+    prior_year = prior_month.replace(year=prior_month.year - 1)
+    previous_core = (
+        (core[prior_month] / core[prior_year] - 1) * 100
+        if core.get(prior_year, 0) > 0 and prior_month in core else None
+    )
+    source = "FRED · BEA PCE, BLS CPI, Federal Reserve target rate, Nasdaq trend and U.S. Treasury yield"
+    return macro_summary(
+        inflation_day, total, underlying, previous_core, nasdaq, treasury,
+        cpi_label, fed_label, futures, source,
+    )
+
+
+def macro_summary(inflation_day, total, underlying, previous_core, nasdaq, treasury,
+                  cpi_label, fed_label, futures, source):
+    day, rate_day = max(nasdaq), max(treasury)
+    equity_window = [d for d in nasdaq if day - timedelta(days=30) <= d <= day]
+    equity_change = (nasdaq[day] / nasdaq[min(equity_window)] - 1) * 100
     odds_label = "Fed futures odds: Data Unavailable"
     points = None
     if futures:
         odds_day, probability, step, direction = futures
         odds_label = f"Fed futures: {probability}% {step} bp {direction} ({odds_day:%d %b})"
-        prior_month = (inflation_day - timedelta(days=1)).replace(day=1)
-        prior_year = prior_month.replace(year=prior_month.year - 1)
-        previous_core = (core[prior_month] / core[prior_year] - 1) * 100 if core.get(prior_year, 0) > 0 and prior_month in core else None
         cooling = previous_core is not None and underlying < previous_core
         if direction == "hike" and probability >= 75:
             points = 0
@@ -287,10 +309,70 @@ def macro_reading(rows, futures):
              f"Nasdaq {equity_change:+.1f}% (30d window) · "
              f"US10Y {treasury[rate_day]:.2f}% ({rate_day:%d %b}) · "
              f"{odds_label} · Tariffs: Data Unavailable")
-    source = "FRED · BEA PCE, BLS CPI, Federal Reserve target rate, Nasdaq trend and U.S. Treasury yield"
     if futures:
         source += " · CDES Fed-funds-futures estimate"
     return make_reading(day, label, points, source, nasdaq, "30 calendar days · Nasdaq trading closes")
+
+
+def macro_direct(download, today, fed_page, futures):
+    sources = ((BEA_RELEASES, "BEA releases"), (BLS_CPI, "BLS CPI"),
+               (NASDAQ, "Nasdaq via Yahoo"), (TREASURY + str(today.year), "U.S. Treasury"))
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        releases, cpi, quotes, yields = pool.map(lambda pair: download(*pair), sources)
+    path = re.search(rb'href="(/news/\d{4}/personal-income-and-outlays-[a-z]+-\d{4})"', releases)
+    if not path:
+        return None
+    bea = page_text(download("https://www.bea.gov" + path[1].decode("ascii"), "BEA PCE release"))
+    headline = re.search(r"From (?:the same month )?one year ago, the PCE price index for ([A-Z][a-z]+) (increased|decreased) ([\d.]+) percent", bea)
+    core_pattern = r"Excluding food and energy, the PCE price index (increased|decreased) ([\d.]+) percent from one year ago"
+    core = re.search(core_pattern, bea)
+    if not headline or not core:
+        return None
+
+    try:
+        inflation_day = datetime.strptime(headline[1] + " " + path[1][-4:].decode("ascii"), "%B %Y").date()
+        report = json.loads(quotes)["chart"]["result"][0]
+        treasury_data = ElementTree.fromstring(yields)
+        total = float(headline[3]) * (1 if headline[2] == "increased" else -1)
+        underlying = float(core[2]) * (1 if core[1] == "increased" else -1)
+    except (ValueError, KeyError, IndexError, TypeError, ElementTree.ParseError):
+        return None
+    quote = report["indicators"]["quote"][0]
+    nasdaq = daily_values(
+        zip(report["timestamp"], quote["close"]), lambda r: utc_day(r[0]), lambda r: r[1],
+    )
+    treasury = daily_values(
+        treasury_data.iterfind(".//{*}properties"),
+        lambda r: date.fromisoformat(r.findtext("{*}NEW_DATE")[:10]),
+        lambda r: r.findtext("{*}BC_10YEAR"),
+    )
+    nasdaq = {d: v for d, v in nasdaq.items() if d < today and v > 0}
+    treasury = {d: v for d, v in treasury.items() if d <= today}
+    if not nasdaq or not treasury:
+        return None
+
+    cpi_match = re.search(
+        r"CONSUMER PRICE INDEX - ([A-Z]+ \d{4}) The Consumer Price Index for All Urban Consumers \(CPI-U\) (increased|decreased) ([\d.]+) percent",
+        page_text(cpi),
+    )
+    cpi_label = ""
+    if cpi_match:
+        sign = "+" if cpi_match[2] == "increased" else "-"
+        cpi_label = f"CPI {sign}{cpi_match[3]}% m/m ({cpi_match[1].title()}) · "
+    target = re.search(r"Fed funds target ([\d.]+[–-][\d.]+%)", page_text(fed_page))
+    fed_label = f"Fed target {target[1]} · " if target else ""
+    previous_core = None
+    if futures and futures[1] >= 75 and futures[3] == "cut":
+        prior_month = inflation_day - timedelta(days=1)
+        prior_path = f"/news/{prior_month.year}/personal-income-and-outlays-{prior_month:%B}-{prior_month.year}".lower()
+        prior = re.search(core_pattern, page_text(download("https://www.bea.gov" + prior_path, "Prior BEA PCE release")))
+        if prior:
+            previous_core = float(prior[2]) * (1 if prior[1] == "increased" else -1)
+    source = "BEA release, BLS CPI, Nasdaq via Yahoo Finance, U.S. Treasury, Fed target via CDES"
+    return macro_summary(
+        inflation_day, total, underlying, previous_core, nasdaq, treasury,
+        cpi_label, fed_label, futures, source,
+    )
 
 
 def read_extended(today, download, close, metrics):
@@ -298,13 +380,15 @@ def read_extended(today, download, close, metrics):
     etf = etf_csv_reading(download(ETF_CSV, "Farside CSV via 21bitcoin"))
     if etf is None or (today - etf[0]).days > 5:
         etf = etf_reading(download(ETF, "Farside")) or etf
+    fed_page = download(FED_ODDS, "CDES Fed futures")
+    futures = fed_futures_reading(fed_page, today)
+    macro = macro_direct(download, today, fed_page, futures)
+    if macro is None:
+        macro = macro_reading(fred_rows(download, today), futures)
     result.update({
         "U.S. Spot Bitcoin ETF Flows": etf,
         "Futures Open Interest": oi_reading(download(OI, "Liqwall")),
         "Est. Production Cost & Ratio": cost_reading(download(COST, "BTCBTFD"), close),
-        "Rates, Inflation & Risk Assets": macro_reading(
-            fred_rows(download, today),
-            fed_futures_reading(download(FED_ODDS, "CDES Fed futures"), today),
-        ),
+        "Rates, Inflation & Risk Assets": macro,
     })
     return result

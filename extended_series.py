@@ -6,6 +6,7 @@ import json
 import re
 import zipfile
 from datetime import date, datetime, timedelta
+from html import unescape
 from html.parser import HTMLParser
 
 from market_series import daily_values, daily_window
@@ -14,6 +15,7 @@ BG_REPORTS = "https://bgeometrics.com/reports/daily"
 ETF = "https://farside.co.uk/bitcoin-etf-flow-all-data/"
 OI = "https://liqwall.com/open-interest/btc"
 COST = "https://btcbtfd.com/bitcoin-production-cost"
+FED_ODDS = "https://cdes.com/dashboards/fed-rates"
 MACRO = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCEPI,PCEPILFE,CPIAUCSL,NASDAQCOM,DGS10,DFEDTARU&cosd="
 
 
@@ -185,7 +187,24 @@ def cost_reading(raw, close):
     return make_reading(day, label, 100 if ratio < 1 else 0, source, ratios)
 
 
-def macro_reading(raw):
+def fed_futures_reading(raw, today):
+    page = raw.decode("utf-8", errors="replace")
+    text = " ".join(unescape(re.sub(r"<[^>]+>", " ", page)).split())
+    dated = re.search(r"30-Day Fed Funds futures\s*\(closes to ([A-Z][a-z]{2} \d{1,2}, \d{4}),", text)
+    odds = re.search(r"Fed funds futures price a (\d{1,3})% chance of a (\d+) bp (hike|cut)", text)
+    if not dated or not odds:
+        return None
+    try:
+        day = datetime.strptime(dated[1], "%b %d, %Y").date()
+    except ValueError:
+        return None
+    probability, step, direction = int(odds[1]), int(odds[2]), odds[3]
+    if not 0 <= (today - day).days <= 5 or not 0 <= probability <= 100:
+        return None
+    return day, probability, step, direction
+
+
+def macro_reading(raw, futures):
     try:
         with zipfile.ZipFile(io.BytesIO(raw)) as archive:
             rows = [row for name in archive.namelist() if name.endswith(".csv")
@@ -221,13 +240,30 @@ def macro_reading(raw):
                 cpi_label = f"CPI {cpi_mom:+.1f}% m/m ({day_cpi:%b %Y}) · "
     fed = series("DFEDTARU")
     fed_label = f"Fed target upper {fed[max(fed)]:.2f}% ({max(fed):%d %b}) · " if fed else ""
+    odds_label = "Fed futures odds: Data Unavailable"
+    points = None
+    if futures:
+        odds_day, probability, step, direction = futures
+        odds_label = f"Fed futures: {probability}% {step} bp {direction} ({odds_day:%d %b})"
+        prior_month = (inflation_day - timedelta(days=1)).replace(day=1)
+        prior_year = prior_month.replace(year=prior_month.year - 1)
+        previous_core = (core[prior_month] / core[prior_year] - 1) * 100 if core.get(prior_year, 0) > 0 and prior_month in core else None
+        cooling = previous_core is not None and underlying < previous_core
+        if direction == "hike" and probability >= 75:
+            points = 0
+        elif direction == "cut" and probability >= 75 and cooling and equity_change >= 0:
+            points = 100
+        elif direction == "cut" and probability >= 50:
+            points = 50
     label = (f"PCE {total:.1f}% / core {underlying:.1f}% y/y ({inflation_day:%b %Y}) · "
              f"{cpi_label}{fed_label}"
              f"Nasdaq {equity_change:+.1f}% (30d window) · "
              f"US10Y {treasury[rate_day]:.2f}% ({rate_day:%d %b}) · "
-             "Fed odds / tariffs: Data Unavailable")
+             f"{odds_label} · Tariffs: Data Unavailable")
     source = "FRED · BEA PCE, BLS CPI, Federal Reserve target rate, Nasdaq trend and U.S. Treasury yield"
-    return make_reading(day, label, None, source, nasdaq, "30 calendar days · Nasdaq trading closes")
+    if futures:
+        source += " · CDES Fed-funds-futures estimate"
+    return make_reading(day, label, points, source, nasdaq, "30 calendar days · Nasdaq trading closes")
 
 
 def read_extended(today, download, close, metrics):
@@ -238,6 +274,7 @@ def read_extended(today, download, close, metrics):
         "Est. Production Cost & Ratio": cost_reading(download(COST, "BTCBTFD"), close),
         "Rates, Inflation & Risk Assets": macro_reading(
             download(MACRO + str(today.replace(day=1) - timedelta(days=470)), "FRED"),
+            fed_futures_reading(download(FED_ODDS, "CDES Fed futures"), today),
         ),
     })
     return result

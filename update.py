@@ -266,7 +266,14 @@ def main():
     data["meta"]["time_utc"] = time_str
 
     b = data["scores"]["buckets"]
-    data["scores"]["live_range"] = score_range(data["metrics"], b, points, now_utc)
+    scores = data["scores"]
+    previous = scores.get("live_range", {})
+    live = score_range(data["metrics"], b, points, now_utc)
+    if live["covered"] == live["total"]:
+        live["phase_label"] = get_phase(live["lower"])
+        comparable = previous.get("covered") == live["total"] and previous.get("phase_label")
+        live["delta_vs_prior"] = round(live["lower"] - previous["lower"], 2) if comparable else None
+    scores["live_range"] = live
     for k in ("b1", "b2", "b3", "b4", "b5"):
         b[k]["weighted"] = round(float(b[k]["score"]) * float(b[k]["weight"]), 2)
 

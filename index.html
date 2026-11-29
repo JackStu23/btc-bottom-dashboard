@@ -358,13 +358,18 @@
 
         const live = d.scores.live_range;
         if (live) {
+          const complete = live.covered === live.total;
           const range = `${live.lower.toFixed(2)}–${live.upper.toFixed(2)} / 100`;
-          document.getElementById("score-title").textContent = "LIVE COMPOSITE SCORE RANGE";
-          document.getElementById("composite-val").textContent = live.covered ? range : "Data Unavailable";
-          document.getElementById("phase-val").textContent =
-            `${live.covered}/${live.total} indicators scored · Previous audit: ${comp.toFixed(2)} / 100`;
-          document.getElementById("score-coverage").textContent = "Unscored indicators retain their original weights in the range.";
-          document.getElementById("score-coverage").title = `Unscored: ${live.missing.join(", ")}`;
+          document.getElementById("score-title").textContent = complete ? "LIVE COMPOSITE SCORE" : "LIVE COMPOSITE SCORE RANGE";
+          const score = complete ? `${live.lower.toFixed(2)} / 100` : range;
+          document.getElementById("composite-val").textContent = live.covered ? score : "Data Unavailable";
+          document.getElementById("phase-val").textContent = complete ? live.phase_label
+            : `${live.covered}/${live.total} indicators scored · Previous audit: ${comp.toFixed(2)} / 100`;
+          const delta = live.delta_vs_prior;
+          document.getElementById("score-coverage").textContent = complete
+            ? `${live.covered}/${live.total} indicators scored · Prior-run change: ${delta == null ? "Data Unavailable" : `${delta > 0 ? "+" : ""}${delta.toFixed(2)}`}`
+            : "Unscored indicators retain their original weights in the range.";
+          if (!complete) document.getElementById("score-coverage").title = `Unscored: ${live.missing.join(", ")}`;
           document.getElementById("gauge-needle").parentElement.style.display = "none";
         }
 

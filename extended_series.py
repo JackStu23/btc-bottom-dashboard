@@ -5,6 +5,7 @@ import io
 import json
 import re
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
 from html import unescape
 from html.parser import HTMLParser
@@ -12,11 +13,13 @@ from html.parser import HTMLParser
 from market_series import daily_values, daily_window
 
 BG_REPORTS = "https://bgeometrics.com/reports/daily"
+ETF_CSV = "https://21btc.cc/etf/flows.csv"
 ETF = "https://farside.co.uk/bitcoin-etf-flow-all-data/"
 OI = "https://liqwall.com/open-interest/btc"
 COST = "https://btcbtfd.com/bitcoin-production-cost"
 FED_ODDS = "https://cdes.com/dashboards/fed-rates"
-MACRO = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCEPI,PCEPILFE,CPIAUCSL,NASDAQCOM,DGS10,DFEDTARU&cosd="
+FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv?id="
+FRED_SERIES = ("PCEPI", "PCEPILFE", "CPIAUCSL", "NASDAQCOM", "DGS10", "DFEDTARU")
 
 
 class TableRows(HTMLParser):
@@ -116,6 +119,12 @@ def sopr_readings(today, download, metrics):
     return output
 
 
+def etf_csv_reading(raw):
+    rows = csv.DictReader(io.StringIO(raw.decode("utf-8-sig", errors="replace")))
+    values = daily_values(rows, lambda r: date.fromisoformat(r["date"]), lambda r: r["total"])
+    return etf_summary(values, "Farside Investors · published 21bitcoin CSV")
+
+
 def etf_reading(raw):
     rows = table_rows(raw, "etf")
     final_rows = [row for row in rows if len(row) >= 3 and not any("pending" in x.lower() for x in row)]
@@ -125,6 +134,10 @@ def etf_reading(raw):
         return "-" + cell[1:-1] if cell.startswith("(") and cell.endswith(")") else cell
 
     values = daily_values(final_rows, lambda r: datetime.strptime(r[0], "%d %b %Y").date(), amount)
+    return etf_summary(values, "Farside Investors (U.S. spot ETF net flows)")
+
+
+def etf_summary(values, source):
     if not values:
         return None
     day = max(values)
@@ -136,7 +149,6 @@ def etf_reading(raw):
     label = (f"{dollars(values[day], 0, 'M')} 1d · {dollars(week / 1000, 3, 'B')} 7d · "
              f"{dollars(month / 1000, 3, 'B')} MTD")
     points = 100 if week >= 0 else 0
-    source = "Farside Investors (U.S. spot ETF net flows)"
     return make_reading(day, label, points, source, values, "30 calendar days · reported sessions")
 
 
@@ -204,16 +216,31 @@ def fed_futures_reading(raw, today):
     return day, probability, step, direction
 
 
-def macro_reading(raw, futures):
+def fred_rows(download, today):
+    def fetch_series(code):
+        raw = download(FRED + code, "FRED " + code)
+        reader = csv.DictReader(io.StringIO(raw.decode("utf-8-sig", errors="replace")))
+        return list(reader) if code in (reader.fieldnames or []) else []
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        rows = {code: data for code, data in zip(FRED_SERIES, pool.map(fetch_series, FRED_SERIES))}
+    if all(rows[code] for code in ("PCEPI", "PCEPILFE", "NASDAQCOM", "DGS10")):
+        return rows
+
+    since = today.replace(day=1) - timedelta(days=470)
+    raw = download(FRED + ",".join(FRED_SERIES) + f"&cosd={since}", "FRED archive")
     try:
         with zipfile.ZipFile(io.BytesIO(raw)) as archive:
-            rows = [row for name in archive.namelist() if name.endswith(".csv")
-                    for row in csv.DictReader(io.StringIO(archive.read(name).decode("utf-8-sig")))]
+            fallback = [row for name in archive.namelist() if name.endswith(".csv")
+                        for row in csv.DictReader(io.StringIO(archive.read(name).decode("utf-8-sig")))]
     except (zipfile.BadZipFile, UnicodeDecodeError):
-        return None
+        fallback = []
+    return {code: data or fallback for code, data in rows.items()}
 
+
+def macro_reading(rows, futures):
     def series(code):
-        return daily_values(rows, lambda r: date.fromisoformat(r["observation_date"]), lambda r: r[code])
+        return daily_values(rows.get(code), lambda r: date.fromisoformat(r["observation_date"]), lambda r: r[code])
 
     pce, core, nasdaq, treasury = (series(code) for code in ("PCEPI", "PCEPILFE", "NASDAQCOM", "DGS10"))
     if not all((pce, core, nasdaq, treasury)):
@@ -268,12 +295,15 @@ def macro_reading(raw, futures):
 
 def read_extended(today, download, close, metrics):
     result = sopr_readings(today, download, metrics)
+    etf = etf_csv_reading(download(ETF_CSV, "Farside CSV via 21bitcoin"))
+    if etf is None or (today - etf[0]).days > 5:
+        etf = etf_reading(download(ETF, "Farside")) or etf
     result.update({
-        "U.S. Spot Bitcoin ETF Flows": etf_reading(download(ETF, "Farside")),
+        "U.S. Spot Bitcoin ETF Flows": etf,
         "Futures Open Interest": oi_reading(download(OI, "Liqwall")),
         "Est. Production Cost & Ratio": cost_reading(download(COST, "BTCBTFD"), close),
         "Rates, Inflation & Risk Assets": macro_reading(
-            download(MACRO + str(today.replace(day=1) - timedelta(days=470)), "FRED"),
+            fred_rows(download, today),
             fed_futures_reading(download(FED_ODDS, "CDES Fed futures"), today),
         ),
     })

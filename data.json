@@ -1,10 +1,20 @@
 {
   "meta": {
     "date": "29 November 2026",
-    "time_utc": "07:18 UTC",
-    "spot_price": "$59,484.00",
-    "monthly_change": "-24.25%",
-    "score_delta_vs_prior": "Data Unavailable"
+    "time_utc": "09:29 UTC",
+    "spot_price": "$58,772.00",
+    "monthly_change": "-24.57%",
+    "score_delta_vs_prior": "Data Unavailable",
+    "freshness": {
+      "spot_price": {
+        "as_of": "2026-11-29T09:26:59+00:00",
+        "status": "current"
+      },
+      "monthly_change": {
+        "as_of": "2026-11-29T09:26:59+00:00",
+        "status": "current"
+      }
+    }
   },
   "scores": {
     "composite": 54.58,
@@ -137,9 +147,13 @@
       "name": "Crypto Fear & Greed Index",
       "trend": "down",
       "color": "green",
-      "value": "11 (29 Nov)",
+      "value": "11",
       "threshold": "10–20",
-      "status": "Triggered"
+      "status": "Triggered",
+      "freshness": {
+        "as_of": "2026-11-29T00:00:00+00:00",
+        "status": "current"
+      }
     },
     {
       "bucket": 3,

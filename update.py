@@ -153,23 +153,36 @@ def apply_extended_metric(metric, reading, today):
 
 
 def score_range(metrics, buckets, points, now):
-    lower = 0.0
-    unknown = 0.0
+    breakdown = {}
     missing = []
     for index in range(1, len(buckets) + 1):
-        bucket = buckets[f"b{index}"]
+        key = f"b{index}"
         names = [metric["name"] for metric in metrics if metric["bucket"] == index]
-        weight = bucket["weight"] / len(names)
-        for name in names:
-            if name in points:
-                lower += weight * points[name]
-            else:
-                unknown += weight * 100
-                missing.append(name)
+        available = [points[name] for name in names if name in points]
+        absent = [name for name in names if name not in points]
+        missing.extend(absent)
+        breakdown[key] = {
+            "lower": sum(available) / len(names),
+            "upper": (sum(available) + 100 * len(absent)) / len(names),
+        }
+
+    def weighted_range(keys):
+        total_weight = sum(buckets[key]["weight"] for key in keys)
+        return {
+            bound: round(sum(breakdown[key][bound] * buckets[key]["weight"] for key in keys) / total_weight, 2)
+            for bound in ("lower", "upper")
+        }
+
+    keys = list(breakdown)
     return {
         "as_of": now.isoformat(timespec="seconds"),
-        "lower": round(lower, 2),
-        "upper": round(lower + unknown, 2),
+        **weighted_range(keys),
+        "internal": weighted_range(keys[:3]),
+        "external": weighted_range(keys[3:]),
+        "buckets": {
+            key: {bound: round(value, 2) for bound, value in bounds.items()}
+            for key, bounds in breakdown.items()
+        },
         "covered": len(metrics) - len(missing),
         "total": len(metrics),
         "missing": missing,

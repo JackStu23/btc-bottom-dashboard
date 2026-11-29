@@ -1,17 +1,17 @@
 {
   "meta": {
     "date": "29 November 2026",
-    "time_utc": "09:49 UTC",
-    "spot_price": "$58,496.00",
-    "monthly_change": "-24.92%",
+    "time_utc": "09:53 UTC",
+    "spot_price": "$58,533.00",
+    "monthly_change": "-24.88%",
     "score_delta_vs_prior": "Data Unavailable",
     "freshness": {
       "spot_price": {
-        "as_of": "2026-11-29T09:48:55+00:00",
+        "as_of": "2026-11-29T09:51:58+00:00",
         "status": "current"
       },
       "monthly_change": {
-        "as_of": "2026-11-29T09:48:55+00:00",
+        "as_of": "2026-11-29T09:51:58+00:00",
         "status": "current"
       }
     }
@@ -56,14 +56,14 @@
       }
     },
     "live_range": {
-      "as_of": "2026-11-29T09:49:59+00:00",
+      "as_of": "2026-11-29T09:53:15+00:00",
       "lower": 35.0,
-      "upper": 50.0,
-      "covered": 14,
+      "upper": 35.0,
+      "covered": 15,
       "total": 15,
-      "missing": [
-        "Rates, Inflation & Risk Assets"
-      ]
+      "missing": [],
+      "phase_label": "Mid-Stage Bear / Distribution",
+      "delta_vs_prior": null
     }
   },
   "floors": {
@@ -935,12 +935,65 @@
       "name": "Rates, Inflation & Risk Assets",
       "trend": "up",
       "color": "red",
-      "value": "PCE 3.8% / Hike >97%",
+      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · Fed target 3.75–4.00% · Nasdaq -9.1% (30d window) · US10Y 4.94% (27 Nov) · Fed futures: 99% 25 bp hike (27 Nov) · Tariffs: Data Unavailable",
       "threshold": "Pivot",
-      "status": "Severe Headwind",
+      "status": "Threshold Not Met",
       "freshness": {
-        "as_of": null,
-        "status": "stale"
+        "as_of": "2026-11-27T00:00:00+00:00",
+        "status": "current"
+      },
+      "source": "BEA release, BLS CPI, Nasdaq via Yahoo Finance, U.S. Treasury, Fed target via CDES · CDES Fed-funds-futures estimate",
+      "trend_series": {
+        "as_of": "2026-11-27T00:00:00+00:00",
+        "values": [
+          26549.849609375,
+          26184.720703125,
+          25437.0,
+          25164.310546875,
+          25372.009765625,
+          25736.509765625,
+          24315.0,
+          24579.4296875,
+          25253.140625,
+          25065.869140625,
+          25466.189453125,
+          25366.08984375,
+          25136.26953125,
+          24509.759765625,
+          24328.380859375,
+          24429.880859375,
+          23879.19921875,
+          22617.73046875,
+          24089.560546875,
+          23733.5390625,
+          23585.80078125,
+          24129.5
+        ],
+        "positions": [
+          0.0,
+          0.033333333333333326,
+          0.06666666666666665,
+          0.16666666666666663,
+          0.19999999999999996,
+          0.23333333333333328,
+          0.2666666666666667,
+          0.30000000000000004,
+          0.4,
+          0.43333333333333335,
+          0.4666666666666667,
+          0.5,
+          0.5333333333333333,
+          0.6333333333333333,
+          0.6666666666666667,
+          0.7,
+          0.7333333333333334,
+          0.7666666666666666,
+          0.8666666666666667,
+          0.9,
+          0.9333333333333333,
+          1.0
+        ],
+        "period": "30 calendar days · Nasdaq trading closes"
       }
     }
   ],

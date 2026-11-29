@@ -306,13 +306,20 @@
       navigator.clipboard.writeText(txt);
     }
 
+    function sourceLabel(freshness) {
+      if (!freshness || freshness.status === "unavailable") return "";
+      const stamp = freshness.as_of;
+      const date = stamp ? stamp.replace("T", " ").slice(0, 16) + " UTC" : "source date unknown";
+      return ` · ${freshness.status === "stale" ? "Stale · " : ""}${date}`;
+    }
+
     fetch("./data.json")
       .then(r => r.json())
       .then(d => {
         document.getElementById("hdr-sub").textContent = `Live Market Audit — ${d.meta.date} (${d.meta.time_utc})`;
-        document.getElementById("hdr-spot").textContent = `Spot: ${d.meta.spot_price}`;
-        document.getElementById("hdr-chg").textContent = `(${d.meta.monthly_change} monthly)`;
-        document.getElementById("meta-hint").textContent = `Updated: ${d.meta.date} · ${d.meta.time_utc}`;
+        document.getElementById("hdr-spot").textContent = `Spot: ${d.meta.spot_price}${sourceLabel(d.meta.freshness?.spot_price)}`;
+        document.getElementById("hdr-chg").textContent = `(${d.meta.monthly_change} monthly)${sourceLabel(d.meta.freshness?.monthly_change)}`;
+        document.getElementById("meta-hint").textContent = `Last update attempt: ${d.meta.date} · ${d.meta.time_utc}`;
 
         const comp = Number(d.scores.composite);
         document.getElementById("composite-val").textContent = `${comp.toFixed(2)} / 100`;
@@ -356,10 +363,11 @@
             tr.innerHTML = `
               <td>${m.name}</td>
               <td>${sparklineSVG(m.trend, m.color)}</td>
-              <td>${m.value}</td>
+              <td></td>
               <td>${m.threshold}</td>
               <td><span class="pill pill-${m.color}">${m.status}</span></td>
             `;
+            tr.cells[2].textContent = m.value + sourceLabel(m.freshness);
             tbody.appendChild(tr);
           });
         });

@@ -231,7 +231,7 @@
         <div class="floors-box">
           <div class="sec-title">PRICE FLOORS</div>
           <div class="floor-line f-green" id="floor-struct">Structural Floor: —</div>
-          <div class="floor-line f-red" id="floor-tail">Tail-Risk Flush: —</div>
+          <div class="floor-line f-red" id="floor-tail">Tail-Risk Model Reference: —</div>
         </div>
       </div>
 
@@ -372,7 +372,9 @@
         document.getElementById("ext-bar").style.width = `${Math.max(0, Math.min(100, extVal))}%`;
 
         document.getElementById("floor-struct").textContent = `Structural Floor: ${d.floors.structural} (${d.floors.structural_basis})`;
-        document.getElementById("floor-tail").textContent = `Tail-Risk Flush: ${d.floors.tail_risk} (${d.floors.tail_risk_basis})`;
+        const tail = document.getElementById("floor-tail");
+        tail.textContent = `Tail-Risk Model Reference: ${d.floors.tail_risk} (${d.floors.tail_risk_basis})`;
+        tail.title = "Dated downside model level from the previous audit.";
 
         const tbody = document.getElementById("metrics-body");
         tbody.innerHTML = "";

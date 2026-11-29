@@ -205,7 +205,7 @@
 
     <div class="grid-main">
       <div>
-        <div class="sec-title">COMPOSITE SCORE</div>
+        <div class="sec-title" id="score-title">COMPOSITE SCORE</div>
         <div class="gauge-wrap">
           <svg width="240" height="130" viewBox="0 0 240 130">
             <path d="M 25 115 A 95 95 0 0 1 215 115" fill="none" stroke="#DDD9CE" stroke-width="16" />
@@ -215,6 +215,7 @@
           </svg>
           <div class="score-num" id="composite-val">— / 100</div>
           <div class="phase-lbl" id="phase-val">—</div>
+          <div class="phase-lbl" id="score-coverage"></div>
         </div>
 
         <div class="bar-block">
@@ -350,12 +351,24 @@
         const offset = totalArc * (1 - Math.max(0, Math.min(100, comp)) / 100);
         document.getElementById("gauge-arc").setAttribute("stroke-dashoffset", offset.toFixed(1));
 
+        const live = d.scores.live_range;
+        if (live) {
+          const range = `${live.lower.toFixed(2)}–${live.upper.toFixed(2)} / 100`;
+          document.getElementById("score-title").textContent = "LIVE COMPOSITE SCORE RANGE";
+          document.getElementById("composite-val").textContent = live.covered ? range : "Data Unavailable";
+          document.getElementById("phase-val").textContent =
+            `${live.covered}/${live.total} indicators scored · Previous audit: ${comp.toFixed(2)} / 100`;
+          document.getElementById("score-coverage").textContent = "Unscored indicators retain their original weights in the range.";
+          document.getElementById("score-coverage").title = `Unscored: ${live.missing.join(", ")}`;
+          document.getElementById("gauge-needle").parentElement.style.display = "none";
+        }
+
         const intVal = Number(d.scores.internal);
         const extVal = Number(d.scores.external);
-        document.getElementById("int-lbl").textContent = `Internal Exhaustion: ${intVal.toFixed(2)} / 100 (${d.scores.internal_label})`;
+        document.getElementById("int-lbl").textContent = `${live ? "Previous audit · " : ""}Internal Exhaustion: ${intVal.toFixed(2)} / 100 (${d.scores.internal_label})`;
         document.getElementById("int-bar").style.width = `${Math.max(0, Math.min(100, intVal))}%`;
 
-        document.getElementById("ext-lbl").textContent = `External Liquidity & Macro: ${extVal.toFixed(2)} / 100 (${d.scores.external_label})`;
+        document.getElementById("ext-lbl").textContent = `${live ? "Previous audit · " : ""}External Liquidity & Macro: ${extVal.toFixed(2)} / 100 (${d.scores.external_label})`;
         document.getElementById("ext-bar").style.width = `${Math.max(0, Math.min(100, extVal))}%`;
 
         document.getElementById("floor-struct").textContent = `Structural Floor: ${d.floors.structural} (${d.floors.structural_basis})`;
@@ -369,7 +382,7 @@
           const b = d.scores.buckets[k];
           const trB = document.createElement("tr");
           trB.className = "bucket-row";
-          trB.innerHTML = `<td colspan="5">Bucket ${bNum} — ${b.name} (${Math.round(b.weight * 100)}%) · Score: ${Number(b.score).toFixed(2)}</td>`;
+          trB.innerHTML = `<td colspan="5">Bucket ${bNum} — ${b.name} (${Math.round(b.weight * 100)}%) · ${live ? "Previous audit score" : "Score"}: ${Number(b.score).toFixed(2)}</td>`;
           tbody.appendChild(trB);
 
           d.metrics.filter(m => m.bucket === bNum).forEach(m => {
@@ -384,7 +397,9 @@
             if (m.trend_series?.as_of) {
               tr.cells[1].title = `Series through ${m.trend_series.as_of.slice(0, 10)} UTC`;
             }
-            tr.cells[2].textContent = m.value + sourceLabel(m.freshness);
+            const historical = live && live.missing.includes(m.name) && !m.freshness;
+            tr.cells[2].textContent = m.value + (historical ? " · Previous audit" : sourceLabel(m.freshness));
+            if (m.source) tr.cells[2].title = m.source;
             tbody.appendChild(tr);
           });
         });
@@ -397,8 +412,8 @@
 
         const b1 = d.scores.buckets.b1, b2 = d.scores.buckets.b2, b3 = d.scores.buckets.b3, b4 = d.scores.buckets.b4, b5 = d.scores.buckets.b5;
         document.getElementById("audit-view").innerHTML = `
-          <h2>Live Market Audit — ${d.meta.date} (${d.meta.time_utc})</h2>
-          <p>Bitcoin is trading at <strong>${d.meta.spot_price}</strong> (${d.meta.monthly_change} monthly). The Composite Bottom Score stands at <strong>${comp.toFixed(2)} / 100</strong> (<strong>${d.scores.phase_label}</strong>), reflecting a divergence between Internal Crypto Exhaustion (<strong>${intVal.toFixed(2)} / 100</strong>) and External Liquidity &amp; Macro (<strong>${extVal.toFixed(2)} / 100</strong>).</p>
+          <h2>${live ? "Previous Full Audit" : `Live Market Audit — ${d.meta.date} (${d.meta.time_utc})`}</h2>
+          <p>${live ? "The previous audit recorded a Composite Bottom Score of" : `Bitcoin is trading at <strong>${d.meta.spot_price}</strong> (${d.meta.monthly_change} monthly). The Composite Bottom Score stands at`} <strong>${comp.toFixed(2)} / 100</strong> (<strong>${d.scores.phase_label}</strong>), reflecting a divergence between Internal Crypto Exhaustion (<strong>${intVal.toFixed(2)} / 100</strong>) and External Liquidity &amp; Macro (<strong>${extVal.toFixed(2)} / 100</strong>).</p>
           <h3>1. Key Daily Shifts &amp; Data Freshness</h3>
           <ul>
             <li><strong>Spot &amp; Technicals (${d.audit.tech_date}):</strong> ${d.audit.spot_and_tech}</li>

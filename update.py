@@ -4,7 +4,14 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from market_series import daily_window, metric_signal, read_series
+
 DATA_PATH = Path("data.json")
+SIGNALS = {
+    100: ("Triggered", "green"),
+    50: ("Near Trigger", "ochre"),
+    0: ("Threshold Not Met", "red"),
+}
 
 
 def fetch_json(url: str):
@@ -13,15 +20,15 @@ def fetch_json(url: str):
         return json.loads(resp.read().decode("utf-8"))
 
 
-def fetch_source(url, name):
+def fetch_source(url, name, expected_type=dict):
     try:
         payload = fetch_json(url)
-        if not isinstance(payload, dict):
-            raise ValueError("expected a JSON object")
+        if not isinstance(payload, expected_type):
+            raise ValueError(f"expected JSON {expected_type.__name__}")
         return payload
     except (OSError, ValueError) as error:
         print(f"{name}: {error}")
-        return {}
+        return expected_type()
 
 
 def usd_value(values):
@@ -77,6 +84,57 @@ def fear_greed_history(readings, latest):
     return None
 
 
+def apply_daily_metric(metric, values, source, today):
+    latest = max((day for day in values if day <= today), default=None)
+    freshness = metric.setdefault("freshness", {})
+    if latest is None or (today - latest).days > 3:
+        track_value(metric, "value", freshness, None, None)
+        return None
+
+    value = values[latest]
+    dates = daily_window(latest, 31)
+    has_history = all(day in values for day in dates)
+    change = (value / values[dates[0]] - 1) * 100 if has_history and values[dates[0]] > 0 else None
+    label, points = metric_signal(metric["name"], value, change)
+    as_of = datetime.combine(latest, datetime.min.time(), timezone.utc)
+    if not track_value(metric, "value", freshness, label, as_of):
+        return None
+
+    metric["source"] = source
+    if has_history:
+        metric["trend_series"] = {"as_of": freshness["as_of"], "values": [values[day] for day in dates]}
+    if points is None:
+        metric.update(status="Data Unavailable", color="grey")
+    else:
+        status, color = SIGNALS[points]
+        metric.update(status=status, color=color)
+    return points
+
+
+def score_range(metrics, buckets, points, now):
+    lower = 0.0
+    unknown = 0.0
+    missing = []
+    for index in range(1, len(buckets) + 1):
+        bucket = buckets[f"b{index}"]
+        names = [metric["name"] for metric in metrics if metric["bucket"] == index]
+        weight = bucket["weight"] / len(names)
+        for name in names:
+            if name in points:
+                lower += weight * points[name]
+            else:
+                unknown += weight * 100
+                missing.append(name)
+    return {
+        "as_of": now.isoformat(timespec="seconds"),
+        "lower": round(lower, 2),
+        "upper": round(lower + unknown, 2),
+        "covered": len(metrics) - len(missing),
+        "total": len(metrics),
+        "missing": missing,
+    }
+
+
 def get_phase(score: float) -> str:
     if score >= 80:
         return "Confirmed Generational Bottom / Accumulation"
@@ -125,11 +183,14 @@ def main():
         fng_as_of = datetime.fromtimestamp(int(reading["timestamp"]), timezone.utc)
         if not 0 <= latest_fng <= 100:
             raise ValueError("index outside 0–100")
+        if not 0 <= (now_utc.date() - fng_as_of.date()).days <= 3:
+            raise ValueError("index observation outside current data window")
     except (KeyError, TypeError, ValueError, OSError, OverflowError) as error:
         print(f"Alternative.me: no usable dated reading ({error})")
         latest_fng = None
         fng_as_of = None
 
+    points = {}
     for metric in data["metrics"]:
         if metric["name"] == "Crypto Fear & Greed Index":
             applied = track_value(
@@ -137,16 +198,29 @@ def main():
                 str(latest_fng) if latest_fng is not None else None, fng_as_of,
             )
             if applied:
-                metric["status"] = "Triggered" if latest_fng <= 20 else "Near Trigger"
-                metric["color"] = "green" if latest_fng <= 20 else "ochre"
+                metric["source"] = "Alternative.me"
+                fear_points = 100 if latest_fng <= 20 else 50 if latest_fng <= 25 else 0
+                points[metric["name"]] = fear_points
+                status, color = SIGNALS[fear_points]
+                metric.update(status=status, color=color)
                 history = fear_greed_history(readings, fng_as_of)
                 if history is not None:
                     metric["trend_series"] = history
+
+    daily_series = read_series(now_utc.date(), fetch_source)
+    for metric in data["metrics"]:
+        name = metric["name"]
+        if name in daily_series:
+            values, source = daily_series[name]
+            result = apply_daily_metric(metric, values, source, now_utc.date())
+            if result is not None:
+                points[name] = result
 
     data["meta"]["date"] = date_str
     data["meta"]["time_utc"] = time_str
 
     b = data["scores"]["buckets"]
+    data["scores"]["live_range"] = score_range(data["metrics"], b, points, now_utc)
     for k in ("b1", "b2", "b3", "b4", "b5"):
         b[k]["weighted"] = round(float(b[k]["score"]) * float(b[k]["weight"]), 2)
 

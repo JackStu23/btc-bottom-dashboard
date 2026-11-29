@@ -1,0 +1,103 @@
+"""Daily observations for the BTC bottom dashboard's public sources."""
+
+from datetime import date, datetime, timedelta, timezone
+from math import isfinite
+from statistics import mean
+
+COIN_METRICS = "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics"
+KRAKEN = "https://api.kraken.com/0/public/OHLC?pair=XBTUSD&interval=1440"
+HASH_RATE = "https://api.blockchain.info/charts/hash-rate?timespan=100days&format=json&sampled=false"
+STABLECOINS = "https://stablecoins.llama.fi/stablecoincharts/all"
+CYCLE_HIGH = date(2025, 10, 6)
+
+
+def utc_day(timestamp):
+    return datetime.fromtimestamp(int(timestamp), timezone.utc).date()
+
+
+def daily_values(rows, get_day, get_value):
+    values = {}
+    for row in rows or []:
+        try:
+            day, value = get_day(row), float(get_value(row))
+        except (KeyError, TypeError, ValueError, IndexError, OSError, OverflowError):
+            continue
+        if isfinite(value):
+            values[day] = value
+    return values
+
+
+def daily_window(latest, count):
+    return [latest - timedelta(days=offset) for offset in range(count - 1, -1, -1)]
+
+
+def rolling_ratio(values, numerator_days, denominator_days):
+    result = {}
+    for day in values:
+        dates = daily_window(day, denominator_days)
+        if all(d in values for d in dates):
+            denominator = mean(values[d] for d in dates)
+            if denominator > 0:
+                result[day] = mean(values[d] for d in dates[-numerator_days:]) / denominator
+    return result
+
+
+def read_series(today, fetch):
+    issuance = fetch(
+        f"{COIN_METRICS}?assets=btc&page_size=500&start_time={today - timedelta(days=410)}&metrics=IssTotUSD",
+        "Coin Metrics issuance",
+    )
+    issuance_daily = daily_values(
+        issuance.get("data", []), lambda row: date.fromisoformat(row["time"][:10]),
+        lambda row: row["IssTotUSD"],
+    )
+    hash_rate = fetch(HASH_RATE, "Blockchain.com").get("values", [])
+    hash_daily = daily_values(hash_rate, lambda row: utc_day(row["x"]), lambda row: row["y"])
+
+    pairs = fetch(KRAKEN, "Kraken").get("result") or {}
+    if not isinstance(pairs, dict):
+        pairs = {}
+    candles = next((rows for key, rows in pairs.items() if key != "last"), [])
+    close = daily_values(candles, lambda row: utc_day(row[0]), lambda row: row[4])
+    closed_days = {day: value for day, value in close.items() if day < today}
+
+    stablecoins = fetch(STABLECOINS, "DefiLlama", list)
+    stable_daily = daily_values(
+        stablecoins, lambda row: utc_day(row["date"]),
+        lambda row: row["totalCirculatingUSD"]["peggedUSD"],
+    )
+    netflow = fetch(
+        f"{COIN_METRICS}?assets=btc&start_time={today - timedelta(days=45)}"
+        "&page_size=100&metrics=FlowInExNtv,FlowOutExNtv",
+        "Coin Metrics exchange flows",
+    )
+    net_daily = daily_values(
+        netflow.get("data", []), lambda row: date.fromisoformat(row["time"][:10]),
+        lambda row: float(row["FlowInExNtv"]) - float(row["FlowOutExNtv"]),
+    )
+    cycle = {day: (day - CYCLE_HIGH).days for day in daily_window(today, 31)}
+
+    return {
+        "Puell Multiple": (rolling_ratio(issuance_daily, 1, 365), "Coin Metrics issuance"),
+        "Hash Ribbons": (rolling_ratio(hash_daily, 30, 60), "Blockchain.com"),
+        "Mayer Multiple": (rolling_ratio(closed_days, 1, 200), "Kraken BTC/USD"),
+        "Cycle Clock": (cycle, "Cycle high on 2025-10-06"),
+        "Total Stablecoin Market Cap": (stable_daily, "DefiLlama USD-pegged series"),
+        "Exchange BTC Netflow": (net_daily, "Coin Metrics"),
+    }
+
+
+def metric_signal(name, value, change):
+    if name == "Puell Multiple":
+        return f"{value:.2f}×", 100 if value < 0.50 else 50 if value < 1 else 0
+    if name == "Hash Ribbons":
+        return f"{value:.3f}×", 100 if value < 1 else 0
+    if name == "Mayer Multiple":
+        return f"{value:.3f}×", 100 if value < 0.80 else 50 if value < 0.85 else 0
+    if name == "Cycle Clock":
+        return f"{value:.0f}d / {value / 7:.1f}w", 100 if 385 <= value <= 420 else 0
+    if name == "Total Stablecoin Market Cap":
+        change_label = f"{change:+.2f}% / 30d" if change is not None else "30d: Data Unavailable"
+        points = None if change is None else 100 if change >= 0 else 0
+        return f"${value / 1e9:.2f}B ({change_label})", points
+    return f"{value:+,.2f} BTC", 100 if value < 0 else 0

@@ -43,6 +43,16 @@ def rolling_ratio(values, numerator_days, denominator_days):
 
 
 def read_series(today, fetch):
+    valuation = fetch(
+        f"{COIN_METRICS}?assets=btc&metrics=CapMVRVCur&start_time={today - timedelta(days=42)}&page_size=100",
+        "Coin Metrics MVRV",
+    )
+    mvrv_daily = daily_values(
+        valuation.get("data", []), lambda row: date.fromisoformat(row["time"][:10]),
+        lambda row: row["CapMVRVCur"],
+    )
+    mvrv_daily = {day: value for day, value in mvrv_daily.items() if value > 0}
+    nupl_daily = {day: 1 - 1 / value for day, value in mvrv_daily.items()}
     issuance = fetch(
         f"{COIN_METRICS}?assets=btc&page_size=500&start_time={today - timedelta(days=410)}&metrics=IssTotUSD",
         "Coin Metrics issuance",
@@ -78,6 +88,8 @@ def read_series(today, fetch):
     cycle = {day: (day - CYCLE_HIGH).days for day in daily_window(today, 31)}
 
     return {
+        "MVRV Ratio": (mvrv_daily, "Coin Metrics MVRV (CapMVRVCur)"),
+        "NUPL": (nupl_daily, "Derived from Coin Metrics MVRV (1 − 1 / MVRV)"),
         "Puell Multiple": (rolling_ratio(issuance_daily, 1, 365), "Coin Metrics issuance"),
         "Hash Ribbons": (rolling_ratio(hash_daily, 30, 60), "Blockchain.com"),
         "Mayer Multiple": (rolling_ratio(closed_days, 1, 200), "Kraken BTC/USD"),
@@ -88,6 +100,10 @@ def read_series(today, fetch):
 
 
 def metric_signal(name, value, change):
+    if name == "MVRV Ratio":
+        return f"{value:.3f}", 100 if value < 1 else 50 if value <= 1.20 else 0
+    if name == "NUPL":
+        return f"{value:.4f}", 100 if value < 0 else 50 if value <= 0.15 else 0
     if name == "Puell Multiple":
         return f"{value:.2f}×", 100 if value < 0.50 else 50 if value < 1 else 0
     if name == "Hash Ribbons":

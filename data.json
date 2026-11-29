@@ -1,17 +1,17 @@
 {
   "meta": {
     "date": "29 November 2026",
-    "time_utc": "09:53 UTC",
-    "spot_price": "$58,533.00",
-    "monthly_change": "-24.88%",
+    "time_utc": "10:02 UTC",
+    "spot_price": "$58,595.00",
+    "monthly_change": "-24.50%",
     "score_delta_vs_prior": "Data Unavailable",
     "freshness": {
       "spot_price": {
-        "as_of": "2026-11-29T09:51:58+00:00",
+        "as_of": "2026-11-29T10:00:54+00:00",
         "status": "current"
       },
       "monthly_change": {
-        "as_of": "2026-11-29T09:51:58+00:00",
+        "as_of": "2026-11-29T10:00:54+00:00",
         "status": "current"
       }
     }
@@ -56,14 +56,44 @@
       }
     },
     "live_range": {
-      "as_of": "2026-11-29T09:53:15+00:00",
+      "as_of": "2026-11-29T10:02:25+00:00",
       "lower": 35.0,
       "upper": 35.0,
+      "internal": {
+        "lower": 58.33,
+        "upper": 58.33
+      },
+      "external": {
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "buckets": {
+        "b1": {
+          "lower": 50.0,
+          "upper": 50.0
+        },
+        "b2": {
+          "lower": 50.0,
+          "upper": 50.0
+        },
+        "b3": {
+          "lower": 75.0,
+          "upper": 75.0
+        },
+        "b4": {
+          "lower": 0.0,
+          "upper": 0.0
+        },
+        "b5": {
+          "lower": 0.0,
+          "upper": 0.0
+        }
+      },
       "covered": 15,
       "total": 15,
       "missing": [],
       "phase_label": "Mid-Stage Bear / Distribution",
-      "delta_vs_prior": null
+      "delta_vs_prior": 0.0
     }
   },
   "floors": {

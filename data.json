@@ -1,0 +1,73 @@
+{
+  "meta": {
+    "date": "28 November 2026",
+    "time_utc": "18:18 UTC",
+    "spot_price": "$59,371.80",
+    "monthly_change": "-23.69%",
+    "score_delta_vs_prior": "Data Unavailable"
+  },
+  "scores": {
+    "composite": 54.58,
+    "phase_label": "Late-Stage Bear Market — Value Without Liquidity",
+    "internal": 77.08,
+    "internal_label": "Elevated Stress / Partial Reset",
+    "external": 20.83,
+    "external_label": "Severe Liquidity & Macro Headwind",
+    "buckets": {
+      "b1": { "name": "On-Chain Valuation & Capitulation", "weight": 0.25, "score": 75.00, "weighted": 18.75 },
+      "b2": { "name": "Miner Economics", "weight": 0.15, "score": 83.33, "weighted": 12.50 },
+      "b3": { "name": "Technicals, Sentiment & Derivatives", "weight": 0.20, "score": 75.00, "weighted": 15.00 },
+      "b4": { "name": "Flows & Liquidity", "weight": 0.25, "score": 33.33, "weighted": 8.33 },
+      "b5": { "name": "Macro & Equities", "weight": 0.15, "score": 0.00, "weighted": 0.00 }
+    }
+  },
+  "floors": {
+    "structural": "~$53,000",
+    "structural_basis": "Realized-price proxy (26 Nov 2026)",
+    "structural_rationale": "Realized-price proxy from 26 November, calculated as $60,526 divided by MVRV of 1.142 and rounded (BGeometrics).",
+    "tail_risk": "$47,174",
+    "tail_risk_basis": "CVDD (27 Nov 2026)",
+    "tail_risk_rationale": "Published CVDD model level as of 27 November 2026, approximately 20.5% below this run's spot price (Adler Insights)."
+  },
+  "triggers": {
+    "etf": "Pending (Net Outflows)",
+    "stablecoins": "Pending (-5.45% / 30d)",
+    "macro_miner": "Pending (Hike Odds >97% / Stress)"
+  },
+  "metrics": [
+    { "bucket": 1, "name": "MVRV Ratio", "trend": "down", "color": "ochre", "value": "1.142 (26 Nov)", "threshold": "< 1.00", "status": "Near Trigger" },
+    { "bucket": 1, "name": "NUPL", "trend": "down", "color": "ochre", "value": "0.1245 (26 Nov)", "threshold": "< 0.00", "status": "Near Trigger" },
+    { "bucket": 1, "name": "STH SOPR", "trend": "down", "color": "green", "value": "0.9997 (26 Nov)", "threshold": "< 1.00", "status": "Triggered" },
+    { "bucket": 1, "name": "LTH SOPR / Realized Loss", "trend": "down", "color": "green", "value": "0.9265 (26 Nov)", "threshold": "< 1.00", "status": "Triggered" },
+
+    { "bucket": 2, "name": "Puell Multiple", "trend": "down", "color": "ochre", "value": "0.79x (28 Nov)", "threshold": "< 0.50", "status": "Near Trigger" },
+    { "bucket": 2, "name": "Hash Ribbons", "trend": "down", "color": "green", "value": "0.986x (26 Nov)", "threshold": "< 1.00", "status": "Triggered" },
+    { "bucket": 2, "name": "Est. Production Cost & Ratio", "trend": "flat", "color": "green", "value": "0.69x / ~$86k (18 Nov)", "threshold": "< 1.00x", "status": "Triggered" },
+
+    { "bucket": 3, "name": "Mayer Multiple", "trend": "down", "color": "ochre", "value": "0.834x (27 Nov)", "threshold": "< 0.80", "status": "Near Trigger" },
+    { "bucket": 3, "name": "Crypto Fear & Greed Index", "trend": "down", "color": "green", "value": "10 (28 Nov)", "threshold": "10–20", "status": "Triggered" },
+    { "bucket": 3, "name": "Cycle Clock", "trend": "up", "color": "green", "value": "418d / 59.7w", "threshold": "55–60w", "status": "Triggered" },
+    { "bucket": 3, "name": "Futures Open Interest", "trend": "down", "color": "ochre", "value": "$40.93B (28 Nov)", "threshold": "Deleveraged", "status": "Partial Reset" },
+
+    { "bucket": 4, "name": "U.S. Spot Bitcoin ETF Flows", "trend": "down", "color": "red", "value": "-$1.643B 7d (27 Nov)", "threshold": "Neutral/Pos", "status": "Bearish Inflow" },
+    { "bucket": 4, "name": "Total Stablecoin Market Cap", "trend": "down", "color": "red", "value": "$281.32B (-5.45%)", "threshold": "Flat/Exp.", "status": "Contracting" },
+    { "bucket": 4, "name": "Exchange BTC Netflow", "trend": "down", "color": "green", "value": "-1,223.74 BTC (27 Nov)", "threshold": "Net Outflow", "status": "Constructive" },
+
+    { "bucket": 5, "name": "Rates, Inflation & Risk Assets", "trend": "up", "color": "red", "value": "PCE 3.8% / Hike >97%", "threshold": "Pivot", "status": "Severe Headwind" }
+  ],
+  "telegram": "BTC Bottom Check — 28 November 2026 (18:18 UTC)\nSpot: $59,371.80 | Score: 54.58 / 100 (Data Unavailable)\n(15 live metrics | 5 weighted buckets)\n\n🟢 Internals (77.08/100): Extreme fear, realized losses across both holder cohorts and inverted Hash Ribbons indicate stress, while futures open interest shows a partial reset.\n🔴 Macro & Flows (20.83/100): U.S. spot Bitcoin ETFs lost $1.643 billion over seven calendar days, USD-pegged stablecoin capitalization fell 5.45% over 30 days, and December Fed hike odds exceeded 97%.\n\nFloors: ~$53,000 (Structural) | $47,174, CVDD as of 27 November 2026 (Tail-risk)\nPlay: Look for sustained ETF inflows, renewed stablecoin expansion and easing macro and miner stress before treating the rebound as confirmed.",
+  "audit": {
+    "tech_date": "27–28 November 2026",
+    "spot_and_tech": "The Mayer Multiple was 0.834x on 27 November. On 28 November, Fear & Greed was 10, the cycle clock reached 418 days (59.7 weeks), and futures open interest was $40.93 billion, down 24.0% over 30 days.",
+    "onchain_date": "26 November 2026",
+    "onchain": "MVRV was 1.142 and NUPL was 0.1245, both above their thresholds. STH-SOPR was 0.9997 and LTH-SOPR was 0.9265, both below 1.",
+    "miner_date": "18–28 November 2026",
+    "miner": "Puell was 0.79x on 28 November, down 23.8% over 30 days. Hash Ribbons were inverted at 0.986x on 26 November. Spot was 0.69x JPMorgan's estimated production cost of ~$86,000, dated 18 November.",
+    "liquidity_date": "27–28 November 2026",
+    "liquidity": "ETF flows through 27 November were -$5.78 billion month to date, -$1.643 billion over seven calendar days and -$389 million in the latest session. USD-pegged stablecoin capitalization reached $281.32 billion on 28 November, down 5.45% over 30 days. Provisional exchange netflow was -1,223.74 BTC on 27 November.",
+    "macro_date": "25 November 2026",
+    "macro": "October PCE inflation was 3.8% year over year, and reported odds of a December Fed hike of 25 basis points exceeded 97%.",
+    "notes": "Complete 30-day series for Puell, production cost and futures open interest are Data Unavailable. Their scores use the dated readings above.",
+    "checklist": "Do not assume an \"up-only\" regime until (1) ETF flows turn sustainably positive, (2) stablecoin capitalization resumes expanding, and (3) macro and miner stress ease."
+  }
+}

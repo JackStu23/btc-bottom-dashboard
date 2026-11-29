@@ -96,7 +96,7 @@ def read_series(today, fetch):
         "Cycle Clock": (cycle, "Cycle high on 2025-10-06"),
         "Total Stablecoin Market Cap": (stable_daily, "DefiLlama USD-pegged series"),
         "Exchange BTC Netflow": (net_daily, "Coin Metrics"),
-    }
+    }, closed_days
 
 
 def metric_signal(name, value, change):

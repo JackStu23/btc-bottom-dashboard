@@ -4,6 +4,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from extended_series import read_extended
 from market_series import daily_window, metric_signal, read_series
 
 DATA_PATH = Path("data.json")
@@ -14,10 +15,22 @@ SIGNALS = {
 }
 
 
-def fetch_json(url: str):
+def fetch_bytes(url: str):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(req, timeout=20) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+        return resp.read()
+
+
+def fetch_json(url: str):
+    return json.loads(fetch_bytes(url).decode("utf-8"))
+
+
+def download_report(url, name):
+    try:
+        return fetch_bytes(url)
+    except OSError as error:
+        print(f"{name}: {error}")
+        return b""
 
 
 def fetch_source(url, name, expected_type=dict):
@@ -108,6 +121,34 @@ def apply_daily_metric(metric, values, source, today):
     else:
         status, color = SIGNALS[points]
         metric.update(status=status, color=color)
+    return points
+
+
+def apply_extended_metric(metric, reading, today):
+    freshness = metric.setdefault("freshness", {})
+    allowed_age = {"U.S. Spot Bitcoin ETF Flows": 5, "Rates, Inflation & Risk Assets": 7}
+    max_age = allowed_age.get(metric["name"], 3)
+    if reading is None or not 0 <= (today - reading[0]).days <= max_age:
+        track_value(metric, "value", freshness, None, None)
+        return None
+
+    day, label, points, source, dates, values, period = reading
+    stamp = datetime.combine(day, datetime.min.time(), timezone.utc)
+    if not track_value(metric, "value", freshness, label, stamp):
+        return None
+
+    metric["source"] = source
+    if len(values) >= 2:
+        metric["trend_series"] = {
+            "as_of": freshness["as_of"],
+            "values": values,
+            "positions": [1 - (day - date).days / 30 for date in dates],
+            "period": period,
+        }
+    status = SIGNALS.get(points, ("Not Scored", "grey"))
+    if metric["name"] == "Futures Open Interest" and points == 50:
+        status = ("Partial Reset", "ochre")
+    metric["status"], metric["color"] = status
     return points
 
 
@@ -207,14 +248,19 @@ def main():
                 if history is not None:
                     metric["trend_series"] = history
 
-    daily_series = read_series(now_utc.date(), fetch_source)
+    daily_series, close = read_series(now_utc.date(), fetch_source)
+    extended = read_extended(now_utc.date(), download_report, close, data["metrics"])
     for metric in data["metrics"]:
         name = metric["name"]
         if name in daily_series:
             values, source = daily_series[name]
             result = apply_daily_metric(metric, values, source, now_utc.date())
-            if result is not None:
-                points[name] = result
+        elif name in extended:
+            result = apply_extended_metric(metric, extended[name], now_utc.date())
+        else:
+            continue
+        if result is not None:
+            points[name] = result
 
     data["meta"]["date"] = date_str
     data["meta"]["time_utc"] = time_str

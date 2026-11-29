@@ -282,7 +282,11 @@
 
     function sparklineSVG(series, colorKey, freshness) {
       const values = series?.values;
-      if (!Array.isArray(values) || values.length !== 31 || !values.every(Number.isFinite)) {
+      const positions = series?.positions;
+      const dated = Array.isArray(positions) && positions.length === values?.length
+        && positions.every(x => Number.isFinite(x) && x >= 0 && x <= 1);
+      if (!Array.isArray(values) || values.length < 2 || !values.every(Number.isFinite)
+          || (!dated && values.length !== 31)) {
         return `<span class="trend-unavailable">
           <svg width="70" height="20" viewBox="0 0 70 20" aria-hidden="true">
             <path d="M3 10H67" stroke="${COLOR_MAP.grey}" stroke-dasharray="3,3"/>
@@ -294,17 +298,18 @@
       const low = Math.min(...values);
       const range = Math.max(...values) - low;
       const coordinates = values.map((value, index) => [
-        3 + 64 * index / (values.length - 1),
+        3 + 64 * (dated ? positions[index] : index / (values.length - 1)),
         range === 0 ? 10 : 17 - 14 * (value - low) / range,
       ]);
       const points = coordinates.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(" ");
-      const end = coordinates[coordinates.length - 1][1].toFixed(2);
+      const startX = coordinates[0][0].toFixed(2);
+      const [endX, endY] = coordinates[coordinates.length - 1].map(value => value.toFixed(2));
       const stale = freshness && (freshness.status === "stale" || series.as_of !== freshness.as_of);
       const color = stale ? COLOR_MAP.grey : (COLOR_MAP[colorKey] || COLOR_MAP.grey);
       return `<svg width="70" height="20" viewBox="0 0 70 20" role="img" aria-label="30-day trend">
-        <polygon points="3,20 ${points} 67,20" fill="${color}" fill-opacity="0.15"/>
+        <polygon points="${startX},20 ${points} ${endX},20" fill="${color}" fill-opacity="0.15"/>
         <polyline points="${points}" fill="none" stroke="${color}" stroke-width="1.5"/>
-        <circle cx="67" cy="${end}" r="2.5" fill="${color}"/>
+        <circle cx="${endX}" cy="${endY}" r="2.5" fill="${color}"/>
       </svg>${stale ? '<span class="trend-unavailable">Stale</span>' : ''}`;
     }
 
@@ -397,7 +402,7 @@
               <td><span class="pill pill-${m.color}">${m.status}</span></td>
             `;
             if (m.trend_series?.as_of) {
-              tr.cells[1].title = `Series through ${m.trend_series.as_of.slice(0, 10)} UTC`;
+              tr.cells[1].title = `${m.trend_series.period || "30 daily intervals"} · through ${m.trend_series.as_of.slice(0, 10)} UTC`;
             }
             const historical = live && live.missing.includes(m.name) && !m.freshness;
             tr.cells[2].textContent = m.value + (historical ? " · Previous audit" : sourceLabel(m.freshness));

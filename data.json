@@ -1,17 +1,17 @@
 {
   "meta": {
     "date": "29 November 2026",
-    "time_utc": "09:29 UTC",
-    "spot_price": "$58,772.00",
-    "monthly_change": "-24.57%",
+    "time_utc": "09:31 UTC",
+    "spot_price": "$58,717.00",
+    "monthly_change": "-24.64%",
     "score_delta_vs_prior": "Data Unavailable",
     "freshness": {
       "spot_price": {
-        "as_of": "2026-11-29T09:26:59+00:00",
+        "as_of": "2026-11-29T09:29:49+00:00",
         "status": "current"
       },
       "monthly_change": {
-        "as_of": "2026-11-29T09:26:59+00:00",
+        "as_of": "2026-11-29T09:29:49+00:00",
         "status": "current"
       }
     }
@@ -153,6 +153,42 @@
       "freshness": {
         "as_of": "2026-11-29T00:00:00+00:00",
         "status": "current"
+      },
+      "trend_series": {
+        "as_of": "2026-11-29T00:00:00+00:00",
+        "values": [
+          30,
+          30,
+          34,
+          37,
+          26,
+          34,
+          50,
+          28,
+          25,
+          28,
+          29,
+          32,
+          29,
+          28,
+          20,
+          13,
+          10,
+          10,
+          12,
+          11,
+          10,
+          12,
+          12,
+          11,
+          11,
+          11,
+          13,
+          11,
+          12,
+          10,
+          11
+        ]
       }
     },
     {

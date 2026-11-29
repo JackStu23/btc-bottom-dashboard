@@ -1,7 +1,7 @@
 import json
 import math
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 DATA_PATH = Path("data.json")
@@ -56,6 +56,27 @@ def track_value(record, key, freshness, value, as_of):
     return False
 
 
+def fear_greed_history(readings, latest):
+    daily = {}
+    for reading in readings:
+        try:
+            stamp = datetime.fromtimestamp(int(reading["timestamp"]), timezone.utc)
+            value = int(reading["value"])
+        except (KeyError, TypeError, ValueError, OSError, OverflowError):
+            continue
+        if 0 <= value <= 100:
+            daily[stamp.date()] = value
+
+    dates = [latest.date() - timedelta(days=offset) for offset in range(30, -1, -1)]
+    if all(date in daily for date in dates):
+        return {
+            "as_of": latest.isoformat(timespec="seconds"),
+            "values": [daily[date] for date in dates],
+        }
+    print("Alternative.me: incomplete 30-day history")
+    return None
+
+
 def get_phase(score: float) -> str:
     if score >= 80:
         return "Confirmed Generational Bottom / Accumulation"
@@ -94,7 +115,7 @@ def main():
         formatted = pattern.format(value) if value is not None else None
         track_value(meta, key, freshness.setdefault(key, {}), formatted, market_as_of)
 
-    fng = fetch_source("https://api.alternative.me/fng/?limit=2", "Alternative.me")
+    fng = fetch_source("https://api.alternative.me/fng/?limit=31", "Alternative.me")
     readings = fng.get("data") or []
     reading = readings[0] if isinstance(readings, list) and readings else {}
     if not isinstance(reading, dict):
@@ -118,6 +139,9 @@ def main():
             if applied:
                 metric["status"] = "Triggered" if latest_fng <= 20 else "Near Trigger"
                 metric["color"] = "green" if latest_fng <= 20 else "ochre"
+                history = fear_greed_history(readings, fng_as_of)
+                if history is not None:
+                    metric["trend_series"] = history
 
     data["meta"]["date"] = date_str
     data["meta"]["time_utc"] = time_str

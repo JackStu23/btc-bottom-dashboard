@@ -1,17 +1,17 @@
 {
   "meta": {
     "date": "29 November 2026",
-    "time_utc": "09:48 UTC",
-    "spot_price": "$58,484.00",
-    "monthly_change": "-24.94%",
+    "time_utc": "09:49 UTC",
+    "spot_price": "$58,496.00",
+    "monthly_change": "-24.92%",
     "score_delta_vs_prior": "Data Unavailable",
     "freshness": {
       "spot_price": {
-        "as_of": "2026-11-29T09:46:59+00:00",
+        "as_of": "2026-11-29T09:48:55+00:00",
         "status": "current"
       },
       "monthly_change": {
-        "as_of": "2026-11-29T09:46:59+00:00",
+        "as_of": "2026-11-29T09:48:55+00:00",
         "status": "current"
       }
     }
@@ -56,13 +56,12 @@
       }
     },
     "live_range": {
-      "as_of": "2026-11-29T09:48:15+00:00",
+      "as_of": "2026-11-29T09:49:59+00:00",
       "lower": 35.0,
-      "upper": 58.33,
-      "covered": 13,
+      "upper": 50.0,
+      "covered": 14,
       "total": 15,
       "missing": [
-        "U.S. Spot Bitcoin ETF Flows",
         "Rates, Inflation & Risk Assets"
       ]
     }
@@ -770,12 +769,65 @@
       "name": "U.S. Spot Bitcoin ETF Flows",
       "trend": "down",
       "color": "red",
-      "value": "-$1.643B 7d (27 Nov)",
+      "value": "-$389M 1d · -$1.643B 7d · -$5.780B MTD",
       "threshold": "Neutral/Pos",
-      "status": "Bearish Inflow",
+      "status": "Threshold Not Met",
       "freshness": {
-        "as_of": null,
-        "status": "stale"
+        "as_of": "2026-11-27T00:00:00+00:00",
+        "status": "current"
+      },
+      "source": "Farside Investors · published 21bitcoin CSV",
+      "trend_series": {
+        "as_of": "2026-11-27T00:00:00+00:00",
+        "values": [
+          137.3,
+          17.2,
+          -643.2,
+          -398.6,
+          -115.6,
+          74.6,
+          -430.2,
+          -411.9,
+          -201.0,
+          -95.0,
+          -299.8,
+          -284.1,
+          -185.4,
+          7.9,
+          -239.9,
+          -306.5,
+          -582.3,
+          -669.2,
+          -569.7,
+          -231.4,
+          -453.0,
+          -389.0
+        ],
+        "positions": [
+          0.0,
+          0.033333333333333326,
+          0.06666666666666665,
+          0.16666666666666663,
+          0.19999999999999996,
+          0.23333333333333328,
+          0.2666666666666667,
+          0.30000000000000004,
+          0.4,
+          0.43333333333333335,
+          0.4666666666666667,
+          0.5,
+          0.5333333333333333,
+          0.6333333333333333,
+          0.6666666666666667,
+          0.7,
+          0.7333333333333334,
+          0.7666666666666666,
+          0.8666666666666667,
+          0.9,
+          0.9333333333333333,
+          1.0
+        ],
+        "period": "30 calendar days · reported sessions"
       }
     },
     {

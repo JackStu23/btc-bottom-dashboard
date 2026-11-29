@@ -1,17 +1,17 @@
 {
   "meta": {
     "date": "29 November 2026",
-    "time_utc": "10:02 UTC",
-    "spot_price": "$58,595.00",
-    "monthly_change": "-24.50%",
+    "time_utc": "21:51 UTC",
+    "spot_price": "$59,343.00",
+    "monthly_change": "-22.77%",
     "score_delta_vs_prior": "Data Unavailable",
     "freshness": {
       "spot_price": {
-        "as_of": "2026-11-29T10:00:54+00:00",
+        "as_of": "2026-11-29T21:49:52+00:00",
         "status": "current"
       },
       "monthly_change": {
-        "as_of": "2026-11-29T10:00:54+00:00",
+        "as_of": "2026-11-29T21:49:52+00:00",
         "status": "current"
       }
     }
@@ -56,7 +56,7 @@
       }
     },
     "live_range": {
-      "as_of": "2026-11-29T10:02:25+00:00",
+      "as_of": "2026-11-29T21:51:01+00:00",
       "lower": 35.0,
       "upper": 35.0,
       "internal": {
@@ -865,7 +865,7 @@
       "name": "Total Stablecoin Market Cap",
       "trend": "down",
       "color": "red",
-      "value": "$280.74B (-5.54% / 30d)",
+      "value": "$280.77B (-5.53% / 30d)",
       "threshold": "Flat/Exp.",
       "status": "Threshold Not Met",
       "freshness": {
@@ -906,7 +906,7 @@
           282151785919.0,
           281867851495.0,
           281317379458.0,
-          280742488636.43
+          280765191986.55
         ]
       }
     },

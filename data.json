@@ -1,17 +1,17 @@
 {
   "meta": {
     "date": "29 November 2026",
-    "time_utc": "09:46 UTC",
-    "spot_price": "$58,577.00",
-    "monthly_change": "-24.82%",
+    "time_utc": "09:48 UTC",
+    "spot_price": "$58,484.00",
+    "monthly_change": "-24.94%",
     "score_delta_vs_prior": "Data Unavailable",
     "freshness": {
       "spot_price": {
-        "as_of": "2026-11-29T09:45:54+00:00",
+        "as_of": "2026-11-29T09:46:59+00:00",
         "status": "current"
       },
       "monthly_change": {
-        "as_of": "2026-11-29T09:45:54+00:00",
+        "as_of": "2026-11-29T09:46:59+00:00",
         "status": "current"
       }
     }
@@ -56,7 +56,7 @@
       }
     },
     "live_range": {
-      "as_of": "2026-11-29T09:46:42+00:00",
+      "as_of": "2026-11-29T09:48:15+00:00",
       "lower": 35.0,
       "upper": 58.33,
       "covered": 13,

@@ -205,6 +205,25 @@ def cost_reading(raw, close):
     return make_reading(day, label, 100 if ratio < 1 else 0, source, ratios)
 
 
+CVDD = "https://axeladlerjr.com/charts/bitcoin-cvdd/"
+
+
+def cvdd_observation(raw):
+    text = raw.decode("utf-8", errors="replace")
+    reading = re.search(
+        r'As of\s*<time\s+datetime="(\d{4}-\d{2}-\d{2})"[^>]*>[^<]*</time>\s*,\s*CVDD is\s*<b>\$([\d,]+(?:\.\d+)?)</b>',
+        text,
+    )
+    if reading:
+        try:
+            day, value = date.fromisoformat(reading[1]), float(reading[2].replace(",", ""))
+        except ValueError:
+            return None
+        if value > 0:
+            return day, value
+    return None
+
+
 def page_text(raw):
     return " ".join(unescape(re.sub(r"<[^>]+>", " ", raw.decode("utf-8", errors="replace"))).split())
 

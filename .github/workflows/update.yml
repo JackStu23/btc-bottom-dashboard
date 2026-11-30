@@ -2,11 +2,16 @@ name: Update BTC Bottom Data
 
 on:
   schedule:
-    - cron: "23 */2 * * *"
+    # Retry checks throughout the window. The updater publishes at most once per two-hour slot.
+    - cron: "3,23,43 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: btc-dashboard-update
+  cancel-in-progress: false
 
 jobs:
   update:

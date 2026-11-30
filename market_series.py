@@ -44,8 +44,8 @@ def rolling_ratio(values, numerator_days, denominator_days):
 
 def read_series(today, fetch):
     valuation = fetch(
-        f"{COIN_METRICS}?assets=btc&metrics=CapMVRVCur&start_time={today - timedelta(days=42)}&page_size=100",
-        "Coin Metrics MVRV",
+        f"{COIN_METRICS}?assets=btc&metrics=CapMVRVCur,PriceUSD,HashRate&start_time={today - timedelta(days=100)}&page_size=150",
+        "Coin Metrics valuation and hashrate",
     )
     mvrv_daily = daily_values(
         valuation.get("data", []), lambda row: date.fromisoformat(row["time"][:10]),
@@ -61,8 +61,26 @@ def read_series(today, fetch):
         issuance.get("data", []), lambda row: date.fromisoformat(row["time"][:10]),
         lambda row: row["IssTotUSD"],
     )
-    hash_rate = fetch(HASH_RATE, "Blockchain.com").get("values", [])
-    hash_daily = daily_values(hash_rate, lambda row: utc_day(row["x"]), lambda row: row["y"])
+    source_rows = valuation.get("data", [])
+    hash_daily = daily_values(
+        source_rows, lambda row: date.fromisoformat(row["time"][:10]), lambda row: row["HashRate"],
+    )
+    ratios = rolling_ratio({day: value for day, value in hash_daily.items() if day < today}, 30, 60)
+    hash_source = "Coin Metrics HashRate · 30D / 60D SMA"
+    if not ratios or (today - max(ratios)).days > 3:
+        hash_rate = fetch(HASH_RATE, "Blockchain.com").get("values", [])
+        fallback = daily_values(hash_rate, lambda row: utc_day(row["x"]), lambda row: row["y"])
+        alternatives = rolling_ratio({day: value for day, value in fallback.items() if day < today}, 30, 60)
+        if alternatives and (not ratios or max(alternatives) > max(ratios)):
+            ratios, hash_source = alternatives, "Blockchain.com · 30D / 60D SMA"
+
+    prices = daily_values(
+        source_rows, lambda row: date.fromisoformat(row["time"][:10]), lambda row: row["PriceUSD"],
+    )
+    realized_prices = {
+        day: price / mvrv_daily[day] for day, price in prices.items()
+        if price > 0 and day in mvrv_daily and day < today
+    }
 
     pairs = fetch(KRAKEN, "Kraken").get("result") or {}
     if not isinstance(pairs, dict):
@@ -91,12 +109,12 @@ def read_series(today, fetch):
         "MVRV Ratio": (mvrv_daily, "Coin Metrics MVRV (CapMVRVCur)"),
         "NUPL": (nupl_daily, "Derived from Coin Metrics MVRV (1 − 1 / MVRV)"),
         "Puell Multiple": (rolling_ratio(issuance_daily, 1, 365), "Coin Metrics issuance"),
-        "Hash Ribbons": (rolling_ratio(hash_daily, 30, 60), "Blockchain.com"),
+        "Hash Ribbons": (ratios, hash_source),
         "Mayer Multiple": (rolling_ratio(closed_days, 1, 200), "Kraken BTC/USD"),
         "Cycle Clock": (cycle, "Cycle high on 2025-10-06"),
         "Total Stablecoin Market Cap": (stable_daily, "DefiLlama USD-pegged series"),
         "Exchange BTC Netflow": (net_daily, "Coin Metrics"),
-    }, closed_days
+    }, closed_days, realized_prices
 
 
 def metric_signal(name, value, change):

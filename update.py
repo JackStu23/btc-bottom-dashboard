@@ -1,10 +1,11 @@
 import json
 import math
+import os
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from extended_series import read_extended
+from extended_series import CVDD, cvdd_observation, read_extended
 from market_series import daily_window, metric_signal, read_series
 
 DATA_PATH = Path("data.json")
@@ -189,6 +190,41 @@ def score_range(metrics, buckets, points, now):
     }
 
 
+def refresh_due(previous, now):
+    stamp = coingecko_timestamp(previous)
+    if stamp is None:
+        return True
+    def slot(instant):
+        return (int(instant.timestamp()) - 23 * 60) // (2 * 60 * 60)
+    return slot(stamp) < slot(now)
+
+
+def refresh_floors(floors, realized_prices, cvdd, today):
+    last_day = max(realized_prices, default=None)
+    structural = (last_day, realized_prices[last_day]) if last_day is not None else None
+    freshness = floors.setdefault("freshness", {})
+    for key, observation, source, rationale, max_age in (
+        ("structural", structural, "Coin Metrics · PriceUSD ÷ MVRV",
+         "Coin Metrics daily BTC PriceUSD divided by MVRV for the same UTC day.", 3),
+        ("tail_risk", cvdd, "Adler Insights · CVDD",
+         "Published Adler Insights CVDD model reference for the dated UTC observation.", 3),
+    ):
+        status = freshness.setdefault(key, {})
+        if not status.get("as_of"):
+            legacy = {"structural": "(26 Nov 2026)", "tail_risk": "(27 Nov 2026)"}[key]
+            if legacy in floors.get(key + "_basis", ""):
+                observed = datetime.strptime(legacy, "(%d %b %Y)").replace(tzinfo=timezone.utc)
+                status["as_of"] = observed.isoformat(timespec="seconds")
+        if observation is None or not 0 <= (today - observation[0]).days <= max_age:
+            track_value(floors, key, status, None, None)
+            continue
+        day, value = observation
+        when = datetime.combine(day, datetime.min.time(), timezone.utc)
+        if track_value(floors, key, status, f"${value:,.0f}", when):
+            floors[key + "_basis"] = source
+            floors[key + "_rationale"] = f"{rationale} Observation: {day.isoformat()}."
+
+
 def get_phase(score: float) -> str:
     if score >= 80:
         return "Confirmed Generational Bottom / Accumulation"
@@ -204,6 +240,10 @@ def get_phase(score: float) -> str:
 def main():
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     now_utc = datetime.now(timezone.utc)
+    previous = data["scores"].get("live_range", {}).get("as_of")
+    if os.getenv("GITHUB_EVENT_NAME") == "schedule" and not refresh_due(previous, now_utc):
+        print("This two-hour publication window already has a dashboard update.")
+        return
     date_str = now_utc.strftime("%-d %B %Y")
     time_str = now_utc.strftime("%H:%M UTC")
 
@@ -261,7 +301,9 @@ def main():
                 if history is not None:
                     metric["trend_series"] = history
 
-    daily_series, close = read_series(now_utc.date(), fetch_source)
+    daily_series, close, realized_prices = read_series(now_utc.date(), fetch_source)
+    cvdd = cvdd_observation(download_report(CVDD, "Adler Insights CVDD"))
+    refresh_floors(data["floors"], realized_prices, cvdd, now_utc.date())
     extended = read_extended(now_utc.date(), download_report, close, data["metrics"])
     for metric in data["metrics"]:
         name = metric["name"]

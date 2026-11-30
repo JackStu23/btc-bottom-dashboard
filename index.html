@@ -111,6 +111,7 @@
     }
     .floors-box .sec-title { color: var(--ink); font-size: 14px; }
     .floor-line { font-size: 13px; margin-bottom: 8px; line-height: 1.4; }
+    .floor-basis { display: block; color: var(--muted); font-size: 12px; font-weight: 400; }
     .floor-line:last-child { margin-bottom: 0; }
     .f-green { color: var(--green); font-weight: 700; }
     .f-red { color: var(--red); font-weight: 700; }
@@ -421,10 +422,26 @@
         drawSubscore("ext", "External Liquidity & Macro", live?.external,
           live ? null : {value: extVal, label: d.scores.external_label});
 
-        document.getElementById("floor-struct").textContent = `Structural Floor: ${d.floors.structural} (${d.floors.structural_basis})`;
-        const tail = document.getElementById("floor-tail");
-        tail.textContent = `Tail-Risk Model Reference: ${d.floors.tail_risk} (${d.floors.tail_risk_basis})`;
-        tail.title = "Dated downside model level from the previous audit.";
+        for (const [key, id, label] of [
+          ["structural", "floor-struct", "Structural Floor"],
+          ["tail_risk", "floor-tail", "Tail-Risk Model Reference"],
+        ]) {
+          const node = document.getElementById(id);
+          const value = d.floors[key];
+          const status = d.floors.freshness?.[key];
+          const heading = document.createElement("span");
+          heading.textContent = `${label}: ${value}`;
+          node.replaceChildren(heading);
+          if (value !== "Data Unavailable") {
+            const basis = document.createElement("span");
+            basis.className = "floor-basis";
+            const stamp = status?.as_of ? ` · ${status.as_of.slice(0, 10)} UTC` : "";
+            const stale = status?.status === "stale" ? "Stale · " : "";
+            basis.textContent = `${stale}${d.floors[key + "_basis"]}${stamp}`;
+            node.append(basis);
+          }
+          node.title = d.floors[key + "_rationale"] || "";
+        }
 
         const tbody = document.getElementById("metrics-body");
         tbody.innerHTML = "";

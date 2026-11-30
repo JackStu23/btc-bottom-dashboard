@@ -1,17 +1,17 @@
 {
   "meta": {
     "date": "30 November 2026",
-    "time_utc": "03:33 UTC",
-    "spot_price": "$60,293.00",
-    "monthly_change": "-22.07%",
+    "time_utc": "14:43 UTC",
+    "spot_price": "$59,248.00",
+    "monthly_change": "-23.50%",
     "score_delta_vs_prior": "Data Unavailable",
     "freshness": {
       "spot_price": {
-        "as_of": "2026-11-30T03:32:50+00:00",
+        "as_of": "2026-11-30T14:41:53+00:00",
         "status": "current"
       },
       "monthly_change": {
-        "as_of": "2026-11-30T03:32:50+00:00",
+        "as_of": "2026-11-30T14:41:53+00:00",
         "status": "current"
       }
     }
@@ -56,12 +56,12 @@
       }
     },
     "live_range": {
-      "as_of": "2026-11-30T03:33:58+00:00",
-      "lower": 38.33,
-      "upper": 43.33,
+      "as_of": "2026-11-30T14:43:18+00:00",
+      "lower": 49.58,
+      "upper": 49.58,
       "internal": {
-        "lower": 50.0,
-        "upper": 58.33
+        "lower": 68.75,
+        "upper": 68.75
       },
       "external": {
         "lower": 20.83,
@@ -69,11 +69,11 @@
       },
       "buckets": {
         "b1": {
-          "lower": 50.0,
-          "upper": 50.0
+          "lower": 75.0,
+          "upper": 75.0
         },
         "b2": {
-          "lower": 16.67,
+          "lower": 50.0,
           "upper": 50.0
         },
         "b3": {
@@ -89,20 +89,30 @@
           "upper": 0.0
         }
       },
-      "covered": 14,
+      "covered": 15,
       "total": 15,
-      "missing": [
-        "Hash Ribbons"
-      ]
+      "missing": [],
+      "phase_label": "Late-Stage Bear Market — Value Without Liquidity",
+      "delta_vs_prior": null
     }
   },
   "floors": {
-    "structural": "~$53,000",
-    "structural_basis": "Realized-price proxy (26 Nov 2026)",
-    "structural_rationale": "Realized-price proxy from 26 November, calculated as $60,526 divided by MVRV of 1.142 and rounded (BGeometrics).",
-    "tail_risk": "$47,174",
-    "tail_risk_basis": "CVDD (27 Nov 2026)",
-    "tail_risk_rationale": "Published CVDD model level as of 27 November 2026, approximately 20.5% below this run's spot price (Adler Insights)."
+    "structural": "$52,965",
+    "structural_basis": "Coin Metrics · PriceUSD ÷ MVRV",
+    "structural_rationale": "Coin Metrics daily BTC PriceUSD divided by MVRV for the same UTC day. Observation: 2026-11-29.",
+    "tail_risk": "$47,200",
+    "tail_risk_basis": "Adler Insights · CVDD",
+    "tail_risk_rationale": "Published Adler Insights CVDD model reference for the dated UTC observation. Observation: 2026-11-29.",
+    "freshness": {
+      "structural": {
+        "as_of": "2026-11-29T00:00:00+00:00",
+        "status": "current"
+      },
+      "tail_risk": {
+        "as_of": "2026-11-29T00:00:00+00:00",
+        "status": "current"
+      }
+    }
   },
   "triggers": {
     "etf": "Pending (Net Outflows)",
@@ -215,18 +225,17 @@
       "name": "STH SOPR",
       "trend": "down",
       "color": "green",
-      "value": "0.9942",
+      "value": "0.9948",
       "threshold": "< 1.00",
       "status": "Triggered",
       "freshness": {
-        "as_of": "2026-11-28T00:00:00+00:00",
+        "as_of": "2026-11-29T00:00:00+00:00",
         "status": "current"
       },
       "source": "BGeometrics public daily reports",
       "trend_series": {
-        "as_of": "2026-11-28T00:00:00+00:00",
+        "as_of": "2026-11-29T00:00:00+00:00",
         "values": [
-          0.9989,
           0.9936,
           0.9991,
           1.0003,
@@ -256,7 +265,8 @@
           0.9885,
           0.9997,
           0.9916,
-          0.9942
+          0.9942,
+          0.9948
         ],
         "positions": [
           0.0,
@@ -298,19 +308,18 @@
       "bucket": 1,
       "name": "LTH SOPR / Realized Loss",
       "trend": "down",
-      "color": "red",
-      "value": "1.1489",
+      "color": "green",
+      "value": "0.8873",
       "threshold": "< 1.00",
-      "status": "Threshold Not Met",
+      "status": "Triggered",
       "freshness": {
-        "as_of": "2026-11-28T00:00:00+00:00",
+        "as_of": "2026-11-29T00:00:00+00:00",
         "status": "current"
       },
       "source": "BGeometrics public daily reports",
       "trend_series": {
-        "as_of": "2026-11-28T00:00:00+00:00",
+        "as_of": "2026-11-29T00:00:00+00:00",
         "values": [
-          0.838,
           0.9824,
           1.1705,
           0.8283,
@@ -340,7 +349,8 @@
           0.7652,
           0.9265,
           0.7625,
-          1.1489
+          1.1489,
+          0.8873
         ],
         "positions": [
           0.0,
@@ -433,48 +443,48 @@
       "name": "Hash Ribbons",
       "trend": "down",
       "color": "green",
-      "value": "0.986×",
+      "value": "0.984×",
       "threshold": "< 1.00",
       "status": "Triggered",
       "freshness": {
-        "as_of": "2026-11-26T00:00:00+00:00",
-        "status": "stale"
+        "as_of": "2026-11-29T00:00:00+00:00",
+        "status": "current"
       },
-      "source": "Blockchain.com",
+      "source": "Coin Metrics HashRate · 30D / 60D SMA",
       "trend_series": {
-        "as_of": "2026-11-26T00:00:00+00:00",
+        "as_of": "2026-11-29T00:00:00+00:00",
         "values": [
-          1.0450650311225484,
-          1.040618170392859,
-          1.0387470560543273,
-          1.0412383141081047,
-          1.0439701832354773,
-          1.045381113935048,
-          1.0482707419344905,
-          1.0488297093946473,
-          1.043034486091206,
-          1.0424250237761084,
-          1.039858368447504,
-          1.039709089075613,
-          1.038374397329777,
-          1.0320714273903921,
-          1.031369499613838,
-          1.0309938795283942,
-          1.0257267589275902,
-          1.0200519303816102,
-          1.0188144021377732,
-          1.019045960506172,
-          1.0204943701178857,
-          1.0163649144159967,
-          1.011972159450578,
-          1.0075743242981166,
-          1.0051036226930286,
-          1.008860170475389,
-          1.0003216078837722,
-          1.0004741905205727,
-          0.9948108083291249,
-          0.9919313284806053,
-          0.9863315718765749
+          1.0412707977717823,
+          1.0441211616515282,
+          1.0454129726037533,
+          1.0483027054786382,
+          1.048861546180659,
+          1.042853124510127,
+          1.0424645683384284,
+          1.0398980552710444,
+          1.0397486924175674,
+          1.0384142502373308,
+          1.032111849116274,
+          1.0314099991415326,
+          1.0310344160851552,
+          1.0257678086564597,
+          1.0200935564833997,
+          1.0188006055376806,
+          1.0189667332988326,
+          1.0204153542454275,
+          1.0162860719467766,
+          1.0119159435376435,
+          1.0075181545166043,
+          1.005047469555188,
+          1.0088041546505353,
+          1.0002658629755596,
+          1.0004186297614819,
+          0.9947553571634062,
+          0.9918759525953522,
+          0.9862761899084079,
+          0.9871102637503802,
+          0.9881481898127277,
+          0.9838045453021625
         ]
       }
     },
@@ -865,7 +875,7 @@
       "name": "Total Stablecoin Market Cap",
       "trend": "down",
       "color": "red",
-      "value": "$280.42B (-5.43% / 30d)",
+      "value": "$280.40B (-5.43% / 30d)",
       "threshold": "Flat/Exp.",
       "status": "Threshold Not Met",
       "freshness": {
@@ -906,7 +916,7 @@
           281867851495.0,
           281317379458.0,
           280749725976.0,
-          280424970808.83
+          280396764294.9
         ]
       }
     },
@@ -965,7 +975,7 @@
       "name": "Rates, Inflation & Risk Assets",
       "trend": "up",
       "color": "red",
-      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · Fed target 3.75–4.00% · Nasdaq -9.1% (30d window) · US10Y 4.94% (27 Nov) · Fed futures: 97% 25 bp hike (29 Nov) · Tariffs: Data Unavailable",
+      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · Fed target 3.75–4.00% · Nasdaq -9.1% (30d window) · US10Y 4.94% (27 Nov) · Fed futures: 97% 25 bp hike (30 Nov) · Tariffs: Data Unavailable",
       "threshold": "Pivot",
       "status": "Threshold Not Met",
       "freshness": {

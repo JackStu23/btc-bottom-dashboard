@@ -2,8 +2,8 @@
   const panel = document.getElementById("btc-chart");
   const surface = document.getElementById("btc-chart-interaction");
   const axes = document.getElementById("btc-chart-axes");
-  const line = document.getElementById("btc-chart-line");
-  const area = document.getElementById("btc-chart-area");
+  const candles = document.getElementById("btc-chart-candles");
+  const levels = document.getElementById("btc-chart-levels");
   const guide = document.getElementById("btc-chart-guide");
   const reading = document.getElementById("btc-chart-reading");
   const source = document.getElementById("btc-chart-source");
@@ -17,7 +17,7 @@
     30: ["4h", 4 * 3600], 90: ["4h", 4 * 3600], 365: ["1d", day],
   };
   const labels = {"15m": "15 min", "4h": "4 h", "1d": "1 day"};
-  const plot = {left: 5, right: 410, top: 8, bottom: 182};
+  const plot = {left: 5, right: 410, top: 8, bottom: 422};
   const width = plot.right - plot.left;
   const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
   const number = new Intl.NumberFormat("en-US", {maximumFractionDigits: 0});
@@ -35,6 +35,7 @@
   let series = {};
   let days = 30;
   let points = [];
+  let floorLevels = [];
   let interval = 0;
   let minTime = 0;
   let maxTime = 0;
@@ -47,7 +48,7 @@
     const [key, seconds] = resolutions[days];
     interval = seconds;
     const item = series[key];
-    points = item?.points ?? [];
+    points = item?.candles ?? [];
     maxTime = points.at(-1)?.[0] ?? 0;
     minTime = Math.max(points[0]?.[0] ?? 0, maxTime - days * day);
     from = minTime;
@@ -56,8 +57,21 @@
       button.setAttribute("aria-pressed", String(Number(button.dataset.days) === days));
     }
     source.textContent = points.length
-      ? ` · ${labels[key]} closes · ${item.stale ? "Stale · " : ""}through ${stamp(maxTime)} UTC` : "";
+      ? ` · ${labels[key]} OHLC · ${item.stale ? "Stale · " : ""}through ${stamp(maxTime)} UTC` : "";
     draw();
+  }
+
+  function candleReading([time, open, high, low, close]) {
+    reading.textContent = `${stamp(time)} UTC · O ${price.format(open)} · H ${price.format(high)} · L ${price.format(low)} · C ${price.format(close)}`;
+  }
+
+  function candleWidth() {
+    return clamp(interval / (to - from) * width * 0.68, 0.45, 17);
+  }
+
+  function candleX(time) {
+    const body = candleWidth();
+    return plot.left + body / 2 + (time - from) / (to - from) * (width - body);
   }
 
   function draw() {
@@ -66,46 +80,40 @@
     zoomButtons[0].disabled = !span || span >= maxTime - minTime;
     zoomButtons[1].disabled = !span || span <= Math.min(interval * 7, maxTime - minTime);
     reset.disabled = !span || (from === minTime && to === maxTime);
-    if (!span) {
-      line.removeAttribute("d");
-      area.removeAttribute("d");
+    const visible = points.filter(([time]) => time >= from && time <= to);
+    if (!span || !visible.length) {
+      candles.replaceChildren();
+      levels.replaceChildren();
       axes.replaceChildren();
       reading.textContent = "Data Unavailable";
       return;
     }
 
-    const visible = points.filter(([time]) => time >= from && time <= to);
-    // Include adjoining observations so the curve reaches the clipped viewport edges.
-    const segment = points.filter(([time]) => time >= from - interval && time <= to + interval);
-    const values = (visible.length ? visible : segment).map(([, value]) => value);
-    if (!values.length) {
-      line.removeAttribute("d");
-      area.removeAttribute("d");
-      axes.replaceChildren();
-      reading.textContent = "Data Unavailable for this range";
-      return;
-    }
-
-    const low = Math.min(...values);
-    const high = Math.max(...values);
-    const step = Math.max(1, Math.ceil(Math.max(high - low, 1) / 400) * 100);
-    const yMin = Math.floor(low / step) * step - step * 0.2;
-    const yMax = Math.ceil(high / step) * step + step * 0.2;
-    const x = time => plot.left + (time - from) / span * width;
+    const levelValues = floorLevels.map(({value}) => value);
+    const low = Math.min(...visible.map(candle => candle[3]), ...levelValues);
+    const high = Math.max(...visible.map(candle => candle[2]), ...levelValues);
+    const step = Math.max(100, Math.ceil(Math.max(high - low, 1) / 500) * 100);
+    const yMin = Math.floor(low / step) * step - step * 0.18;
+    const yMax = Math.ceil(high / step) * step + step * 0.18;
+    const bodyWidth = candleWidth();
     const y = value => plot.bottom - (value - yMin) / (yMax - yMin) * (plot.bottom - plot.top);
 
-    const groups = [[]];
-    segment.forEach((point, index) => {
-      if (index && point[0] - segment[index - 1][0] > interval * 1.5) groups.push([]);
-      groups.at(-1).push([x(point[0]), y(point[1])]);
-    });
-    const trace = group => group.map(([px, py], i) =>
-      `${i ? "L" : "M"}${px.toFixed(2)},${py.toFixed(2)}`).join("");
-    const drawable = groups.filter(group => group.length);
-    line.setAttribute("d", drawable.map(trace).join(""));
-    area.setAttribute("d", drawable.filter(group => group.length > 1).map(group =>
-      `${trace(group)}L${group.at(-1)[0]},${plot.bottom}L${group[0][0]},${plot.bottom}Z`
-    ).join(""));
+    candles.innerHTML = visible.map(([time, open, high, low, close]) => {
+      const px = candleX(time);
+      const upper = y(Math.max(open, close));
+      const bodyHeight = Math.max(0.55, Math.abs(y(open) - y(close)));
+      const color = close >= open ? "var(--green)" : "var(--red)";
+      return `<g data-candle-end="${time}" color="${color}">
+        <line x1="${px}" x2="${px}" y1="${y(high)}" y2="${y(low)}" stroke="currentColor" stroke-width=".8"/>
+        <rect x="${px - bodyWidth / 2}" y="${upper}" width="${bodyWidth}" height="${bodyHeight}" fill="currentColor"/>
+      </g>`;
+    }).join("");
+
+    levels.innerHTML = floorLevels.map(({key, value, color}) => {
+      const row = y(value);
+      return `<line data-floor="${key}" x1="${plot.left}" x2="${plot.right}" y1="${row}" y2="${row}"
+        stroke="${color}" stroke-width="1.7" stroke-dasharray="6 4"/>`;
+    }).join("");
 
     const grid = [];
     for (let value = Math.ceil(yMin / step) * step; value <= yMax; value += step) {
@@ -115,11 +123,10 @@
     }
     const format = span <= 2 * day ? hourFormat : dayFormat;
     axes.innerHTML = grid.join("") + [0, 0.33, 0.67, 1].map((fraction, index) =>
-      `<text x="${plot.left + fraction * width}" y="202"
+      `<text x="${plot.left + fraction * width}" y="442"
         text-anchor="${["start", "middle", "middle", "end"][index]}">${format.format((from + fraction * span) * 1000)}</text>`
     ).join("");
-    const last = visible.at(-1) ?? segment.at(-1);
-    reading.textContent = `${price.format(last[1])} · ${stamp(last[0])} UTC`;
+    candleReading(visible.at(-1));
   }
 
   function setView(start, span) {
@@ -149,12 +156,12 @@
     const nearest = points.filter(([time]) => time >= from && time <= to)
       .reduce((best, point) => !best || Math.abs(point[0] - cursor) < Math.abs(best[0] - cursor) ? point : best, null);
     if (!nearest) return;
-    const x = plot.left + (nearest[0] - from) / (to - from) * width;
+    const x = candleX(nearest[0]);
     for (const key of ["x1", "x2"]) guide.setAttribute(key, x);
     guide.setAttribute("y1", plot.top);
     guide.setAttribute("y2", plot.bottom);
     guide.setAttribute("visibility", "visible");
-    reading.textContent = `${price.format(nearest[1])} · ${stamp(nearest[0])} UTC`;
+    candleReading(nearest);
   }
 
   surface.addEventListener("wheel", event => {
@@ -209,13 +216,29 @@
     button.addEventListener("click", () => zoom(button.dataset.chartZoom === "in" ? 2 / 3 : 1.5, 0.5));
   }
   reset.addEventListener("click", () => selectRange(days));
-  window.renderBtcPriceChart = data => {
+  window.renderBtcPriceChart = (data, floors = {}) => {
     series = data ?? {};
+    floorLevels = [];
+    for (const [key, id, label, color] of [
+      ["structural", "btc-chart-structural", "Structural Floor", "var(--green)"],
+      ["tail_risk", "btc-chart-tail", "Tail Risk", "var(--red)"],
+    ]) {
+      const node = document.getElementById(id);
+      const value = Number(floors[key + "_value_usd"] ??
+        String(floors[key] ?? "").replace(/[~$,\s]/g, ""));
+      node.hidden = !Number.isFinite(value) || value <= 0;
+      if (!node.hidden) {
+        const status = floors.freshness?.[key];
+        node.textContent = `${label}: $${number.format(value)}${status?.status === "stale" ? " · Stale" : ""}`;
+        node.title = [floors[key + "_basis"], status?.as_of?.slice(0, 10)].filter(Boolean).join(" · ");
+        floorLevels.push({key, value, color});
+      }
+    }
     for (const button of rangeButtons) {
-      button.disabled = (series[resolutions[button.dataset.days][0]]?.points?.length ?? 0) < 2;
+      button.disabled = (series[resolutions[button.dataset.days][0]]?.candles?.length ?? 0) < 2;
     }
     const fallback = rangeButtons.find(button => !button.disabled);
-    if (!series[resolutions[days][0]] && fallback) days = Number(fallback.dataset.days);
+    if (!series[resolutions[days][0]]?.candles?.length && fallback) days = Number(fallback.dataset.days);
     selectRange(days);
   };
 })();

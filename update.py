@@ -221,6 +221,7 @@ def refresh_floors(floors, realized_prices, cvdd, today):
         day, value = observation
         when = datetime.combine(day, datetime.min.time(), timezone.utc)
         if track_value(floors, key, status, f"${value:,.0f}", when):
+            floors[key + "_value_usd"] = round(value)
             floors[key + "_basis"] = source
             floors[key + "_rationale"] = f"{rationale} Observation: {day.isoformat()}."
 
@@ -303,7 +304,7 @@ def main():
                 if history is not None:
                     metric["trend_series"] = history
 
-    daily_series, close, realized_prices = read_series(now_utc.date(), fetch_source)
+    daily_series, close, realized_prices, daily_ohlc = read_series(now_utc.date(), fetch_source)
     cvdd = cvdd_observation(download_report(CVDD, "Adler Insights CVDD"))
     refresh_floors(data["floors"], realized_prices, cvdd, now_utc.date())
     extended = read_extended(now_utc.date(), download_report, close, data["metrics"])
@@ -319,7 +320,7 @@ def main():
         if result is not None:
             points[name] = result
 
-    data["price_chart"] = read_price_chart(data.get("price_chart", {}), close, now_utc, fetch_source)
+    data["price_chart"] = read_price_chart(data.get("price_chart", {}), daily_ohlc, now_utc, fetch_source)
 
     data["meta"]["date"] = date_str
     data["meta"]["time_utc"] = time_str

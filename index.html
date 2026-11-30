@@ -88,10 +88,19 @@
       margin-bottom: 10px;
     }
     #score-title { text-align: center; color: var(--ink); font-size: 14px; }
-    .gauge-wrap { text-align: center; margin-bottom: 24px; }
-    .gauge-wrap svg { width: min(100%, 300px); height: auto; }
+    .score-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+      gap: 12px;
+      align-items: center;
+    }
+    .gauge-wrap { text-align: center; }
+    .gauge-wrap svg { width: min(100%, 174px); height: auto; }
+    .score-panel #score-title { margin-bottom: 2px; }
+    .score-panel .phase-lbl { font-size: 11px; }
+    .score-panel #score-coverage { font-size: 10px; }
     #score-coverage { color: var(--muted); font-size: 11px; font-weight: 400; }
-    .score-num { font-size: 32px; font-weight: 700; margin-top: -8px; }
+    .score-num { font-size: clamp(15px, 1.75vw, 23px); font-weight: 700; margin-top: -8px; }
     .phase-lbl { font-size: 13px; font-weight: 700; margin-top: 4px; }
 
     .bar-block { margin-bottom: 14px; }
@@ -105,8 +114,8 @@
     .floors-box {
       border: 1px solid #C8C4BA;
       border-radius: 12px;
-      padding: 16px;
-      margin-top: 20px;
+      padding: 10px 12px;
+      margin-top: 10px;
       background: #FBFBF8;
     }
     .floors-box .sec-title { color: var(--ink); font-size: 14px; }
@@ -117,8 +126,8 @@
     .f-red { color: var(--red); font-weight: 700; }
 
     .price-chart {
-      margin-top: 20px;
-      padding: 14px 14px 10px;
+      margin-top: 12px;
+      padding: 12px 12px 8px;
       border: 1px solid #C8C4BA;
       border-radius: 12px;
       background: #FBFBF8;
@@ -147,6 +156,15 @@
     .price-chart button[aria-pressed="true"] { background: #E1EEE8; color: #215C43; }
     .price-chart button:disabled { opacity: .4; cursor: default; }
     .price-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .price-chart-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11px; }
+    .chart-level::before {
+      content: "";
+      display: inline-block;
+      width: 15px;
+      margin-right: 4px;
+      border-top: 2px dashed currentColor;
+      vertical-align: middle;
+    }
     .price-chart svg text { fill: var(--muted); font: 12px system-ui, sans-serif; }
     .price-chart .plot-interaction { touch-action: none; cursor: crosshair; }
     .price-chart .plot-interaction:active { cursor: grabbing; }
@@ -254,6 +272,8 @@
 
     <div class="grid-main">
       <div>
+        <div class="score-panel">
+          <div>
         <div class="sec-title" id="score-title">COMPOSITE SCORE</div>
         <div class="gauge-wrap">
           <svg width="240" height="130" viewBox="0 0 240 130" aria-hidden="true">
@@ -268,6 +288,8 @@
           <div class="phase-lbl" id="score-coverage"></div>
         </div>
 
+          </div>
+          <div>
         <div class="bar-block">
           <div class="bar-label" id="int-lbl">Internal Exhaustion</div>
           <div class="bar-track" aria-hidden="true"><div class="bar-fill-green bar-possible" id="int-possible"></div><div class="bar-fill-green" id="int-bar"></div></div>
@@ -276,6 +298,9 @@
         <div class="bar-block">
           <div class="bar-label" id="ext-lbl">External Liquidity &amp; Macro</div>
           <div class="bar-track" aria-hidden="true"><div class="bar-fill-red bar-possible" id="ext-possible"></div><div class="bar-fill-red" id="ext-bar"></div></div>
+        </div>
+
+          </div>
         </div>
 
         <div class="floors-box">
@@ -295,22 +320,21 @@
             </div>
           </div>
           <div id="btc-chart-reading" class="price-chart-info">Loading chart data…</div>
-          <svg viewBox="0 0 480 208" aria-label="Bitcoin price chart">
+          <div class="price-chart-legend">
+            <span class="chart-level f-green" id="btc-chart-structural" hidden></span>
+            <span class="chart-level f-red" id="btc-chart-tail" hidden></span>
+          </div>
+          <svg viewBox="0 0 480 448" aria-label="Bitcoin candlestick chart">
             <defs>
-              <linearGradient id="btc-chart-fill" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#2E7D5B" stop-opacity=".24"/>
-                <stop offset="100%" stop-color="#2E7D5B" stop-opacity="0"/>
-              </linearGradient>
-              <clipPath id="btc-plot-clip"><rect x="5" y="8" width="405" height="174"/></clipPath>
+              <clipPath id="btc-plot-clip"><rect x="5" y="8" width="405" height="414"/></clipPath>
             </defs>
             <g id="btc-chart-axes" aria-hidden="true"></g>
             <g clip-path="url(#btc-plot-clip)" aria-hidden="true">
-              <path id="btc-chart-area" fill="url(#btc-chart-fill)"/>
-              <path id="btc-chart-line" fill="none" stroke="#2E7D5B" stroke-width="2"
-                    stroke-linejoin="round" stroke-linecap="round"/>
+              <g id="btc-chart-candles"></g>
+              <g id="btc-chart-levels"></g>
               <line id="btc-chart-guide" stroke="#A29D91" stroke-dasharray="3 3" visibility="hidden"/>
             </g>
-            <rect class="plot-interaction" id="btc-chart-interaction" x="5" y="8" width="405" height="174"
+            <rect class="plot-interaction" id="btc-chart-interaction" x="5" y="8" width="405" height="414"
                   fill="transparent" tabindex="0" aria-label="Use plus or minus to zoom and arrow keys to pan"/>
           </svg>
           <div class="price-chart-header">
@@ -457,7 +481,7 @@
     fetch("./data.json")
       .then(r => r.json())
       .then(d => {
-        window.renderBtcPriceChart?.(d.price_chart);
+        window.renderBtcPriceChart?.(d.price_chart, d.floors);
         document.getElementById("hdr-sub").textContent = `Live Market Audit — ${d.meta.date} (${d.meta.time_utc})`;
         document.getElementById("hdr-spot").textContent = `Spot: ${d.meta.spot_price}${sourceLabel(d.meta.freshness?.spot_price)}`;
         document.getElementById("hdr-chg").textContent = `(${d.meta.monthly_change} monthly)${sourceLabel(d.meta.freshness?.monthly_change)}`;

@@ -51,32 +51,43 @@ def kraken_candles(fetch, minutes):
     return next((rows for key, rows in pairs.items() if key != "last" and isinstance(rows, list)), [])
 
 
-def read_price_chart(previous, daily_close, now, fetch):
-    # A Kraken OHLC timestamp is the start of its interval. Plot the close
-    # at the end of the interval and omit the still-open candle.
-    def intraday(minutes):
-        seconds = minutes * 60
-        prices = daily_values(kraken_candles(fetch, minutes), lambda r: int(r[0]) + seconds, lambda r: r[4])
-        return prices
+def price_candles(rows, minutes, now):
+    finished = {}
+    for row in rows:
+        try:
+            end = int(row[0]) + minutes * 60
+            opening, high, low, close = map(float, row[1:5])
+        except (IndexError, TypeError, ValueError, OverflowError):
+            continue
+        prices = (opening, high, low, close)
+        if (end <= now.timestamp() and all(isfinite(price) and price > 0 for price in prices)
+                and low <= min(opening, close) <= max(opening, close) <= high):
+            finished[end] = (end, *prices)
+    return [finished[end] for end in sorted(finished)]
 
+
+def read_price_chart(previous, daily_rows, now, fetch):
+    # Kraken timestamps each bar at its start. The website keys each completed
+    # candle by its end so the newest displayed UTC time is the observation cutoff.
     with ThreadPoolExecutor(max_workers=2) as pool:
-        short, medium = pool.map(intraday, (15, 240))
-    daily = {
-        int(datetime.combine(day + timedelta(days=1), datetime.min.time(), timezone.utc).timestamp()): value
-        for day, value in daily_close.items()
-    }
+        short, medium = pool.map(lambda minutes: kraken_candles(fetch, minutes), (15, 240))
     result = {}
-    for key, prices, days in (("15m", short, 7), ("4h", medium, 90), ("1d", daily, 365)):
-        series = sorted((stamp, value) for stamp, value in prices.items() if stamp <= now.timestamp() and value > 0)
+    for key, rows, minutes, days in (
+        ("15m", short, 15, 7), ("4h", medium, 240, 90), ("1d", daily_rows, 1440, 365),
+    ):
+        series = price_candles(rows, minutes, now)
         existing = previous.get(key) or {}
-        saved = existing.get("points", [])
+        saved = existing.get("candles", [])
         if len(series) < 2 or (saved and series[-1][0] < saved[-1][0]):
             if saved:
                 result[key] = {**existing, "stale": True}
             continue
         earliest = series[-1][0] - days * 86400
-        trimmed = [point for point in series if point[0] >= earliest]
-        result[key] = {"points": trimmed, "stale": False}
+        trimmed = [candle for candle in series if candle[0] >= earliest]
+        if len(trimmed) >= 2:
+            result[key] = {"candles": trimmed, "stale": False}
+        elif saved:
+            result[key] = {**existing, "stale": True}
     return result
 
 
@@ -149,7 +160,7 @@ def read_series(today, fetch):
         "Cycle Clock": (cycle, "Cycle high on 2025-10-06"),
         "Total Stablecoin Market Cap": (stable_daily, "DefiLlama USD-pegged series"),
         "Exchange BTC Netflow": (net_daily, "Coin Metrics"),
-    }, closed_days, realized_prices
+    }, closed_days, realized_prices, candles
 
 
 def metric_signal(name, value, change):

@@ -7,16 +7,26 @@
   const guide = document.getElementById("btc-chart-guide");
   const reading = document.getElementById("btc-chart-reading");
   const source = document.getElementById("btc-chart-source");
-  const rangeButtons = [...panel.querySelectorAll("[data-days]")];
+  const rangeButtons = [...panel.querySelectorAll("[data-range]")];
   const zoomButtons = [...panel.querySelectorAll("[data-chart-zoom]")];
   const reset = panel.querySelector("[data-chart-reset]");
 
   const day = 86400;
-  const resolutions = {
-    1: ["15m", 15 * 60], 7: ["15m", 15 * 60],
-    30: ["4h", 4 * 3600], 90: ["4h", 4 * 3600], 365: ["1d", day],
+  const ranges = {
+    "4H": {series: "15m", duration: 4 * 3600},
+    "1D": {series: "15m", duration: day},
+    "7D": {series: "15m", duration: 7 * day},
+    "30D": {series: "4h", duration: 30 * day},
+    "90D": {series: "4h", duration: 90 * day},
+    "1Y": {series: "1d", duration: 365 * day},
+    "5Y": {series: "1w", years: 5},
   };
-  const labels = {"15m": "15 min", "4h": "4 h", "1d": "1 day"};
+  const intervals = {
+    "15m": {seconds: 15 * 60, label: "15 min"},
+    "4h": {seconds: 4 * 3600, label: "4 h"},
+    "1d": {seconds: day, label: "1 day"},
+    "1w": {seconds: 7 * day, label: "1 week"},
+  };
   const plot = {left: 5, right: 410, top: 8, bottom: 422};
   const width = plot.right - plot.left;
   const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
@@ -30,10 +40,13 @@
   const dayFormat = new Intl.DateTimeFormat("en-GB", {
     day: "numeric", month: "short", timeZone: "UTC",
   });
+  const monthFormat = new Intl.DateTimeFormat("en-GB", {
+    month: "short", year: "numeric", timeZone: "UTC",
+  });
   const stamp = time => new Date(time * 1000).toISOString().slice(0, 16).replace("T", " ");
 
   let series = {};
-  let days = 30;
+  let range = "30D";
   let points = [];
   let floorLevels = [];
   let interval = 0;
@@ -43,21 +56,26 @@
   let to = 0;
   const pointers = new Map();
 
-  function selectRange(nextDays) {
-    days = nextDays;
-    const [key, seconds] = resolutions[days];
+  function selectRange(nextRange) {
+    range = nextRange;
+    const config = ranges[range];
+    const {seconds, label} = intervals[config.series];
     interval = seconds;
-    const item = series[key];
+    const item = series[config.series];
     points = item?.candles ?? [];
     maxTime = points.at(-1)?.[0] ?? 0;
-    minTime = Math.max(points[0]?.[0] ?? 0, maxTime - days * day);
+    const start = new Date(maxTime * 1000);
+    const requestedStart = config.years
+      ? start.setUTCFullYear(start.getUTCFullYear() - config.years) / 1000
+      : maxTime - config.duration;
+    minTime = Math.max(points[0]?.[0] ?? 0, requestedStart);
     from = minTime;
     to = maxTime;
     for (const button of rangeButtons) {
-      button.setAttribute("aria-pressed", String(Number(button.dataset.days) === days));
+      button.setAttribute("aria-pressed", String(button.dataset.range === range));
     }
     source.textContent = points.length
-      ? ` · ${labels[key]} OHLC · ${item.stale ? "Stale · " : ""}through ${stamp(maxTime)} UTC` : "";
+      ? ` · ${label} OHLC · ${item.stale ? "Stale · " : ""}through ${stamp(maxTime)} UTC` : "";
     draw();
   }
 
@@ -121,7 +139,7 @@
       grid.push(`<path d="M${plot.left} ${row}H${plot.right}" stroke="#E4E1D9"/>
         <text x="417" y="${row + 4}">$${number.format(value)}</text>`);
     }
-    const format = span <= 2 * day ? hourFormat : dayFormat;
+    const format = span <= 2 * day ? hourFormat : span > 330 * day ? monthFormat : dayFormat;
     axes.innerHTML = grid.join("") + [0, 0.33, 0.67, 1].map((fraction, index) =>
       `<text x="${plot.left + fraction * width}" y="442"
         text-anchor="${["start", "middle", "middle", "end"][index]}">${format.format((from + fraction * span) * 1000)}</text>`
@@ -210,12 +228,12 @@
   });
 
   for (const button of rangeButtons) {
-    button.addEventListener("click", () => selectRange(Number(button.dataset.days)));
+    button.addEventListener("click", () => selectRange(button.dataset.range));
   }
   for (const button of zoomButtons) {
     button.addEventListener("click", () => zoom(button.dataset.chartZoom === "in" ? 2 / 3 : 1.5, 0.5));
   }
-  reset.addEventListener("click", () => selectRange(days));
+  reset.addEventListener("click", () => selectRange(range));
   window.renderBtcPriceChart = (data, floors = {}) => {
     series = data ?? {};
     floorLevels = [];
@@ -235,10 +253,10 @@
       }
     }
     for (const button of rangeButtons) {
-      button.disabled = (series[resolutions[button.dataset.days][0]]?.candles?.length ?? 0) < 2;
+      button.disabled = (series[ranges[button.dataset.range].series]?.candles?.length ?? 0) < 2;
     }
     const fallback = rangeButtons.find(button => !button.disabled);
-    if (!series[resolutions[days][0]]?.candles?.length && fallback) days = Number(fallback.dataset.days);
-    selectRange(days);
+    if (!series[ranges[range].series]?.candles?.length && fallback) range = fallback.dataset.range;
+    selectRange(range);
   };
 })();

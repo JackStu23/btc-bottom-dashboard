@@ -241,7 +241,9 @@ def main():
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     now_utc = datetime.now(timezone.utc)
     previous = data["scores"].get("live_range", {}).get("as_of")
-    if os.getenv("GITHUB_EVENT_NAME") == "schedule" and not refresh_due(previous, now_utc):
+    timed_refresh = (os.getenv("GITHUB_EVENT_NAME") == "schedule"
+                     or os.getenv("BTC_SCHEDULED_RETRY") == "true")
+    if timed_refresh and not refresh_due(previous, now_utc):
         print("This two-hour publication window already has a dashboard update.")
         return
     date_str = now_utc.strftime("%-d %B %Y")

@@ -5,6 +5,11 @@ on:
     # Retry checks throughout the window. The updater publishes at most once per two-hour slot.
     - cron: "3,23,43 * * * *"
   workflow_dispatch:
+    inputs:
+      scheduled_retry:
+        description: "Skip if this two-hour window is already published"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -26,6 +31,8 @@ jobs:
           python-version: "3.12"
 
       - name: Run updater
+        env:
+          BTC_SCHEDULED_RETRY: ${{ inputs.scheduled_retry && 'true' || 'false' }}
         run: python update.py
 
       - name: Commit and push updated data.json

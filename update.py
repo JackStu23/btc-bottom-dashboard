@@ -6,7 +6,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from extended_series import CVDD, cvdd_observation, read_extended
-from market_series import daily_window, metric_signal, read_series
+from market_series import daily_window, metric_signal, read_price_chart, read_series
 
 DATA_PATH = Path("data.json")
 SIGNALS = {
@@ -318,6 +318,8 @@ def main():
             continue
         if result is not None:
             points[name] = result
+
+    data["price_chart"] = read_price_chart(data.get("price_chart", {}), close, now_utc, fetch_source)
 
     data["meta"]["date"] = date_str
     data["meta"]["time_utc"] = time_str

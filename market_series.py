@@ -1,11 +1,12 @@
 """Daily observations for the BTC bottom dashboard's public sources."""
 
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from math import isfinite
 from statistics import mean
 
 COIN_METRICS = "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics"
-KRAKEN = "https://api.kraken.com/0/public/OHLC?pair=XBTUSD&interval=1440"
+KRAKEN = "https://api.kraken.com/0/public/OHLC?pair=XBTUSD&interval="
 HASH_RATE = "https://api.blockchain.info/charts/hash-rate?timespan=100days&format=json&sampled=false"
 STABLECOINS = "https://stablecoins.llama.fi/stablecoincharts/all"
 CYCLE_HIGH = date(2025, 10, 6)
@@ -39,6 +40,43 @@ def rolling_ratio(values, numerator_days, denominator_days):
             denominator = mean(values[d] for d in dates)
             if denominator > 0:
                 result[day] = mean(values[d] for d in dates[-numerator_days:]) / denominator
+    return result
+
+
+def kraken_candles(fetch, minutes):
+    response = fetch(f"{KRAKEN}{minutes}", f"Kraken BTC/USD ({minutes}m)")
+    pairs = response.get("result")
+    if response.get("error") or not isinstance(pairs, dict):
+        return []
+    return next((rows for key, rows in pairs.items() if key != "last" and isinstance(rows, list)), [])
+
+
+def read_price_chart(previous, daily_close, now, fetch):
+    # A Kraken OHLC timestamp is the start of its interval. Plot the close
+    # at the end of the interval and omit the still-open candle.
+    def intraday(minutes):
+        seconds = minutes * 60
+        prices = daily_values(kraken_candles(fetch, minutes), lambda r: int(r[0]) + seconds, lambda r: r[4])
+        return prices
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        short, medium = pool.map(intraday, (15, 240))
+    daily = {
+        int(datetime.combine(day + timedelta(days=1), datetime.min.time(), timezone.utc).timestamp()): value
+        for day, value in daily_close.items()
+    }
+    result = {}
+    for key, prices, days in (("15m", short, 7), ("4h", medium, 90), ("1d", daily, 365)):
+        series = sorted((stamp, value) for stamp, value in prices.items() if stamp <= now.timestamp() and value > 0)
+        existing = previous.get(key) or {}
+        saved = existing.get("points", [])
+        if len(series) < 2 or (saved and series[-1][0] < saved[-1][0]):
+            if saved:
+                result[key] = {**existing, "stale": True}
+            continue
+        earliest = series[-1][0] - days * 86400
+        trimmed = [point for point in series if point[0] >= earliest]
+        result[key] = {"points": trimmed, "stale": False}
     return result
 
 
@@ -82,10 +120,7 @@ def read_series(today, fetch):
         if price > 0 and day in mvrv_daily and day < today
     }
 
-    pairs = fetch(KRAKEN, "Kraken").get("result") or {}
-    if not isinstance(pairs, dict):
-        pairs = {}
-    candles = next((rows for key, rows in pairs.items() if key != "last"), [])
+    candles = kraken_candles(fetch, 1440)
     close = daily_values(candles, lambda row: utc_day(row[0]), lambda row: row[4])
     closed_days = {day: value for day, value in close.items() if day < today}
 

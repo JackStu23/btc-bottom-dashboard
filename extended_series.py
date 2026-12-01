@@ -288,7 +288,7 @@ def fred_rows(download, today):
 
     with ThreadPoolExecutor(max_workers=6) as pool:
         rows = {code: data for code, data in zip(FRED_SERIES, pool.map(fetch_series, FRED_SERIES))}
-    if all(rows[code] for code in ("PCEPI", "PCEPILFE", "NASDAQCOM", "DGS10")):
+    if all(rows[code] for code in ("PCEPI", "PCEPILFE", "NASDAQCOM")):
         return rows
 
     since = today.replace(day=1) - timedelta(days=470)
@@ -302,12 +302,40 @@ def fred_rows(download, today):
     return {code: data or fallback for code, data in rows.items()}
 
 
+def us10y_observation(download, today):
+    xml = download(TREASURY + str(today.year), "U.S. Treasury")
+    try:
+        feed = ElementTree.fromstring(xml)
+        observations = daily_values(
+            feed.iterfind(".//{*}properties"),
+            lambda row: date.fromisoformat((row.findtext("{*}NEW_DATE") or "")[:10]),
+            lambda row: row.findtext("{*}BC_10YEAR"),
+        )
+    except ElementTree.ParseError:
+        observations = {}
+    observation = select_yield(observations, today, "U.S. Treasury")
+    if observation is not None:
+        return observation
+
+    start = today - timedelta(days=14)
+    raw = download(FRED + f"DGS10&cosd={start}", "FRED 10-year yield fallback")
+    rows = csv.DictReader(io.StringIO(raw.decode("utf-8-sig", errors="replace")))
+    observations = daily_values(rows, lambda row: date.fromisoformat(row["observation_date"]),
+                                lambda row: row["DGS10"])
+    return select_yield(observations, today, "FRED · DGS10")
+
+
+def select_yield(values, today, source):
+    latest = max((day for day in values if 0 <= (today - day).days <= 7), default=None)
+    return (latest, values[latest], source) if latest is not None else None
+
+
 def macro_reading(rows, futures, today):
     def series(code):
         return daily_values(rows.get(code), lambda r: date.fromisoformat(r["observation_date"]), lambda r: r[code])
 
     pce, core, nasdaq, treasury = (series(code) for code in ("PCEPI", "PCEPILFE", "NASDAQCOM", "DGS10"))
-    if not all((pce, core, nasdaq, treasury)):
+    if not all((pce, core, nasdaq)):
         return None
     inflation_day = min(max(pce), max(core))
     previous_year = inflation_day.replace(year=inflation_day.year - 1)
@@ -323,16 +351,16 @@ def macro_reading(rows, futures, today):
         (core[prior_month] / core[prior_year] - 1) * 100
         if core.get(prior_year, 0) > 0 and prior_month in core else None
     )
-    source = "FRED · BEA PCE, Federal Reserve target rate, Nasdaq trend and U.S. Treasury yield"
+    source = "FRED · BEA PCE, Federal Reserve target rate and Nasdaq trend"
     return macro_summary(
-        inflation_day, total, underlying, previous_core, nasdaq, treasury,
-        cpi, fed_label, futures, source,
+        inflation_day, total, underlying, previous_core, nasdaq,
+        select_yield(treasury, today, "FRED · DGS10"), cpi, fed_label, futures, source,
     )
 
 
-def macro_summary(inflation_day, total, underlying, previous_core, nasdaq, treasury,
+def macro_summary(inflation_day, total, underlying, previous_core, nasdaq, us10y,
                   cpi, fed_label, futures, source):
-    day, rate_day = max(nasdaq), max(treasury)
+    day = max(nasdaq)
     equity_window = [d for d in nasdaq if day - timedelta(days=30) <= d <= day]
     equity_change = (nasdaq[day] / nasdaq[min(equity_window)] - 1) * 100
     odds_label = "Fed futures odds: Data Unavailable"
@@ -352,10 +380,15 @@ def macro_summary(inflation_day, total, underlying, previous_core, nasdaq, treas
         cpi_day, change, cpi_source = cpi
         cpi_label = f"CPI {change:+.1f}% m/m ({cpi_day:%b %Y})"
         source += f" · CPI: {cpi_source}"
+    yield_label = "US10Y: Data Unavailable"
+    if us10y is not None:
+        rate_day, rate, rate_source = us10y
+        yield_label = f"US10Y {rate:.2f}% ({rate_day:%d %b})"
+        source += f" · US10Y: {rate_source}"
     label = (f"PCE {total:.1f}% / core {underlying:.1f}% y/y ({inflation_day:%b %Y}) · "
              f"{cpi_label} · {fed_label}"
              f"Nasdaq {equity_change:+.1f}% (30d window) · "
-             f"US10Y {treasury[rate_day]:.2f}% ({rate_day:%d %b}) · "
+             f"{yield_label} · "
              f"{odds_label} · Tariffs: Data Unavailable")
     if futures:
         source += " · CDES Fed-funds-futures estimate"
@@ -363,12 +396,13 @@ def macro_summary(inflation_day, total, underlying, previous_core, nasdaq, treas
 
 
 def macro_direct(download, today, fed_page, futures):
-    sources = ((BEA_RELEASES, "BEA releases"), (NASDAQ, "Nasdaq via Yahoo"),
-               (TREASURY + str(today.year), "U.S. Treasury"))
+    sources = ((BEA_RELEASES, "BEA releases"), (NASDAQ, "Nasdaq via Yahoo"))
     with ThreadPoolExecutor(max_workers=4) as pool:
         cpi_result = pool.submit(read_cpi, download, today)
-        releases, quotes, yields = pool.map(lambda pair: download(*pair), sources)
+        yield_result = pool.submit(us10y_observation, download, today)
+        releases, quotes = pool.map(lambda pair: download(*pair), sources)
         cpi = cpi_result.result()
+        us10y = yield_result.result()
     path = re.search(rb'href="(/news/\d{4}/personal-income-and-outlays-[a-z]+-\d{4})"', releases)
     if not path:
         return None
@@ -382,23 +416,16 @@ def macro_direct(download, today, fed_page, futures):
     try:
         inflation_day = datetime.strptime(headline[1] + " " + path[1][-4:].decode("ascii"), "%B %Y").date()
         report = json.loads(quotes)["chart"]["result"][0]
-        treasury_data = ElementTree.fromstring(yields)
         total = float(headline[3]) * (1 if headline[2] == "increased" else -1)
         underlying = float(core[2]) * (1 if core[1] == "increased" else -1)
-    except (ValueError, KeyError, IndexError, TypeError, ElementTree.ParseError):
+    except (ValueError, KeyError, IndexError, TypeError):
         return None
     quote = report["indicators"]["quote"][0]
     nasdaq = daily_values(
         zip(report["timestamp"], quote["close"]), lambda r: utc_day(r[0]), lambda r: r[1],
     )
-    treasury = daily_values(
-        treasury_data.iterfind(".//{*}properties"),
-        lambda r: date.fromisoformat(r.findtext("{*}NEW_DATE")[:10]),
-        lambda r: r.findtext("{*}BC_10YEAR"),
-    )
     nasdaq = {d: v for d, v in nasdaq.items() if d < today and v > 0}
-    treasury = {d: v for d, v in treasury.items() if d <= today}
-    if not nasdaq or not treasury:
+    if not nasdaq:
         return None
 
     target = re.search(r"Fed funds target ([\d.]+[–-][\d.]+%)", page_text(fed_page))
@@ -410,9 +437,9 @@ def macro_direct(download, today, fed_page, futures):
         prior = re.search(core_pattern, page_text(download("https://www.bea.gov" + prior_path, "Prior BEA PCE release")))
         if prior:
             previous_core = float(prior[2]) * (1 if prior[1] == "increased" else -1)
-    source = "BEA release, Nasdaq via Yahoo Finance, U.S. Treasury, Fed target via CDES"
+    source = "BEA release, Nasdaq via Yahoo Finance, Fed target via CDES"
     return macro_summary(
-        inflation_day, total, underlying, previous_core, nasdaq, treasury,
+        inflation_day, total, underlying, previous_core, nasdaq, us10y,
         cpi, fed_label, futures, source,
     )
 

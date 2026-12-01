@@ -1,17 +1,17 @@
 {
   "meta": {
     "date": "1 December 2026",
-    "time_utc": "18:58 UTC",
-    "spot_price": "$60,832.00",
+    "time_utc": "19:04 UTC",
+    "spot_price": "$60,754.00",
     "monthly_change": "-21.92%",
     "score_delta_vs_prior": "Data Unavailable",
     "freshness": {
       "spot_price": {
-        "as_of": "2026-12-01T18:55:42+00:00",
+        "as_of": "2026-12-01T19:02:58+00:00",
         "status": "current"
       },
       "monthly_change": {
-        "as_of": "2026-12-01T18:55:42+00:00",
+        "as_of": "2026-12-01T19:02:58+00:00",
         "status": "current"
       }
     }
@@ -56,7 +56,7 @@
       }
     },
     "live_range": {
-      "as_of": "2026-12-01T18:58:09+00:00",
+      "as_of": "2026-12-01T19:04:55+00:00",
       "lower": 36.25,
       "upper": 36.25,
       "internal": {
@@ -93,7 +93,7 @@
       "total": 15,
       "missing": [],
       "phase_label": "Mid-Stage Bear / Distribution",
-      "delta_vs_prior": null
+      "delta_vs_prior": 0.0
     }
   },
   "floors": {
@@ -973,14 +973,14 @@
       "name": "Rates, Inflation & Risk Assets",
       "trend": "up",
       "color": "red",
-      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · CPI +0.4% m/m (Oct 2026) · Fed target 3.75–4.00% · Nasdaq -2.7% (30d window) · US10Y: Data Unavailable · Fed futures: 89% 25 bp hike (01 Dec) · Tariffs: Data Unavailable",
+      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · CPI: Data Unavailable · Fed target 3.75–4.00% · Nasdaq -2.7% (30d window) · US10Y 4.93% (30 Nov) · Fed futures: 89% 25 bp hike (01 Dec) · US effective tariffs 6.78% (Sep 2026)",
       "threshold": "Pivot",
       "status": "Threshold Not Met",
       "freshness": {
         "as_of": "2026-11-30T00:00:00+00:00",
         "status": "current"
       },
-      "source": "BEA release, Nasdaq via Yahoo Finance, Fed target via CDES · CPI: BLS public API · CUSR0000SA0 · CDES Fed-funds-futures estimate",
+      "source": "BEA release, Nasdaq via Yahoo Finance, Fed target via CDES · US10Y: U.S. Treasury via Fed Gazette · Tariffs: ETRX · Census imports, excluding HS 98/99 · CDES Fed-funds-futures estimate",
       "trend_series": {
         "as_of": "2026-11-30T00:00:00+00:00",
         "values": [
@@ -1049,13 +1049,6 @@
   "price_chart": {
     "15m": {
       "candles": [
-        [
-          1795545900,
-          60047.4,
-          60126.4,
-          59856.1,
-          59863.4
-        ],
         [
           1795546800,
           59866.6,
@@ -5759,6 +5752,13 @@
           60772.3,
           60423.9,
           60754.4
+        ],
+        [
+          1796151600,
+          60754.3,
+          60920.4,
+          60686.9,
+          60708.6
         ]
       ],
       "stale": false
@@ -13967,6 +13967,23 @@
         ]
       ],
       "stale": false
+    }
+  },
+  "macro_context": {
+    "us10y": {
+      "as_of": "2026-11-30",
+      "value": 4.93,
+      "source": "U.S. Treasury via Fed Gazette",
+      "url": "https://fedgazette.com/fed-data/treasury-yields.json",
+      "status": "current"
+    },
+    "us_effective_tariffs": {
+      "as_of": "2026-09-01",
+      "value": 6.7751,
+      "source": "ETRX · Census imports, excluding HS 98/99",
+      "url": "https://etrxindex.com/latest.json",
+      "next_release": "2026-12-08",
+      "status": "current"
     }
   }
 }

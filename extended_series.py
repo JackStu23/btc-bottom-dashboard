@@ -3,6 +3,7 @@
 import csv
 import io
 import json
+from math import isfinite
 import re
 import zipfile
 from xml.etree import ElementTree
@@ -25,8 +26,10 @@ BLS_CPI = "https://api.bls.gov/publicAPI/v2/timeseries/data/" + BLS_CPI_SERIES
 NASDAQ = "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?range=3mo&interval=1d"
 TREASURY = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml"
             "?data=daily_treasury_yield_curve&field_tdr_date_value=")
+TREASURY_MIRROR = "https://fedgazette.com/fed-data/treasury-yields.json"
+TARIFFS_ETRX = "https://etrxindex.com/latest.json"
 FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv?id="
-FRED_SERIES = ("PCEPI", "PCEPILFE", "CPIAUCSL", "NASDAQCOM", "DGS10", "DFEDTARU")
+FRED_SERIES = ("PCEPI", "PCEPILFE", "CPIAUCSL", "NASDAQCOM", "DFEDTARU")
 
 
 class TableRows(HTMLParser):
@@ -303,7 +306,8 @@ def fred_rows(download, today):
 
 
 def us10y_observation(download, today):
-    xml = download(TREASURY + str(today.year), "U.S. Treasury")
+    xml_url = TREASURY + str(today.year)
+    xml = download(xml_url, "U.S. Treasury")
     try:
         feed = ElementTree.fromstring(xml)
         observations = daily_values(
@@ -313,28 +317,92 @@ def us10y_observation(download, today):
         )
     except ElementTree.ParseError:
         observations = {}
-    observation = select_yield(observations, today, "U.S. Treasury")
+    observation = select_yield(observations, today, "U.S. Treasury", xml_url)
+    if observation is not None:
+        return observation
+
+    mirror = download(TREASURY_MIRROR, "Treasury rate mirror via Fed Gazette")
+    try:
+        payload = json.loads(mirror)
+        rows = [payload["latest"], *payload.get("history", [])] if payload.get("ok") is True and payload.get("source") == "U.S. Department of the Treasury" else []
+    except (ValueError, KeyError, TypeError, AttributeError):
+        rows = []
+    observations = daily_values(
+        rows, lambda row: datetime.strptime(row["date"], "%m/%d/%Y").date(), lambda row: row["10 Yr"],
+    )
+    observation = select_yield(observations, today, "U.S. Treasury via Fed Gazette", TREASURY_MIRROR)
     if observation is not None:
         return observation
 
     start = today - timedelta(days=14)
-    raw = download(FRED + f"DGS10&cosd={start}", "FRED 10-year yield fallback")
+    fred_url = FRED + f"DGS10&cosd={start}"
+    raw = download(fred_url, "FRED 10-year yield fallback")
     rows = csv.DictReader(io.StringIO(raw.decode("utf-8-sig", errors="replace")))
     observations = daily_values(rows, lambda row: date.fromisoformat(row["observation_date"]),
                                 lambda row: row["DGS10"])
-    return select_yield(observations, today, "FRED · DGS10")
+    return select_yield(observations, today, "FRED · DGS10", fred_url)
 
 
-def select_yield(values, today, source):
+def select_yield(values, today, source, url):
     latest = max((day for day in values if 0 <= (today - day).days <= 7), default=None)
-    return (latest, values[latest], source) if latest is not None else None
+    if latest is not None:
+        return {"as_of": latest.isoformat(), "value": values[latest], "source": source, "url": url}
+    return None
 
 
-def macro_reading(rows, futures, today):
+def tariff_observation(download, today):
+    raw = download(TARIFFS_ETRX, "ETRX US effective tariffs")
+    try:
+        data = json.loads(raw)
+        if data.get("index") != "ETRX":
+            return None
+        row = next(item for item in data["series"] if item["id"] == "ETRX-US")
+        month = date.fromisoformat(data["data_month"] + "-01")
+        rate = float(row["rate"])
+    except (ValueError, KeyError, StopIteration, TypeError, AttributeError):
+        return None
+    if not isfinite(rate) or rate < 0 or not 0 <= (today - month).days <= 120:
+        return None
+    observation = {
+        "as_of": month.isoformat(), "value": rate * 100,
+        "source": "ETRX · Census imports, excluding HS 98/99", "url": TARIFFS_ETRX,
+    }
+    try:
+        next_release = date.fromisoformat((data.get("next_print") or {}).get("release"))
+    except (TypeError, ValueError, AttributeError):
+        return observation
+    observation["next_release"] = next_release.isoformat()
+    return observation
+
+
+def refresh_context(today, download, previous):
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        yield_result = pool.submit(us10y_observation, download, today)
+        tariffs_result = pool.submit(tariff_observation, download, today)
+        candidates = {"us10y": yield_result.result(), "us_effective_tariffs": tariffs_result.result()}
+    for key, candidate in candidates.items():
+        saved = previous.get(key)
+        if candidate is not None and (saved is None or candidate["as_of"] >= saved["as_of"]):
+            next_release = candidate.get("next_release")
+            status = "stale" if next_release and next_release < today.isoformat() else "current"
+            previous[key] = {**candidate, "status": status}
+        elif saved is not None:
+            previous[key] = {**saved, "status": "stale"}
+
+
+def context_label(snapshot, label, date_format):
+    if snapshot is None:
+        return f"{label}: Data Unavailable"
+    date_label = date.fromisoformat(snapshot["as_of"]).strftime(date_format)
+    stale = " · Stale" if snapshot["status"] == "stale" else ""
+    return f"{label} {snapshot['value']:.2f}% ({date_label}{stale})"
+
+
+def macro_reading(rows, futures, today, context):
     def series(code):
         return daily_values(rows.get(code), lambda r: date.fromisoformat(r["observation_date"]), lambda r: r[code])
 
-    pce, core, nasdaq, treasury = (series(code) for code in ("PCEPI", "PCEPILFE", "NASDAQCOM", "DGS10"))
+    pce, core, nasdaq = (series(code) for code in ("PCEPI", "PCEPILFE", "NASDAQCOM"))
     if not all((pce, core, nasdaq)):
         return None
     inflation_day = min(max(pce), max(core))
@@ -354,11 +422,11 @@ def macro_reading(rows, futures, today):
     source = "FRED · BEA PCE, Federal Reserve target rate and Nasdaq trend"
     return macro_summary(
         inflation_day, total, underlying, previous_core, nasdaq,
-        select_yield(treasury, today, "FRED · DGS10"), cpi, fed_label, futures, source,
+        context, cpi, fed_label, futures, source,
     )
 
 
-def macro_summary(inflation_day, total, underlying, previous_core, nasdaq, us10y,
+def macro_summary(inflation_day, total, underlying, previous_core, nasdaq, context,
                   cpi, fed_label, futures, source):
     day = max(nasdaq)
     equity_window = [d for d in nasdaq if day - timedelta(days=30) <= d <= day]
@@ -380,29 +448,27 @@ def macro_summary(inflation_day, total, underlying, previous_core, nasdaq, us10y
         cpi_day, change, cpi_source = cpi
         cpi_label = f"CPI {change:+.1f}% m/m ({cpi_day:%b %Y})"
         source += f" · CPI: {cpi_source}"
-    yield_label = "US10Y: Data Unavailable"
-    if us10y is not None:
-        rate_day, rate, rate_source = us10y
-        yield_label = f"US10Y {rate:.2f}% ({rate_day:%d %b})"
-        source += f" · US10Y: {rate_source}"
+    yield_label = context_label(context.get("us10y"), "US10Y", "%d %b")
+    tariffs_label = context_label(context.get("us_effective_tariffs"), "US effective tariffs", "%b %Y")
+    for key, label in (("us10y", "US10Y"), ("us_effective_tariffs", "Tariffs")):
+        if key in context:
+            source += f" · {label}: {context[key]['source']}"
     label = (f"PCE {total:.1f}% / core {underlying:.1f}% y/y ({inflation_day:%b %Y}) · "
              f"{cpi_label} · {fed_label}"
              f"Nasdaq {equity_change:+.1f}% (30d window) · "
              f"{yield_label} · "
-             f"{odds_label} · Tariffs: Data Unavailable")
+             f"{odds_label} · {tariffs_label}")
     if futures:
         source += " · CDES Fed-funds-futures estimate"
     return make_reading(day, label, points, source, nasdaq, "30 calendar days · Nasdaq trading closes")
 
 
-def macro_direct(download, today, fed_page, futures):
+def macro_direct(download, today, fed_page, futures, context):
     sources = ((BEA_RELEASES, "BEA releases"), (NASDAQ, "Nasdaq via Yahoo"))
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    with ThreadPoolExecutor(max_workers=3) as pool:
         cpi_result = pool.submit(read_cpi, download, today)
-        yield_result = pool.submit(us10y_observation, download, today)
         releases, quotes = pool.map(lambda pair: download(*pair), sources)
         cpi = cpi_result.result()
-        us10y = yield_result.result()
     path = re.search(rb'href="(/news/\d{4}/personal-income-and-outlays-[a-z]+-\d{4})"', releases)
     if not path:
         return None
@@ -439,21 +505,22 @@ def macro_direct(download, today, fed_page, futures):
             previous_core = float(prior[2]) * (1 if prior[1] == "increased" else -1)
     source = "BEA release, Nasdaq via Yahoo Finance, Fed target via CDES"
     return macro_summary(
-        inflation_day, total, underlying, previous_core, nasdaq, us10y,
+        inflation_day, total, underlying, previous_core, nasdaq, context,
         cpi, fed_label, futures, source,
     )
 
 
-def read_extended(today, download, close, metrics):
+def read_extended(today, download, close, metrics, context):
     result = sopr_readings(today, download, metrics)
     etf = etf_csv_reading(download(ETF_CSV, "Farside CSV via 21bitcoin"))
     if etf is None or (today - etf[0]).days > 5:
         etf = etf_reading(download(ETF, "Farside")) or etf
     fed_page = download(FED_ODDS, "CDES Fed futures")
     futures = fed_futures_reading(fed_page, today)
-    macro = macro_direct(download, today, fed_page, futures)
+    refresh_context(today, download, context)
+    macro = macro_direct(download, today, fed_page, futures, context)
     if macro is None:
-        macro = macro_reading(fred_rows(download, today), futures, today)
+        macro = macro_reading(fred_rows(download, today), futures, today, context)
     result.update({
         "U.S. Spot Bitcoin ETF Flows": etf,
         "Futures Open Interest": oi_reading(download(OI, "Liqwall")),

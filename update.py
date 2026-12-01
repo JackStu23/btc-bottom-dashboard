@@ -307,7 +307,9 @@ def main():
     daily_series, close, realized_prices, daily_ohlc = read_series(now_utc.date(), fetch_source)
     cvdd = cvdd_observation(download_report(CVDD, "Adler Insights CVDD"))
     refresh_floors(data["floors"], realized_prices, cvdd, now_utc.date())
-    extended = read_extended(now_utc.date(), download_report, close, data["metrics"])
+    extended = read_extended(
+        now_utc.date(), download_report, close, data["metrics"], data.setdefault("macro_context", {}),
+    )
     for metric in data["metrics"]:
         name = metric["name"]
         if name in daily_series:

@@ -20,7 +20,8 @@ OI = "https://liqwall.com/open-interest/btc"
 COST = "https://btcbtfd.com/bitcoin-production-cost"
 FED_ODDS = "https://cdes.com/dashboards/fed-rates"
 BEA_RELEASES = "https://www.bea.gov/news/current-releases"
-BLS_CPI = "https://www.bls.gov/news.release/cpi.nr0.htm"
+BLS_CPI_SERIES = "CUSR0000SA0"
+BLS_CPI = "https://api.bls.gov/publicAPI/v2/timeseries/data/" + BLS_CPI_SERIES
 NASDAQ = "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?range=3mo&interval=1d"
 TREASURY = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml"
             "?data=daily_treasury_yield_curve&field_tdr_date_value=")
@@ -244,6 +245,41 @@ def fed_futures_reading(raw, today):
     return day, probability, step, direction
 
 
+def cpi_change(values, today, source):
+    months = {month: value for month, value in values.items()
+              if month <= today.replace(day=1) and value > 0}
+    if not months:
+        return None
+    latest = max(months)
+    previous = (latest - timedelta(days=1)).replace(day=1)
+    if previous not in months:
+        return None
+    return latest, (months[latest] / months[previous] - 1) * 100, source
+
+
+def read_cpi(download, today):
+    raw = download(BLS_CPI, "BLS CPI public API")
+    try:
+        payload = json.loads(raw)
+        series = payload["Results"]["series"] if payload["status"] == "REQUEST_SUCCEEDED" else []
+        rows = next((item["data"] for item in series if item["seriesID"] == BLS_CPI_SERIES), [])
+    except (ValueError, KeyError, TypeError):
+        rows = []
+    months = daily_values(
+        rows, lambda row: date(int(row["year"]), int(row["period"][1:]), 1),
+        lambda row: row["value"],
+    )
+    monthly = cpi_change(months, today, "BLS public API · " + BLS_CPI_SERIES)
+    if monthly is not None:
+        return monthly
+
+    csv_data = download(FRED + "CPIAUCSL", "FRED CPI fallback")
+    rows = csv.DictReader(io.StringIO(csv_data.decode("utf-8-sig", errors="replace")))
+    months = daily_values(rows, lambda row: date.fromisoformat(row["observation_date"]),
+                          lambda row: row["CPIAUCSL"])
+    return cpi_change(months, today, "BLS via FRED · CPIAUCSL")
+
+
 def fred_rows(download, today):
     def fetch_series(code):
         raw = download(FRED + code, "FRED " + code)
@@ -266,7 +302,7 @@ def fred_rows(download, today):
     return {code: data or fallback for code, data in rows.items()}
 
 
-def macro_reading(rows, futures):
+def macro_reading(rows, futures, today):
     def series(code):
         return daily_values(rows.get(code), lambda r: date.fromisoformat(r["observation_date"]), lambda r: r[code])
 
@@ -278,19 +314,7 @@ def macro_reading(rows, futures):
     if any(d not in values or values[d] <= 0 for values in (pce, core) for d in (inflation_day, previous_year)):
         return None
     total, underlying = ((values[inflation_day] / values[previous_year] - 1) * 100 for values in (pce, core))
-    cpi = series("CPIAUCSL")
-    cpi_label = ""
-    if cpi:
-        day_cpi = max(cpi)
-        year_ago = day_cpi.replace(year=day_cpi.year - 1)
-        if cpi.get(year_ago, 0) > 0:
-            cpi_yoy = (cpi[day_cpi] / cpi[year_ago] - 1) * 100
-            cpi_label = f"CPI {cpi_yoy:.1f}% y/y ({day_cpi:%b %Y}) · "
-        else:
-            prior_month = (day_cpi - timedelta(days=1)).replace(day=1)
-            if cpi.get(prior_month, 0) > 0:
-                cpi_mom = (cpi[day_cpi] / cpi[prior_month] - 1) * 100
-                cpi_label = f"CPI {cpi_mom:+.1f}% m/m ({day_cpi:%b %Y}) · "
+    cpi = cpi_change(series("CPIAUCSL"), today, "BLS via FRED · CPIAUCSL")
     fed = series("DFEDTARU")
     fed_label = f"Fed target upper {fed[max(fed)]:.2f}% ({max(fed):%d %b}) · " if fed else ""
     prior_month = (inflation_day - timedelta(days=1)).replace(day=1)
@@ -299,15 +323,15 @@ def macro_reading(rows, futures):
         (core[prior_month] / core[prior_year] - 1) * 100
         if core.get(prior_year, 0) > 0 and prior_month in core else None
     )
-    source = "FRED · BEA PCE, BLS CPI, Federal Reserve target rate, Nasdaq trend and U.S. Treasury yield"
+    source = "FRED · BEA PCE, Federal Reserve target rate, Nasdaq trend and U.S. Treasury yield"
     return macro_summary(
         inflation_day, total, underlying, previous_core, nasdaq, treasury,
-        cpi_label, fed_label, futures, source,
+        cpi, fed_label, futures, source,
     )
 
 
 def macro_summary(inflation_day, total, underlying, previous_core, nasdaq, treasury,
-                  cpi_label, fed_label, futures, source):
+                  cpi, fed_label, futures, source):
     day, rate_day = max(nasdaq), max(treasury)
     equity_window = [d for d in nasdaq if day - timedelta(days=30) <= d <= day]
     equity_change = (nasdaq[day] / nasdaq[min(equity_window)] - 1) * 100
@@ -323,8 +347,13 @@ def macro_summary(inflation_day, total, underlying, previous_core, nasdaq, treas
             points = 100
         elif direction == "cut" and probability >= 50:
             points = 50
+    cpi_label = "CPI: Data Unavailable"
+    if cpi is not None:
+        cpi_day, change, cpi_source = cpi
+        cpi_label = f"CPI {change:+.1f}% m/m ({cpi_day:%b %Y})"
+        source += f" · CPI: {cpi_source}"
     label = (f"PCE {total:.1f}% / core {underlying:.1f}% y/y ({inflation_day:%b %Y}) · "
-             f"{cpi_label}{fed_label}"
+             f"{cpi_label} · {fed_label}"
              f"Nasdaq {equity_change:+.1f}% (30d window) · "
              f"US10Y {treasury[rate_day]:.2f}% ({rate_day:%d %b}) · "
              f"{odds_label} · Tariffs: Data Unavailable")
@@ -334,10 +363,12 @@ def macro_summary(inflation_day, total, underlying, previous_core, nasdaq, treas
 
 
 def macro_direct(download, today, fed_page, futures):
-    sources = ((BEA_RELEASES, "BEA releases"), (BLS_CPI, "BLS CPI"),
-               (NASDAQ, "Nasdaq via Yahoo"), (TREASURY + str(today.year), "U.S. Treasury"))
+    sources = ((BEA_RELEASES, "BEA releases"), (NASDAQ, "Nasdaq via Yahoo"),
+               (TREASURY + str(today.year), "U.S. Treasury"))
     with ThreadPoolExecutor(max_workers=4) as pool:
-        releases, cpi, quotes, yields = pool.map(lambda pair: download(*pair), sources)
+        cpi_result = pool.submit(read_cpi, download, today)
+        releases, quotes, yields = pool.map(lambda pair: download(*pair), sources)
+        cpi = cpi_result.result()
     path = re.search(rb'href="(/news/\d{4}/personal-income-and-outlays-[a-z]+-\d{4})"', releases)
     if not path:
         return None
@@ -370,14 +401,6 @@ def macro_direct(download, today, fed_page, futures):
     if not nasdaq or not treasury:
         return None
 
-    cpi_match = re.search(
-        r"CONSUMER PRICE INDEX - ([A-Z]+ \d{4}) The Consumer Price Index for All Urban Consumers \(CPI-U\) (increased|decreased) ([\d.]+) percent",
-        page_text(cpi),
-    )
-    cpi_label = ""
-    if cpi_match:
-        sign = "+" if cpi_match[2] == "increased" else "-"
-        cpi_label = f"CPI {sign}{cpi_match[3]}% m/m ({cpi_match[1].title()}) · "
     target = re.search(r"Fed funds target ([\d.]+[–-][\d.]+%)", page_text(fed_page))
     fed_label = f"Fed target {target[1]} · " if target else ""
     previous_core = None
@@ -387,10 +410,10 @@ def macro_direct(download, today, fed_page, futures):
         prior = re.search(core_pattern, page_text(download("https://www.bea.gov" + prior_path, "Prior BEA PCE release")))
         if prior:
             previous_core = float(prior[2]) * (1 if prior[1] == "increased" else -1)
-    source = "BEA release, BLS CPI, Nasdaq via Yahoo Finance, U.S. Treasury, Fed target via CDES"
+    source = "BEA release, Nasdaq via Yahoo Finance, U.S. Treasury, Fed target via CDES"
     return macro_summary(
         inflation_day, total, underlying, previous_core, nasdaq, treasury,
-        cpi_label, fed_label, futures, source,
+        cpi, fed_label, futures, source,
     )
 
 
@@ -403,7 +426,7 @@ def read_extended(today, download, close, metrics):
     futures = fed_futures_reading(fed_page, today)
     macro = macro_direct(download, today, fed_page, futures)
     if macro is None:
-        macro = macro_reading(fred_rows(download, today), futures)
+        macro = macro_reading(fred_rows(download, today), futures, today)
     result.update({
         "U.S. Spot Bitcoin ETF Flows": etf,
         "Futures Open Interest": oi_reading(download(OI, "Liqwall")),

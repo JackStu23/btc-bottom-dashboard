@@ -23,13 +23,14 @@ FED_ODDS = "https://cdes.com/dashboards/fed-rates"
 BEA_RELEASES = "https://www.bea.gov/news/current-releases"
 BLS_CPI_SERIES = "CUSR0000SA0"
 BLS_CPI = "https://api.bls.gov/publicAPI/v2/timeseries/data/" + BLS_CPI_SERIES
+BLS_CPI_RELEASE = "https://www.bls.gov/news.release/cpi.nr0.htm"
 NASDAQ = "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?range=3mo&interval=1d"
 TREASURY = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml"
             "?data=daily_treasury_yield_curve&field_tdr_date_value=")
 TREASURY_MIRROR = "https://fedgazette.com/fed-data/treasury-yields.json"
 TARIFFS_ETRX = "https://etrxindex.com/latest.json"
 FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv?id="
-FRED_SERIES = ("PCEPI", "PCEPILFE", "CPIAUCSL", "NASDAQCOM", "DFEDTARU")
+FRED_SERIES = ("PCEPI", "PCEPILFE", "NASDAQCOM", "DFEDTARU")
 
 
 class TableRows(HTMLParser):
@@ -274,13 +275,36 @@ def read_cpi(download, today):
     )
     monthly = cpi_change(months, today, "BLS public API · " + BLS_CPI_SERIES)
     if monthly is not None:
-        return monthly
+        return cpi_snapshot(monthly, BLS_CPI)
+
+    release = page_text(download(BLS_CPI_RELEASE, "BLS CPI release"))
+    headline = re.search(r"CONSUMER PRICE INDEX\s*[-–—]\s*([A-Z]+ \d{4})", release)
+    change = re.search(
+        r"Urban Consumers \(CPI-U\) (increased|decreased|was unchanged)"
+        r"(?: ([\d.]+) percent)? on a seasonally adjusted basis in ([A-Za-z]+)",
+        release,
+    )
+    if headline and change:
+        try:
+            month = datetime.strptime(headline[1].title(), "%B %Y").date()
+            value = float(change[2] or 0) * (-1 if change[1] == "decreased" else 1)
+        except ValueError:
+            pass
+        else:
+            if month.strftime("%B") == change[3] and month <= today:
+                return cpi_snapshot((month, value, "BLS CPI release"), BLS_CPI_RELEASE)
 
     csv_data = download(FRED + "CPIAUCSL", "FRED CPI fallback")
     rows = csv.DictReader(io.StringIO(csv_data.decode("utf-8-sig", errors="replace")))
     months = daily_values(rows, lambda row: date.fromisoformat(row["observation_date"]),
                           lambda row: row["CPIAUCSL"])
-    return cpi_change(months, today, "BLS via FRED · CPIAUCSL")
+    monthly = cpi_change(months, today, "BLS via FRED · CPIAUCSL")
+    return cpi_snapshot(monthly, FRED + "CPIAUCSL") if monthly is not None else None
+
+
+def cpi_snapshot(monthly, url):
+    month, value, source = monthly
+    return {"as_of": month.isoformat(), "value": value, "source": source, "url": url}
 
 
 def fred_rows(download, today):
@@ -376,26 +400,32 @@ def tariff_observation(download, today):
 
 
 def refresh_context(today, download, previous):
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        yield_result = pool.submit(us10y_observation, download, today)
-        tariffs_result = pool.submit(tariff_observation, download, today)
-        candidates = {"us10y": yield_result.result(), "us_effective_tariffs": tariffs_result.result()}
+    providers = {
+        "us10y": us10y_observation,
+        "us_effective_tariffs": tariff_observation,
+        "cpi": read_cpi,
+    }
+    with ThreadPoolExecutor(max_workers=len(providers)) as pool:
+        pending = {key: pool.submit(fetch, download, today) for key, fetch in providers.items()}
+        candidates = {key: future.result() for key, future in pending.items()}
     for key, candidate in candidates.items():
         saved = previous.get(key)
         if candidate is not None and (saved is None or candidate["as_of"] >= saved["as_of"]):
             next_release = candidate.get("next_release")
-            status = "stale" if next_release and next_release < today.isoformat() else "current"
+            cpi_expired = key == "cpi" and (today - date.fromisoformat(candidate["as_of"])).days > 75
+            expired = cpi_expired or (next_release and next_release < today.isoformat())
+            status = "stale" if expired else "current"
             previous[key] = {**candidate, "status": status}
         elif saved is not None:
             previous[key] = {**saved, "status": "stale"}
 
 
-def context_label(snapshot, label, date_format):
+def context_label(snapshot, label, date_format, value_format=".2f", suffix=""):
     if snapshot is None:
         return f"{label}: Data Unavailable"
     date_label = date.fromisoformat(snapshot["as_of"]).strftime(date_format)
     stale = " · Stale" if snapshot["status"] == "stale" else ""
-    return f"{label} {snapshot['value']:.2f}% ({date_label}{stale})"
+    return f"{label} {snapshot['value']:{value_format}}%{suffix} ({date_label}{stale})"
 
 
 def macro_reading(rows, futures, today, context):
@@ -410,7 +440,6 @@ def macro_reading(rows, futures, today, context):
     if any(d not in values or values[d] <= 0 for values in (pce, core) for d in (inflation_day, previous_year)):
         return None
     total, underlying = ((values[inflation_day] / values[previous_year] - 1) * 100 for values in (pce, core))
-    cpi = cpi_change(series("CPIAUCSL"), today, "BLS via FRED · CPIAUCSL")
     fed = series("DFEDTARU")
     fed_label = f"Fed target upper {fed[max(fed)]:.2f}% ({max(fed):%d %b}) · " if fed else ""
     prior_month = (inflation_day - timedelta(days=1)).replace(day=1)
@@ -422,12 +451,12 @@ def macro_reading(rows, futures, today, context):
     source = "FRED · BEA PCE, Federal Reserve target rate and Nasdaq trend"
     return macro_summary(
         inflation_day, total, underlying, previous_core, nasdaq,
-        context, cpi, fed_label, futures, source,
+        context, fed_label, futures, source,
     )
 
 
 def macro_summary(inflation_day, total, underlying, previous_core, nasdaq, context,
-                  cpi, fed_label, futures, source):
+                  fed_label, futures, source):
     day = max(nasdaq)
     equity_window = [d for d in nasdaq if day - timedelta(days=30) <= d <= day]
     equity_change = (nasdaq[day] / nasdaq[min(equity_window)] - 1) * 100
@@ -443,14 +472,10 @@ def macro_summary(inflation_day, total, underlying, previous_core, nasdaq, conte
             points = 100
         elif direction == "cut" and probability >= 50:
             points = 50
-    cpi_label = "CPI: Data Unavailable"
-    if cpi is not None:
-        cpi_day, change, cpi_source = cpi
-        cpi_label = f"CPI {change:+.1f}% m/m ({cpi_day:%b %Y})"
-        source += f" · CPI: {cpi_source}"
+    cpi_label = context_label(context.get("cpi"), "CPI", "%b %Y", "+.1f", " m/m")
     yield_label = context_label(context.get("us10y"), "US10Y", "%d %b")
     tariffs_label = context_label(context.get("us_effective_tariffs"), "US effective tariffs", "%b %Y")
-    for key, label in (("us10y", "US10Y"), ("us_effective_tariffs", "Tariffs")):
+    for key, label in (("us10y", "US10Y"), ("us_effective_tariffs", "Tariffs"), ("cpi", "CPI")):
         if key in context:
             source += f" · {label}: {context[key]['source']}"
     label = (f"PCE {total:.1f}% / core {underlying:.1f}% y/y ({inflation_day:%b %Y}) · "
@@ -465,10 +490,8 @@ def macro_summary(inflation_day, total, underlying, previous_core, nasdaq, conte
 
 def macro_direct(download, today, fed_page, futures, context):
     sources = ((BEA_RELEASES, "BEA releases"), (NASDAQ, "Nasdaq via Yahoo"))
-    with ThreadPoolExecutor(max_workers=3) as pool:
-        cpi_result = pool.submit(read_cpi, download, today)
+    with ThreadPoolExecutor(max_workers=2) as pool:
         releases, quotes = pool.map(lambda pair: download(*pair), sources)
-        cpi = cpi_result.result()
     path = re.search(rb'href="(/news/\d{4}/personal-income-and-outlays-[a-z]+-\d{4})"', releases)
     if not path:
         return None
@@ -506,7 +529,7 @@ def macro_direct(download, today, fed_page, futures, context):
     source = "BEA release, Nasdaq via Yahoo Finance, Fed target via CDES"
     return macro_summary(
         inflation_day, total, underlying, previous_core, nasdaq, context,
-        cpi, fed_label, futures, source,
+        fed_label, futures, source,
     )
 
 

@@ -1,17 +1,17 @@
 {
   "meta": {
     "date": "2 December 2026",
-    "time_utc": "12:27 UTC",
-    "spot_price": "$60,024.00",
-    "monthly_change": "-22.86%",
+    "time_utc": "14:24 UTC",
+    "spot_price": "$59,373.00",
+    "monthly_change": "-23.72%",
     "score_delta_vs_prior": "Data Unavailable",
     "freshness": {
       "spot_price": {
-        "as_of": "2026-12-02T12:25:52+00:00",
+        "as_of": "2026-12-02T14:22:55+00:00",
         "status": "current"
       },
       "monthly_change": {
-        "as_of": "2026-12-02T12:25:52+00:00",
+        "as_of": "2026-12-02T14:22:55+00:00",
         "status": "current"
       }
     }
@@ -56,12 +56,12 @@
       }
     },
     "live_range": {
-      "as_of": "2026-12-02T12:27:17+00:00",
-      "lower": 33.75,
-      "upper": 38.75,
+      "as_of": "2026-12-02T14:24:09+00:00",
+      "lower": 36.25,
+      "upper": 36.25,
       "internal": {
-        "lower": 56.25,
-        "upper": 64.58
+        "lower": 60.42,
+        "upper": 60.42
       },
       "external": {
         "lower": 0.0,
@@ -77,8 +77,8 @@
           "upper": 50.0
         },
         "b3": {
-          "lower": 37.5,
-          "upper": 62.5
+          "lower": 50.0,
+          "upper": 50.0
         },
         "b4": {
           "lower": 0.0,
@@ -89,11 +89,11 @@
           "upper": 0.0
         }
       },
-      "covered": 14,
+      "covered": 15,
       "total": 15,
-      "missing": [
-        "Futures Open Interest"
-      ]
+      "missing": [],
+      "phase_label": "Mid-Stage Bear / Distribution",
+      "delta_vs_prior": null
     }
   },
   "floors": {
@@ -734,7 +734,7 @@
       "status": "Partial Reset",
       "freshness": {
         "as_of": "2026-12-01T00:00:00+00:00",
-        "status": "stale"
+        "status": "current"
       },
       "source": "Liqwall · covered BTC futures exchanges, USD",
       "trend_series": {
@@ -875,7 +875,7 @@
       "name": "Total Stablecoin Market Cap",
       "trend": "down",
       "color": "red",
-      "value": "$280.62B (-4.68% / 30d)",
+      "value": "$280.60B (-4.69% / 30d)",
       "threshold": "Flat/Exp.",
       "status": "Threshold Not Met",
       "freshness": {
@@ -916,7 +916,7 @@
           280749765173.0,
           280394496613.0,
           279764750062.0,
-          280615430052.15
+          280596821777.14
         ]
       }
     },
@@ -975,7 +975,7 @@
       "name": "Rates, Inflation & Risk Assets",
       "trend": "up",
       "color": "red",
-      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · CPI +0.4% m/m (Oct 2026) · Fed target 3.75–4.00% · Nasdaq -1.4% (30d window) · US10Y 4.93% (30 Nov) · Fed futures: 94% 25 bp hike (02 Dec) · US effective tariffs 6.78% (Sep 2026)",
+      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · CPI +0.4% m/m (Oct 2026) · Fed target 3.75–4.00% · Nasdaq -1.4% (30d window) · US10Y 4.93% (30 Nov) · Fed futures: 93% 25 bp hike (02 Dec) · US effective tariffs 6.78% (Sep 2026)",
       "threshold": "Pivot",
       "status": "Threshold Not Met",
       "freshness": {
@@ -1053,62 +1053,6 @@
   "price_chart": {
     "15m": {
       "candles": [
-        [
-          1795608900,
-          58572.6,
-          58585.1,
-          58394.6,
-          58475.0
-        ],
-        [
-          1795609800,
-          58475.0,
-          58637.1,
-          58382.7,
-          58601.9
-        ],
-        [
-          1795610700,
-          58601.8,
-          58689.8,
-          58547.5,
-          58616.5
-        ],
-        [
-          1795611600,
-          58616.2,
-          58680.2,
-          58543.7,
-          58656.0
-        ],
-        [
-          1795612500,
-          58665.8,
-          58804.5,
-          58476.4,
-          58678.2
-        ],
-        [
-          1795613400,
-          58678.2,
-          58839.3,
-          58569.8,
-          58758.0
-        ],
-        [
-          1795614300,
-          58775.9,
-          58827.7,
-          58155.0,
-          58200.8
-        ],
-        [
-          1795615200,
-          58213.2,
-          58375.7,
-          57919.2,
-          58012.6
-        ],
         [
           1795616100,
           57998.5,
@@ -5763,6 +5707,62 @@
           60018.8,
           59895.7,
           59992.0
+        ],
+        [
+          1796214600,
+          59991.9,
+          60087.1,
+          59877.2,
+          59891.4
+        ],
+        [
+          1796215500,
+          59891.4,
+          60060.5,
+          59880.9,
+          59963.9
+        ],
+        [
+          1796216400,
+          59963.9,
+          60005.5,
+          59916.4,
+          59962.1
+        ],
+        [
+          1796217300,
+          59955.6,
+          59957.6,
+          59719.6,
+          59841.9
+        ],
+        [
+          1796218200,
+          59841.8,
+          59953.2,
+          59830.3,
+          59850.0
+        ],
+        [
+          1796219100,
+          59850.1,
+          59963.9,
+          59765.8,
+          59845.2
+        ],
+        [
+          1796220000,
+          59845.2,
+          59845.2,
+          59714.7,
+          59775.6
+        ],
+        [
+          1796220900,
+          59775.6,
+          59800.9,
+          59164.2,
+          59294.7
         ]
       ],
       "stale": false

@@ -1,17 +1,17 @@
 {
   "meta": {
     "date": "3 December 2026",
-    "time_utc": "20:32 UTC",
-    "spot_price": "$52,393.00",
-    "monthly_change": "-32.43%",
+    "time_utc": "22:24 UTC",
+    "spot_price": "$53,854.00",
+    "monthly_change": "-30.79%",
     "score_delta_vs_prior": "Data Unavailable",
     "freshness": {
       "spot_price": {
-        "as_of": "2026-12-03T20:30:55+00:00",
+        "as_of": "2026-12-03T22:22:45+00:00",
         "status": "current"
       },
       "monthly_change": {
-        "as_of": "2026-12-03T20:30:55+00:00",
+        "as_of": "2026-12-03T22:22:45+00:00",
         "status": "current"
       }
     }
@@ -56,16 +56,16 @@
       }
     },
     "live_range": {
-      "as_of": "2026-12-03T20:32:31+00:00",
+      "as_of": "2026-12-03T22:24:42+00:00",
       "lower": 41.25,
-      "upper": 49.58,
+      "upper": 41.25,
       "internal": {
         "lower": 68.75,
         "upper": 68.75
       },
       "external": {
         "lower": 0.0,
-        "upper": 20.83
+        "upper": 0.0
       },
       "buckets": {
         "b1": {
@@ -82,18 +82,18 @@
         },
         "b4": {
           "lower": 0.0,
-          "upper": 33.33
+          "upper": 0.0
         },
         "b5": {
           "lower": 0.0,
           "upper": 0.0
         }
       },
-      "covered": 14,
+      "covered": 15,
       "total": 15,
-      "missing": [
-        "U.S. Spot Bitcoin ETF Flows"
-      ]
+      "missing": [],
+      "phase_label": "Mid-Stage Bear / Distribution",
+      "delta_vs_prior": null
     }
   },
   "floors": {
@@ -816,7 +816,7 @@
       "status": "Threshold Not Met",
       "freshness": {
         "as_of": "2026-12-02T00:00:00+00:00",
-        "status": "stale"
+        "status": "current"
       },
       "source": "Farside Investors · published 21bitcoin CSV",
       "trend_series": {
@@ -918,7 +918,7 @@
           280394496613.0,
           279764750062.0,
           280593426573.0,
-          280282043299.08
+          280280516125.06
         ]
       }
     },
@@ -977,7 +977,7 @@
       "name": "Rates, Inflation & Risk Assets",
       "trend": "up",
       "color": "red",
-      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · CPI +0.4% m/m (Oct 2026) · Fed target 3.75–4.00% · Nasdaq -1.9% (30d window) · US10Y 4.93% (30 Nov) · Fed futures: 97% 25 bp hike (03 Dec) · US effective tariffs 6.78% (Sep 2026)",
+      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · CPI +0.4% m/m (Oct 2026) · Fed target 3.75–4.00% · Nasdaq -1.9% (30d window) · US10Y 4.93% (30 Nov) · Fed futures: 94% 25 bp hike (03 Dec) · US effective tariffs 6.78% (Sep 2026)",
       "threshold": "Pivot",
       "status": "Threshold Not Met",
       "freshness": {
@@ -1057,55 +1057,6 @@
   "price_chart": {
     "15m": {
       "candles": [
-        [
-          1795725000,
-          60660.9,
-          60674.3,
-          60596.0,
-          60648.2
-        ],
-        [
-          1795725900,
-          60648.2,
-          60748.1,
-          60608.6,
-          60716.3
-        ],
-        [
-          1795726800,
-          60716.2,
-          60744.2,
-          60672.1,
-          60682.4
-        ],
-        [
-          1795727700,
-          60682.4,
-          60748.0,
-          60682.4,
-          60734.0
-        ],
-        [
-          1795728600,
-          60734.0,
-          60836.3,
-          60700.6,
-          60828.6
-        ],
-        [
-          1795729500,
-          60828.6,
-          60916.0,
-          60801.0,
-          60819.5
-        ],
-        [
-          1795730400,
-          60819.6,
-          60861.0,
-          60749.5,
-          60749.6
-        ],
         [
           1795731300,
           60749.6,
@@ -5767,6 +5718,55 @@
           53409.4,
           52150.6,
           52341.7
+        ],
+        [
+          1796330700,
+          52335.5,
+          52510.0,
+          51645.7,
+          51864.8
+        ],
+        [
+          1796331600,
+          51883.3,
+          52519.5,
+          51780.3,
+          52453.6
+        ],
+        [
+          1796332500,
+          52476.0,
+          52905.4,
+          51913.9,
+          52044.9
+        ],
+        [
+          1796333400,
+          52044.8,
+          54741.6,
+          52015.0,
+          54045.4
+        ],
+        [
+          1796334300,
+          54017.2,
+          54353.5,
+          53278.9,
+          53780.9
+        ],
+        [
+          1796335200,
+          53780.9,
+          53814.6,
+          53467.0,
+          53646.8
+        ],
+        [
+          1796336100,
+          53673.4,
+          53982.2,
+          53420.1,
+          53739.0
         ]
       ],
       "stale": false

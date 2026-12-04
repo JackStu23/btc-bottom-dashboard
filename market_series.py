@@ -70,10 +70,10 @@ def read_price_chart(previous, daily_rows, now, fetch):
     # Kraken timestamps each bar at its start. The website keys each completed
     # candle by its end so the newest displayed UTC time is the observation cutoff.
     with ThreadPoolExecutor(max_workers=3) as pool:
-        short, medium, weekly = pool.map(lambda minutes: kraken_candles(fetch, minutes), (15, 240, 10080))
+        short, medium, weekly = pool.map(lambda minutes: kraken_candles(fetch, minutes), (60, 240, 10080))
     result = {}
     for key, rows, minutes, days in (
-        ("15m", short, 15, 7), ("4h", medium, 240, 90), ("1d", daily_rows, 1440, 365),
+        ("1h", short, 60, 30), ("4h", medium, 240, 90), ("1d", daily_rows, 1440, 365),
         ("1w", weekly, 10080, 5 * 366 + 7),
     ):
         series = price_candles(rows, minutes, now)

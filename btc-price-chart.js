@@ -8,21 +8,22 @@
   const reading = document.getElementById("btc-chart-reading");
   const source = document.getElementById("btc-chart-source");
   const rangeButtons = [...panel.querySelectorAll("[data-range]")];
+  const intervalButtons = [...panel.querySelectorAll("[data-interval]")];
   const zoomButtons = [...panel.querySelectorAll("[data-chart-zoom]")];
   const reset = panel.querySelector("[data-chart-reset]");
 
   const day = 86400;
   const ranges = {
-    "4H": {series: "15m", duration: 4 * 3600},
-    "1D": {series: "15m", duration: day},
-    "7D": {series: "15m", duration: 7 * day},
-    "30D": {series: "4h", duration: 30 * day},
-    "90D": {series: "4h", duration: 90 * day},
-    "1Y": {series: "1d", duration: 365 * day},
-    "5Y": {series: "1w", years: 5},
+    "4H": {duration: 4 * 3600},
+    "1D": {duration: day},
+    "7D": {duration: 7 * day},
+    "30D": {duration: 30 * day},
+    "90D": {duration: 90 * day},
+    "1Y": {duration: 365 * day},
+    "5Y": {years: 5},
   };
   const intervals = {
-    "15m": {seconds: 15 * 60, label: "15 min"},
+    "1h": {seconds: 3600, label: "1 h"},
     "4h": {seconds: 4 * 3600, label: "4 h"},
     "1d": {seconds: day, label: "1 day"},
     "1w": {seconds: 7 * day, label: "1 week"},
@@ -47,6 +48,7 @@
 
   let series = {};
   let range = "30D";
+  let intervalKey = "4h";
   let points = [];
   let floorLevels = [];
   let interval = 0;
@@ -59,23 +61,30 @@
   function selectRange(nextRange) {
     range = nextRange;
     const config = ranges[range];
-    const {seconds, label} = intervals[config.series];
+    const {seconds, label} = intervals[intervalKey];
     interval = seconds;
-    const item = series[config.series];
+    const item = series[intervalKey];
     points = item?.candles ?? [];
     maxTime = points.at(-1)?.[0] ?? 0;
     const start = new Date(maxTime * 1000);
     const requestedStart = config.years
       ? start.setUTCFullYear(start.getUTCFullYear() - config.years) / 1000
       : maxTime - config.duration;
-    minTime = Math.max(points[0]?.[0] ?? 0, requestedStart);
+    const availableStart = points.length ? points[0][0] - interval : 0;
+    minTime = points.length ? Math.max(availableStart, Math.min(requestedStart, maxTime - interval)) : 0;
     from = minTime;
     to = maxTime;
     for (const button of rangeButtons) {
       button.setAttribute("aria-pressed", String(button.dataset.range === range));
     }
+    for (const button of intervalButtons) {
+      button.setAttribute("aria-pressed", String(button.dataset.interval === intervalKey));
+    }
+    const coverage = availableStart > requestedStart
+      ? ` · history starts ${stamp(availableStart)} UTC`
+      : requestedStart > maxTime - interval ? " · showing one full candle" : "";
     source.textContent = points.length
-      ? ` · ${label} OHLC · ${item.stale ? "Stale · " : ""}through ${stamp(maxTime)} UTC` : "";
+      ? ` · ${label} OHLC · ${item.stale ? "Stale · " : ""}through ${stamp(maxTime)} UTC${coverage}` : "";
     draw();
   }
 
@@ -98,7 +107,7 @@
     zoomButtons[0].disabled = !span || span >= maxTime - minTime;
     zoomButtons[1].disabled = !span || span <= Math.min(interval * 7, maxTime - minTime);
     reset.disabled = !span || (from === minTime && to === maxTime);
-    const visible = points.filter(([time]) => time >= from && time <= to);
+    const visible = points.filter(([time]) => time > from && time <= to);
     if (!span || !visible.length) {
       candles.replaceChildren();
       levels.replaceChildren();
@@ -171,7 +180,7 @@
   function showReading(event) {
     if (!points.length || to <= from) return;
     const cursor = from + fraction(event.clientX) * (to - from);
-    const nearest = points.filter(([time]) => time >= from && time <= to)
+    const nearest = points.filter(([time]) => time > from && time <= to)
       .reduce((best, point) => !best || Math.abs(point[0] - cursor) < Math.abs(best[0] - cursor) ? point : best, null);
     if (!nearest) return;
     const x = candleX(nearest[0]);
@@ -230,6 +239,12 @@
   for (const button of rangeButtons) {
     button.addEventListener("click", () => selectRange(button.dataset.range));
   }
+  for (const button of intervalButtons) {
+    button.addEventListener("click", () => {
+      intervalKey = button.dataset.interval;
+      selectRange(range);
+    });
+  }
   for (const button of zoomButtons) {
     button.addEventListener("click", () => zoom(button.dataset.chartZoom === "in" ? 2 / 3 : 1.5, 0.5));
   }
@@ -252,11 +267,12 @@
         floorLevels.push({key, value, color});
       }
     }
-    for (const button of rangeButtons) {
-      button.disabled = (series[ranges[button.dataset.range].series]?.candles?.length ?? 0) < 2;
+    for (const button of intervalButtons) {
+      button.disabled = !series[button.dataset.interval]?.candles?.length;
     }
-    const fallback = rangeButtons.find(button => !button.disabled);
-    if (!series[ranges[range].series]?.candles?.length && fallback) range = fallback.dataset.range;
+    const fallback = intervalButtons.find(button => !button.disabled);
+    if (!series[intervalKey]?.candles?.length && fallback) intervalKey = fallback.dataset.interval;
+    for (const button of rangeButtons) button.disabled = !fallback;
     selectRange(range);
   };
 })();

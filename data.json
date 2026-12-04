@@ -1,17 +1,17 @@
 {
   "meta": {
     "date": "4 December 2026",
-    "time_utc": "12:33 UTC",
-    "spot_price": "$52,220.00",
-    "monthly_change": "-33.40%",
+    "time_utc": "14:32 UTC",
+    "spot_price": "$51,768.00",
+    "monthly_change": "-33.88%",
     "score_delta_vs_prior": "Data Unavailable",
     "freshness": {
       "spot_price": {
-        "as_of": "2026-12-04T12:31:54+00:00",
+        "as_of": "2026-12-04T14:30:51+00:00",
         "status": "current"
       },
       "monthly_change": {
-        "as_of": "2026-12-04T12:31:54+00:00",
+        "as_of": "2026-12-04T14:30:51+00:00",
         "status": "current"
       }
     }
@@ -56,7 +56,7 @@
       }
     },
     "live_range": {
-      "as_of": "2026-12-04T12:33:13+00:00",
+      "as_of": "2026-12-04T14:32:32+00:00",
       "lower": 43.75,
       "upper": 43.75,
       "internal": {
@@ -877,7 +877,7 @@
       "name": "Total Stablecoin Market Cap",
       "trend": "down",
       "color": "red",
-      "value": "$279.51B (-4.46% / 30d)",
+      "value": "$279.48B (-4.47% / 30d)",
       "threshold": "Flat/Exp.",
       "status": "Threshold Not Met",
       "freshness": {
@@ -918,7 +918,7 @@
           279764750062.0,
           280593426573.0,
           280289174161.0,
-          279505309140.47
+          279478062371.26
         ]
       }
     },
@@ -977,7 +977,7 @@
       "name": "Rates, Inflation & Risk Assets",
       "trend": "up",
       "color": "red",
-      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · CPI +0.4% m/m (Oct 2026) · Fed target 3.75–4.00% · Nasdaq -2.4% (30d window) · US10Y 5.08% (03 Dec) · Fed futures: 93% 25 bp hike (04 Dec) · US effective tariffs 6.78% (Sep 2026)",
+      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · CPI +0.4% m/m (Oct 2026) · Fed target 3.75–4.00% · Nasdaq -2.4% (30d window) · US10Y 5.08% (03 Dec) · Fed futures: 99% 25 bp hike (04 Dec) · US effective tariffs 6.78% (Sep 2026)",
       "threshold": "Pivot",
       "status": "Threshold Not Met",
       "freshness": {
@@ -1057,20 +1057,6 @@
   "price_chart": {
     "1h": {
       "candles": [
-        [
-          1793797200,
-          78372.4,
-          78406.9,
-          77904.3,
-          78195.8
-        ],
-        [
-          1793800800,
-          78195.9,
-          78429.1,
-          78189.8,
-          78263.9
-        ],
         [
           1793804400,
           78263.9,
@@ -6096,6 +6082,20 @@
           51335.7,
           50883.4,
           51035.5
+        ],
+        [
+          1796389200,
+          51031.2,
+          52464.1,
+          50976.6,
+          51899.1
+        ],
+        [
+          1796392800,
+          51899.1,
+          52618.4,
+          51668.7,
+          51813.5
         ]
       ],
       "stale": false

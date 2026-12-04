@@ -1,17 +1,17 @@
 {
   "meta": {
     "date": "4 December 2026",
-    "time_utc": "00:27 UTC",
-    "spot_price": "$52,935.00",
-    "monthly_change": "-31.60%",
+    "time_utc": "02:23 UTC",
+    "spot_price": "$52,242.00",
+    "monthly_change": "-32.06%",
     "score_delta_vs_prior": "Data Unavailable",
     "freshness": {
       "spot_price": {
-        "as_of": "2026-12-04T00:25:57+00:00",
+        "as_of": "2026-12-04T02:22:57+00:00",
         "status": "current"
       },
       "monthly_change": {
-        "as_of": "2026-12-04T00:25:57+00:00",
+        "as_of": "2026-12-04T02:22:57+00:00",
         "status": "current"
       }
     }
@@ -56,7 +56,7 @@
       }
     },
     "live_range": {
-      "as_of": "2026-12-04T00:27:13+00:00",
+      "as_of": "2026-12-04T02:23:47+00:00",
       "lower": 43.75,
       "upper": 43.75,
       "internal": {
@@ -93,28 +93,28 @@
       "total": 15,
       "missing": [],
       "phase_label": "Mid-Stage Bear / Distribution",
-      "delta_vs_prior": 2.5
+      "delta_vs_prior": 0.0
     }
   },
   "floors": {
     "structural": "$52,799",
     "structural_basis": "Coin Metrics · PriceUSD ÷ MVRV",
     "structural_rationale": "Coin Metrics daily BTC PriceUSD divided by MVRV for the same UTC day. Observation: 2026-12-02.",
-    "tail_risk": "$47,281",
+    "tail_risk": "$47,401",
     "tail_risk_basis": "Adler Insights · CVDD",
-    "tail_risk_rationale": "Published Adler Insights CVDD model reference for the dated UTC observation. Observation: 2026-12-02.",
+    "tail_risk_rationale": "Published Adler Insights CVDD model reference for the dated UTC observation. Observation: 2026-12-03.",
     "freshness": {
       "structural": {
         "as_of": "2026-12-02T00:00:00+00:00",
         "status": "current"
       },
       "tail_risk": {
-        "as_of": "2026-12-02T00:00:00+00:00",
+        "as_of": "2026-12-03T00:00:00+00:00",
         "status": "current"
       }
     },
     "structural_value_usd": 52799,
-    "tail_risk_value_usd": 47281
+    "tail_risk_value_usd": 47401
   },
   "triggers": {
     "etf": "Pending (Net Outflows)",
@@ -395,18 +395,17 @@
       "name": "Puell Multiple",
       "trend": "down",
       "color": "ochre",
-      "value": "0.80×",
+      "value": "0.67×",
       "threshold": "< 0.50",
       "status": "Near Trigger",
       "freshness": {
-        "as_of": "2026-12-02T00:00:00+00:00",
+        "as_of": "2026-12-03T00:00:00+00:00",
         "status": "current"
       },
       "source": "Coin Metrics issuance",
       "trend_series": {
-        "as_of": "2026-12-02T00:00:00+00:00",
+        "as_of": "2026-12-03T00:00:00+00:00",
         "values": [
-          0.883433944012983,
           0.9872897865928094,
           1.0456804476974448,
           0.9100471478209922,
@@ -436,7 +435,8 @@
           0.7177654327651634,
           0.7069297133563901,
           0.7800836804618616,
-          0.8048104406220646
+          0.8048104406220646,
+          0.6701808840370154
         ]
       }
     },
@@ -445,18 +445,17 @@
       "name": "Hash Ribbons",
       "trend": "down",
       "color": "green",
-      "value": "0.975×",
+      "value": "0.973×",
       "threshold": "< 1.00",
       "status": "Triggered",
       "freshness": {
-        "as_of": "2026-12-02T00:00:00+00:00",
+        "as_of": "2026-12-03T00:00:00+00:00",
         "status": "current"
       },
       "source": "Coin Metrics HashRate · 30D / 60D SMA",
       "trend_series": {
-        "as_of": "2026-12-02T00:00:00+00:00",
+        "as_of": "2026-12-03T00:00:00+00:00",
         "values": [
-          1.0483027054786382,
           1.048861546180659,
           1.042853124510127,
           1.0424645683384284,
@@ -486,7 +485,8 @@
           0.9838045453021625,
           0.9779544858253995,
           0.9739817383555104,
-          0.9751029857878878
+          0.9751029857878878,
+          0.9726848525177788
         ]
       }
     },
@@ -811,7 +811,7 @@
       "name": "U.S. Spot Bitcoin ETF Flows",
       "trend": "down",
       "color": "red",
-      "value": "-$70M 1d · -$1.007B 7d · -$0.195B MTD",
+      "value": "-$295M 1d · -$1.232B 7d · -$0.419B MTD",
       "threshold": "Neutral/Pos",
       "status": "Threshold Not Met",
       "freshness": {
@@ -843,7 +843,7 @@
           -423.5,
           -314.4,
           190.2,
-          -70.5
+          -295.2
         ],
         "positions": [
           0.0,
@@ -877,18 +877,17 @@
       "name": "Total Stablecoin Market Cap",
       "trend": "down",
       "color": "red",
-      "value": "$280.29B (-4.48% / 30d)",
+      "value": "$279.47B (-4.48% / 30d)",
       "threshold": "Flat/Exp.",
       "status": "Threshold Not Met",
       "freshness": {
-        "as_of": "2026-12-03T00:00:00+00:00",
+        "as_of": "2026-12-04T00:00:00+00:00",
         "status": "current"
       },
       "source": "DefiLlama USD-pegged series",
       "trend_series": {
-        "as_of": "2026-12-03T00:00:00+00:00",
+        "as_of": "2026-12-04T00:00:00+00:00",
         "values": [
-          293426163630.0,
           292568015088.0,
           292083251855.0,
           291078019331.0,
@@ -918,7 +917,8 @@
           280394496613.0,
           279764750062.0,
           280593426573.0,
-          280289174161.3
+          280289174161.0,
+          279466817919.34
         ]
       }
     },
@@ -927,18 +927,17 @@
       "name": "Exchange BTC Netflow",
       "trend": "down",
       "color": "red",
-      "value": "+4,928.86 BTC",
+      "value": "+20,266.70 BTC",
       "threshold": "Net Outflow",
       "status": "Threshold Not Met",
       "freshness": {
-        "as_of": "2026-12-02T00:00:00+00:00",
+        "as_of": "2026-12-03T00:00:00+00:00",
         "status": "current"
       },
       "source": "Coin Metrics",
       "trend_series": {
-        "as_of": "2026-12-02T00:00:00+00:00",
+        "as_of": "2026-12-03T00:00:00+00:00",
         "values": [
-          -3039.273694420004,
           5999.4417225,
           -2401.9101277100017,
           1332.2174198699977,
@@ -968,7 +967,8 @@
           -1345.257765729999,
           9207.274590910001,
           5691.296166830001,
-          4928.86459673
+          4928.86459673,
+          20266.70217014999
         ]
       }
     },
@@ -977,14 +977,14 @@
       "name": "Rates, Inflation & Risk Assets",
       "trend": "up",
       "color": "red",
-      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · CPI +0.4% m/m (Oct 2026) · Fed target 3.75–4.00% · Nasdaq -2.4% (30d window) · US10Y 4.93% (30 Nov) · Fed futures: 94% 25 bp hike (03 Dec) · US effective tariffs 6.78% (Sep 2026)",
+      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · CPI +0.4% m/m (Oct 2026) · Fed target 3.75–4.00% · Nasdaq -2.4% (30d window) · US10Y 5.08% (03 Dec) · Fed futures: 94% 25 bp hike (03 Dec) · US effective tariffs 6.78% (Sep 2026)",
       "threshold": "Pivot",
       "status": "Threshold Not Met",
       "freshness": {
         "as_of": "2026-12-03T00:00:00+00:00",
         "status": "current"
       },
-      "source": "BEA release, Nasdaq via Yahoo Finance, Fed target via CDES · US10Y: U.S. Treasury via Fed Gazette · Tariffs: ETRX · Census imports, excluding HS 98/99 · CPI: BLS public API · CUSR0000SA0 · CDES Fed-funds-futures estimate",
+      "source": "BEA release, Nasdaq via Yahoo Finance, Fed target via CDES · US10Y: U.S. Treasury · Tariffs: ETRX · Census imports, excluding HS 98/99 · CPI: BLS public API · CUSR0000SA0 · CDES Fed-funds-futures estimate",
       "trend_series": {
         "as_of": "2026-12-03T00:00:00+00:00",
         "values": [
@@ -1057,62 +1057,6 @@
   "price_chart": {
     "15m": {
       "candles": [
-        [
-          1795738500,
-          60498.0,
-          60620.2,
-          60393.5,
-          60464.5
-        ],
-        [
-          1795739400,
-          60464.0,
-          60580.3,
-          60424.0,
-          60467.7
-        ],
-        [
-          1795740300,
-          60467.8,
-          60662.2,
-          60467.8,
-          60655.8
-        ],
-        [
-          1795741200,
-          60654.6,
-          60672.7,
-          60588.0,
-          60614.7
-        ],
-        [
-          1795742100,
-          60614.7,
-          60749.3,
-          60594.0,
-          60724.3
-        ],
-        [
-          1795743000,
-          60722.5,
-          60790.1,
-          60622.0,
-          60716.1
-        ],
-        [
-          1795743900,
-          60716.0,
-          60716.0,
-          60584.9,
-          60616.7
-        ],
-        [
-          1795744800,
-          60616.7,
-          60663.6,
-          60537.5,
-          60648.1
-        ],
         [
           1795745700,
           60648.2,
@@ -5767,6 +5711,62 @@
           52897.4,
           52501.9,
           52532.9
+        ],
+        [
+          1796344200,
+          52533.0,
+          53392.3,
+          52469.3,
+          53264.5
+        ],
+        [
+          1796345100,
+          53275.7,
+          53275.7,
+          52818.6,
+          53060.9
+        ],
+        [
+          1796346000,
+          53061.2,
+          53087.6,
+          52690.1,
+          52780.3
+        ],
+        [
+          1796346900,
+          52772.4,
+          53518.3,
+          52746.0,
+          53215.7
+        ],
+        [
+          1796347800,
+          53225.0,
+          53225.0,
+          52851.1,
+          53008.5
+        ],
+        [
+          1796348700,
+          53003.8,
+          53053.7,
+          52240.0,
+          52795.7
+        ],
+        [
+          1796349600,
+          52795.8,
+          52805.5,
+          52413.8,
+          52438.3
+        ],
+        [
+          1796350500,
+          52438.3,
+          52585.6,
+          52223.7,
+          52237.0
         ]
       ],
       "stale": false
@@ -13979,10 +13979,10 @@
   },
   "macro_context": {
     "us10y": {
-      "as_of": "2026-11-30",
-      "value": 4.93,
-      "source": "U.S. Treasury via Fed Gazette",
-      "url": "https://fedgazette.com/fed-data/treasury-yields.json",
+      "as_of": "2026-12-03",
+      "value": 5.08,
+      "source": "U.S. Treasury",
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
       "status": "current"
     },
     "us_effective_tariffs": {

@@ -1,17 +1,17 @@
 {
   "meta": {
     "date": "5 December 2026",
-    "time_utc": "06:29 UTC",
-    "spot_price": "$44,769.00",
-    "monthly_change": "-44.29%",
+    "time_utc": "08:29 UTC",
+    "spot_price": "$44,824.00",
+    "monthly_change": "-44.18%",
     "score_delta_vs_prior": "Data Unavailable",
     "freshness": {
       "spot_price": {
-        "as_of": "2026-12-05T06:28:53+00:00",
+        "as_of": "2026-12-05T08:27:51+00:00",
         "status": "current"
       },
       "monthly_change": {
-        "as_of": "2026-12-05T06:28:53+00:00",
+        "as_of": "2026-12-05T08:27:51+00:00",
         "status": "current"
       }
     }
@@ -56,7 +56,7 @@
       }
     },
     "live_range": {
-      "as_of": "2026-12-05T06:29:59+00:00",
+      "as_of": "2026-12-05T08:29:19+00:00",
       "lower": 50.0,
       "upper": 50.0,
       "internal": {
@@ -227,19 +227,17 @@
       "name": "STH SOPR",
       "trend": "down",
       "color": "green",
-      "value": "0.9894",
+      "value": "0.9682",
       "threshold": "< 1.00",
       "status": "Triggered",
       "freshness": {
-        "as_of": "2026-12-02T00:00:00+00:00",
+        "as_of": "2026-12-04T00:00:00+00:00",
         "status": "current"
       },
       "source": "BGeometrics public daily reports",
       "trend_series": {
-        "as_of": "2026-12-02T00:00:00+00:00",
+        "as_of": "2026-12-04T00:00:00+00:00",
         "values": [
-          0.9991,
-          0.997,
           1.0038,
           0.9988,
           0.9941,
@@ -268,7 +266,9 @@
           0.9948,
           0.9838,
           0.996,
-          0.9894
+          0.9894,
+          0.9655,
+          0.9682
         ],
         "positions": [
           0.0,
@@ -311,19 +311,17 @@
       "name": "LTH SOPR / Realized Loss",
       "trend": "down",
       "color": "green",
-      "value": "0.8989",
+      "value": "0.6926",
       "threshold": "< 1.00",
       "status": "Triggered",
       "freshness": {
-        "as_of": "2026-12-02T00:00:00+00:00",
+        "as_of": "2026-12-04T00:00:00+00:00",
         "status": "current"
       },
       "source": "BGeometrics public daily reports",
       "trend_series": {
-        "as_of": "2026-12-02T00:00:00+00:00",
+        "as_of": "2026-12-04T00:00:00+00:00",
         "values": [
-          1.0001,
-          0.873,
           1.0624,
           1.0093,
           0.9389,
@@ -352,7 +350,9 @@
           0.8873,
           0.7761,
           0.7301,
-          0.8989
+          0.8989,
+          0.7048,
+          0.6926
         ],
         "positions": [
           0.0,
@@ -811,7 +811,7 @@
       "name": "U.S. Spot Bitcoin ETF Flows",
       "trend": "down",
       "color": "red",
-      "value": "-$7M 1d · -$1.271B 7d · -$0.847B MTD",
+      "value": "-$536M 1d · -$1.799B 7d · -$1.375B MTD",
       "threshold": "Neutral/Pos",
       "status": "Threshold Not Met",
       "freshness": {
@@ -843,7 +843,7 @@
           -314.4,
           190.2,
           -715.6,
-          -7.3
+          -535.7
         ],
         "positions": [
           0.0,
@@ -877,7 +877,7 @@
       "name": "Total Stablecoin Market Cap",
       "trend": "down",
       "color": "red",
-      "value": "$278.88B (-4.52% / 30d)",
+      "value": "$278.85B (-4.53% / 30d)",
       "threshold": "Flat/Exp.",
       "status": "Threshold Not Met",
       "freshness": {
@@ -918,7 +918,7 @@
           280593426573.0,
           280288920658.0,
           279508218317.0,
-          278875183911.13
+          278849511459.62
         ]
       }
     },
@@ -1057,20 +1057,6 @@
   "price_chart": {
     "1h": {
       "candles": [
-        [
-          1793862000,
-          80318.3,
-          80623.3,
-          80303.9,
-          80564.6
-        ],
-        [
-          1793865600,
-          80564.6,
-          80725.9,
-          80228.6,
-          80301.9
-        ],
         [
           1793869200,
           80302.2,
@@ -6096,19 +6082,26 @@
           45206.5,
           44125.3,
           44253.6
+        ],
+        [
+          1796454000,
+          44255.1,
+          45105.7,
+          44154.3,
+          44884.4
+        ],
+        [
+          1796457600,
+          44884.6,
+          45240.6,
+          44634.6,
+          44777.1
         ]
       ],
       "stale": false
     },
     "4h": {
       "candles": [
-        [
-          1788667200,
-          79828.4,
-          80130.7,
-          79828.4,
-          80039.9
-        ],
         [
           1788681600,
           80039.9,
@@ -9888,6 +9881,13 @@
           46172.3,
           43000.0,
           44072.4
+        ],
+        [
+          1796457600,
+          44060.0,
+          45240.6,
+          43931.7,
+          44777.1
         ]
       ],
       "stale": false

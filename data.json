@@ -1,17 +1,17 @@
 {
   "meta": {
     "date": "7 December 2026",
-    "time_utc": "10:32 UTC",
-    "spot_price": "$47,893.00",
-    "monthly_change": "-36.97%",
+    "time_utc": "12:25 UTC",
+    "spot_price": "$47,370.00",
+    "monthly_change": "-37.61%",
     "score_delta_vs_prior": "Data Unavailable",
     "freshness": {
       "spot_price": {
-        "as_of": "2026-12-07T10:30:47+00:00",
+        "as_of": "2026-12-07T12:22:56+00:00",
         "status": "current"
       },
       "monthly_change": {
-        "as_of": "2026-12-07T10:30:47+00:00",
+        "as_of": "2026-12-07T12:22:56+00:00",
         "status": "current"
       }
     }
@@ -56,7 +56,7 @@
       }
     },
     "live_range": {
-      "as_of": "2026-12-07T10:32:07+00:00",
+      "as_of": "2026-12-07T12:25:04+00:00",
       "lower": 58.33,
       "upper": 58.33,
       "internal": {
@@ -100,21 +100,21 @@
     "structural": "$51,760",
     "structural_basis": "Coin Metrics · PriceUSD ÷ MVRV",
     "structural_rationale": "Coin Metrics daily BTC PriceUSD divided by MVRV for the same UTC day. Observation: 2026-12-06.",
-    "tail_risk": "$47,623",
+    "tail_risk": "$48,471",
     "tail_risk_basis": "Adler Insights · CVDD",
-    "tail_risk_rationale": "Published Adler Insights CVDD model reference for the dated UTC observation. Observation: 2026-12-05.",
+    "tail_risk_rationale": "Published Adler Insights CVDD model reference for the dated UTC observation. Observation: 2026-12-06.",
     "freshness": {
       "structural": {
         "as_of": "2026-12-06T00:00:00+00:00",
         "status": "current"
       },
       "tail_risk": {
-        "as_of": "2026-12-05T00:00:00+00:00",
+        "as_of": "2026-12-06T00:00:00+00:00",
         "status": "current"
       }
     },
     "structural_value_usd": 51760,
-    "tail_risk_value_usd": 47623
+    "tail_risk_value_usd": 48471
   },
   "triggers": {
     "etf": "Pending (Net Outflows)",
@@ -877,7 +877,7 @@
       "name": "Total Stablecoin Market Cap",
       "trend": "down",
       "color": "red",
-      "value": "$278.58B (-4.00% / 30d)",
+      "value": "$278.57B (-4.00% / 30d)",
       "threshold": "Flat/Exp.",
       "status": "Threshold Not Met",
       "freshness": {
@@ -918,7 +918,7 @@
           279508218317.0,
           278912248152.0,
           278137507259.0,
-          278577649473.27
+          278568238862.65
         ]
       }
     },
@@ -1057,20 +1057,6 @@
   "price_chart": {
     "1h": {
       "candles": [
-        [
-          1794049200,
-          75959.7,
-          75980.4,
-          75860.7,
-          75906.0
-        ],
-        [
-          1794052800,
-          75906.0,
-          75943.4,
-          75833.3,
-          75886.2
-        ],
         [
           1794056400,
           75886.3,
@@ -6096,19 +6082,26 @@
           48736.6,
           48060.1,
           48068.1
+        ],
+        [
+          1796641200,
+          48068.1,
+          48113.2,
+          47481.6,
+          47586.1
+        ],
+        [
+          1796644800,
+          47586.1,
+          47809.8,
+          47230.8,
+          47575.8
         ]
       ],
       "stale": false
     },
     "4h": {
       "candles": [
-        [
-          1788854400,
-          78886.5,
-          78909.4,
-          78166.6,
-          78447.4
-        ],
         [
           1788868800,
           78447.5,
@@ -9888,6 +9881,13 @@
           48500.0,
           47090.7,
           47841.7
+        ],
+        [
+          1796644800,
+          47852.9,
+          48736.6,
+          47230.8,
+          47575.8
         ]
       ],
       "stale": false

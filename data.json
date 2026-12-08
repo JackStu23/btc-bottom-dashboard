@@ -1,17 +1,17 @@
 {
   "meta": {
     "date": "8 December 2026",
-    "time_utc": "20:32 UTC",
-    "spot_price": "$47,680.00",
-    "monthly_change": "-37.14%",
+    "time_utc": "22:28 UTC",
+    "spot_price": "$47,381.00",
+    "monthly_change": "-35.96%",
     "score_delta_vs_prior": "Data Unavailable",
     "freshness": {
       "spot_price": {
-        "as_of": "2026-12-08T20:30:59+00:00",
+        "as_of": "2026-12-08T22:26:40+00:00",
         "status": "current"
       },
       "monthly_change": {
-        "as_of": "2026-12-08T20:30:59+00:00",
+        "as_of": "2026-12-08T22:26:40+00:00",
         "status": "current"
       }
     }
@@ -56,7 +56,7 @@
       }
     },
     "live_range": {
-      "as_of": "2026-12-08T20:32:40+00:00",
+      "as_of": "2026-12-08T22:28:09+00:00",
       "lower": 58.33,
       "upper": 58.33,
       "internal": {
@@ -914,7 +914,7 @@
           278912248152.0,
           278137507259.0,
           278599498767.0,
-          279393548758.92
+          279392902124.34
         ]
       }
     },
@@ -973,7 +973,7 @@
       "name": "Rates, Inflation & Risk Assets",
       "trend": "up",
       "color": "red",
-      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · CPI +0.4% m/m (Oct 2026) · Fed target 3.75–4.00% · Nasdaq -5.7% (30d window) · US10Y 5.01% (07 Dec) · Fed futures: 99% 25 bp hike (08 Dec) · US effective tariffs 6.78% (Sep 2026)",
+      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · CPI +0.4% m/m (Oct 2026) · Fed target 3.75–4.00% · Nasdaq -5.7% (30d window) · US10Y 5.01% (08 Dec) · Fed futures: 97% 25 bp hike (08 Dec) · US effective tariffs 6.78% (Sep 2026)",
       "threshold": "Pivot",
       "status": "Threshold Not Met",
       "freshness": {
@@ -1049,20 +1049,6 @@
   "price_chart": {
     "1h": {
       "candles": [
-        [
-          1794171600,
-          75827.9,
-          75836.0,
-          75652.4,
-          75652.4
-        ],
-        [
-          1794175200,
-          75652.5,
-          75691.9,
-          73444.3,
-          74089.8
-        ],
         [
           1794178800,
           74089.8,
@@ -6088,6 +6074,20 @@
           47844.3,
           47345.8,
           47658.3
+        ],
+        [
+          1796763600,
+          47658.3,
+          47838.5,
+          47421.3,
+          47442.3
+        ],
+        [
+          1796767200,
+          47458.7,
+          47537.9,
+          47365.9,
+          47409.8
         ]
       ],
       "stale": false
@@ -14300,7 +14300,7 @@
   },
   "macro_context": {
     "us10y": {
-      "as_of": "2026-12-07",
+      "as_of": "2026-12-08",
       "value": 5.01,
       "source": "U.S. Treasury",
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",

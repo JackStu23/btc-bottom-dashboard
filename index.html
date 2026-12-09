@@ -323,8 +323,9 @@
           </div>
           <div class="price-chart-controls" role="group" aria-label="Candle interval">
             <span class="price-chart-info">Candle interval</span>
+            <button type="button" data-interval="auto" aria-pressed="true" title="Choose a candle interval for the selected range">Auto</button>
             <button type="button" data-interval="1h" aria-pressed="false">1h</button>
-            <button type="button" data-interval="4h" aria-pressed="true">4h</button>
+            <button type="button" data-interval="4h" aria-pressed="false">4h</button>
             <button type="button" data-interval="1d" aria-pressed="false">1d</button>
             <button type="button" data-interval="1w" aria-pressed="false">1w</button>
           </div>
@@ -400,7 +401,7 @@
 
   <div class="text-panel audit-section" id="audit-view"></div>
 
-  <script src="./btc-price-chart.js"></script>
+  <script src="./btc-price-chart.js?v=range-auto"></script>
   <script>
     const COLOR_MAP = {
       green: "#2E7D5B",

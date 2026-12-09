@@ -14,13 +14,13 @@
 
   const day = 86400;
   const ranges = {
-    "4H": {duration: 4 * 3600},
-    "1D": {duration: day},
-    "7D": {duration: 7 * day},
-    "30D": {duration: 30 * day},
-    "90D": {duration: 90 * day},
-    "1Y": {duration: 365 * day},
-    "5Y": {years: 5},
+    "4H": {preferred: "1h", duration: 4 * 3600},
+    "1D": {preferred: "1h", duration: day},
+    "7D": {preferred: "1h", duration: 7 * day},
+    "30D": {preferred: "4h", duration: 30 * day},
+    "90D": {preferred: "4h", duration: 90 * day},
+    "1Y": {preferred: "1d", duration: 365 * day},
+    "5Y": {preferred: "1w", years: 5},
   };
   const intervals = {
     "1h": {seconds: 3600, label: "1 h"},
@@ -48,7 +48,7 @@
 
   let series = {};
   let range = "30D";
-  let intervalKey = "4h";
+  let intervalChoice = "auto";
   let points = [];
   let floorLevels = [];
   let interval = 0;
@@ -58,19 +58,50 @@
   let to = 0;
   const pointers = new Map();
 
+  function rangeStart(end, config) {
+    if (!config.years) return end - config.duration;
+    const start = new Date(end * 1000);
+    return start.setUTCFullYear(start.getUTCFullYear() - config.years) / 1000;
+  }
+
+  function historyBounds(key) {
+    const candles = series[key]?.candles;
+    return candles?.length
+      ? [candles[0][0] - intervals[key].seconds, candles.at(-1)[0]]
+      : null;
+  }
+
+  function automaticInterval(config) {
+    const preferred = config.preferred;
+    const keys = [preferred, ...Object.keys(intervals).filter(key => key !== preferred)];
+    let longest = preferred;
+    let longestSpan = 0;
+    for (const key of keys) {
+      const bounds = historyBounds(key);
+      if (!bounds) continue;
+      const [start, end] = bounds;
+      if (start <= rangeStart(end, config) &&
+          (key === preferred || intervals[key].seconds <= (config.duration ?? Infinity))) return key;
+      if (end - start > longestSpan) {
+        longestSpan = end - start;
+        longest = key;
+      }
+    }
+    return longest;
+  }
+
   function selectRange(nextRange) {
     range = nextRange;
     const config = ranges[range];
+    const autoKey = automaticInterval(config);
+    const intervalKey = intervalChoice === "auto" ? autoKey : intervalChoice;
     const {seconds, label} = intervals[intervalKey];
     interval = seconds;
     const item = series[intervalKey];
     points = item?.candles ?? [];
     maxTime = points.at(-1)?.[0] ?? 0;
-    const start = new Date(maxTime * 1000);
-    const requestedStart = config.years
-      ? start.setUTCFullYear(start.getUTCFullYear() - config.years) / 1000
-      : maxTime - config.duration;
-    const availableStart = points.length ? points[0][0] - interval : 0;
+    const requestedStart = rangeStart(maxTime, config);
+    const availableStart = historyBounds(intervalKey)?.[0] ?? 0;
     minTime = points.length ? Math.max(availableStart, Math.min(requestedStart, maxTime - interval)) : 0;
     from = minTime;
     to = maxTime;
@@ -78,10 +109,12 @@
       button.setAttribute("aria-pressed", String(button.dataset.range === range));
     }
     for (const button of intervalButtons) {
-      button.setAttribute("aria-pressed", String(button.dataset.interval === intervalKey));
+      button.setAttribute("aria-pressed", String(button.dataset.interval === intervalChoice));
     }
+    const autoHint = autoKey !== intervalKey && historyBounds(autoKey)?.[0] < availableStart
+      ? " · select Auto for more history" : "";
     const coverage = availableStart > requestedStart
-      ? ` · history starts ${stamp(availableStart)} UTC`
+      ? ` · history starts ${stamp(availableStart)} UTC${autoHint}`
       : requestedStart > maxTime - interval ? " · showing one full candle" : "";
     source.textContent = points.length
       ? ` · ${label} OHLC · ${item.stale ? "Stale · " : ""}through ${stamp(maxTime)} UTC${coverage}` : "";
@@ -241,7 +274,7 @@
   }
   for (const button of intervalButtons) {
     button.addEventListener("click", () => {
-      intervalKey = button.dataset.interval;
+      intervalChoice = button.dataset.interval;
       selectRange(range);
     });
   }
@@ -267,12 +300,13 @@
         floorLevels.push({key, value, color});
       }
     }
+    const hasHistory = Object.keys(intervals).some(key => historyBounds(key));
     for (const button of intervalButtons) {
-      button.disabled = !series[button.dataset.interval]?.candles?.length;
+      const key = button.dataset.interval;
+      button.disabled = key === "auto" ? !hasHistory : !historyBounds(key);
     }
-    const fallback = intervalButtons.find(button => !button.disabled);
-    if (!series[intervalKey]?.candles?.length && fallback) intervalKey = fallback.dataset.interval;
-    for (const button of rangeButtons) button.disabled = !fallback;
+    if (intervalChoice !== "auto" && !historyBounds(intervalChoice)) intervalChoice = "auto";
+    for (const button of rangeButtons) button.disabled = !hasHistory;
     selectRange(range);
   };
 })();

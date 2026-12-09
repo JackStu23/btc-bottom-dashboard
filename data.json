@@ -1,17 +1,17 @@
 {
   "meta": {
     "date": "9 December 2026",
-    "time_utc": "08:28 UTC",
-    "spot_price": "$48,063.00",
-    "monthly_change": "-34.90%",
+    "time_utc": "10:27 UTC",
+    "spot_price": "$48,757.00",
+    "monthly_change": "-34.30%",
     "score_delta_vs_prior": "Data Unavailable",
     "freshness": {
       "spot_price": {
-        "as_of": "2026-12-09T08:25:58+00:00",
+        "as_of": "2026-12-09T10:25:51+00:00",
         "status": "current"
       },
       "monthly_change": {
-        "as_of": "2026-12-09T08:25:58+00:00",
+        "as_of": "2026-12-09T10:25:51+00:00",
         "status": "current"
       }
     }
@@ -56,7 +56,7 @@
       }
     },
     "live_range": {
-      "as_of": "2026-12-09T08:28:06+00:00",
+      "as_of": "2026-12-09T10:27:08+00:00",
       "lower": 50.0,
       "upper": 65.0,
       "internal": {
@@ -811,7 +811,7 @@
       "name": "U.S. Spot Bitcoin ETF Flows",
       "trend": "down",
       "color": "red",
-      "value": "-$16M 1d · -$0.863B 7d · -$1.177B MTD",
+      "value": "+$418M 1d · -$0.429B 7d · -$0.743B MTD",
       "threshold": "Neutral/Pos",
       "status": "Threshold Not Met",
       "freshness": {
@@ -842,7 +842,7 @@
           -715.6,
           -535.7,
           214.0,
-          -15.9
+          418.2
         ],
         "positions": [
           0.033333333333333326,
@@ -875,7 +875,7 @@
       "name": "Total Stablecoin Market Cap",
       "trend": "down",
       "color": "red",
-      "value": "$280.09B (-3.40% / 30d)",
+      "value": "$280.13B (-3.39% / 30d)",
       "threshold": "Flat/Exp.",
       "status": "Threshold Not Met",
       "freshness": {
@@ -916,7 +916,7 @@
           278137507259.0,
           278599498767.0,
           279389931351.0,
-          280092514956.27
+          280126385025.64
         ]
       }
     },
@@ -1053,20 +1053,6 @@
   "price_chart": {
     "1h": {
       "candles": [
-        [
-          1794214800,
-          73777.1,
-          74476.6,
-          73601.8,
-          74459.6
-        ],
-        [
-          1794218400,
-          74462.0,
-          74626.8,
-          74000.0,
-          74191.0
-        ],
         [
           1794222000,
           74187.9,
@@ -6092,6 +6078,20 @@
           48526.0,
           47575.9,
           48231.0
+        ],
+        [
+          1796806800,
+          48232.3,
+          48532.3,
+          47959.2,
+          48516.5
+        ],
+        [
+          1796810400,
+          48507.5,
+          48600.0,
+          48103.4,
+          48147.7
         ]
       ],
       "stale": false

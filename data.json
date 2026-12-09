@@ -1,17 +1,17 @@
 {
   "meta": {
-    "date": "8 December 2026",
-    "time_utc": "22:28 UTC",
-    "spot_price": "$47,381.00",
-    "monthly_change": "-35.96%",
+    "date": "9 December 2026",
+    "time_utc": "00:25 UTC",
+    "spot_price": "$47,407.00",
+    "monthly_change": "-36.57%",
     "score_delta_vs_prior": "Data Unavailable",
     "freshness": {
       "spot_price": {
-        "as_of": "2026-12-08T22:26:40+00:00",
+        "as_of": "2026-12-09T00:23:55+00:00",
         "status": "current"
       },
       "monthly_change": {
-        "as_of": "2026-12-08T22:26:40+00:00",
+        "as_of": "2026-12-09T00:23:55+00:00",
         "status": "current"
       }
     }
@@ -56,7 +56,7 @@
       }
     },
     "live_range": {
-      "as_of": "2026-12-08T22:28:09+00:00",
+      "as_of": "2026-12-09T00:25:32+00:00",
       "lower": 58.33,
       "upper": 58.33,
       "internal": {
@@ -495,18 +495,17 @@
       "name": "Est. Production Cost & Ratio",
       "trend": "flat",
       "color": "green",
-      "value": "$61,515 · 0.77× close/cost",
+      "value": "$55,876 · 0.85× close/cost",
       "threshold": "< 1.00x",
       "status": "Triggered",
       "freshness": {
-        "as_of": "2026-12-07T00:00:00+00:00",
+        "as_of": "2026-12-08T00:00:00+00:00",
         "status": "current"
       },
       "source": "BTCBTFD all-in cost model · Kraken BTC/USD daily close",
       "trend_series": {
-        "as_of": "2026-12-07T00:00:00+00:00",
+        "as_of": "2026-12-08T00:00:00+00:00",
         "values": [
-          1.2534003623011363,
           1.251088973346044,
           1.5084355507252905,
           1.4796569304961709,
@@ -536,7 +535,8 @@
           0.7754448434250863,
           0.759528258915622,
           0.7693198954363029,
-          0.7705430438649943
+          0.7705430438649943,
+          0.8462537182341829
         ],
         "positions": [
           0.0,
@@ -583,14 +583,13 @@
       "threshold": "< 0.80",
       "status": "Triggered",
       "freshness": {
-        "as_of": "2026-12-07T00:00:00+00:00",
+        "as_of": "2026-12-08T00:00:00+00:00",
         "status": "current"
       },
       "source": "Kraken BTC/USD",
       "trend_series": {
-        "as_of": "2026-12-07T00:00:00+00:00",
+        "as_of": "2026-12-08T00:00:00+00:00",
         "values": [
-          1.0350592169932151,
           1.0214190234948828,
           1.0286731195828622,
           1.0077057040969704,
@@ -620,7 +619,8 @@
           0.6396591353027811,
           0.607240310148302,
           0.6560719022602254,
-          0.6718490418135741
+          0.6718490418135741,
+          0.6715598098928295
         ]
       }
     },
@@ -629,17 +629,16 @@
       "name": "Crypto Fear & Greed Index",
       "trend": "down",
       "color": "green",
-      "value": "7",
+      "value": "5",
       "threshold": "10–20",
       "status": "Triggered",
       "freshness": {
-        "as_of": "2026-12-08T00:00:00+00:00",
+        "as_of": "2026-12-09T00:00:00+00:00",
         "status": "current"
       },
       "trend_series": {
-        "as_of": "2026-12-08T00:00:00+00:00",
+        "as_of": "2026-12-09T00:00:00+00:00",
         "values": [
-          28,
           29,
           32,
           29,
@@ -669,7 +668,8 @@
           9,
           8,
           6,
-          7
+          7,
+          5
         ]
       },
       "source": "Alternative.me"
@@ -679,18 +679,17 @@
       "name": "Cycle Clock",
       "trend": "up",
       "color": "red",
-      "value": "428d / 61.1w",
+      "value": "429d / 61.3w",
       "threshold": "55–60w",
       "status": "Threshold Not Met",
       "freshness": {
-        "as_of": "2026-12-08T00:00:00+00:00",
+        "as_of": "2026-12-09T00:00:00+00:00",
         "status": "current"
       },
       "source": "Cycle high on 2025-10-06",
       "trend_series": {
-        "as_of": "2026-12-08T00:00:00+00:00",
+        "as_of": "2026-12-09T00:00:00+00:00",
         "values": [
-          398,
           399,
           400,
           401,
@@ -720,7 +719,8 @@
           425,
           426,
           427,
-          428
+          428,
+          429
         ]
       }
     },
@@ -729,18 +729,17 @@
       "name": "Futures Open Interest",
       "trend": "down",
       "color": "ochre",
-      "value": "$21.2B (-27.4% / 29d)",
+      "value": "$20.5B (-31.2% / 29d)",
       "threshold": "Deleveraged",
       "status": "Partial Reset",
       "freshness": {
-        "as_of": "2026-12-07T00:00:00+00:00",
+        "as_of": "2026-12-08T00:00:00+00:00",
         "status": "current"
       },
       "source": "Liqwall · covered BTC futures exchanges, USD",
       "trend_series": {
-        "as_of": "2026-12-07T00:00:00+00:00",
+        "as_of": "2026-12-08T00:00:00+00:00",
         "values": [
-          29.2,
           29.8,
           29.7,
           29.0,
@@ -769,7 +768,8 @@
           20.9,
           19.8,
           20.6,
-          21.2
+          21.2,
+          20.5
         ],
         "positions": [
           0.033333333333333326,
@@ -914,7 +914,7 @@
           278912248152.0,
           278137507259.0,
           278599498767.0,
-          279392902124.34
+          279389931350.59
         ]
       }
     },
@@ -973,16 +973,16 @@
       "name": "Rates, Inflation & Risk Assets",
       "trend": "up",
       "color": "red",
-      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · CPI +0.4% m/m (Oct 2026) · Fed target 3.75–4.00% · Nasdaq -5.7% (30d window) · US10Y 5.01% (08 Dec) · Fed futures: 97% 25 bp hike (08 Dec) · US effective tariffs 6.78% (Sep 2026)",
+      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · CPI +0.4% m/m (Oct 2026) · Fed target 3.75–4.00% · Nasdaq -4.9% (30d window) · US10Y 5.01% (08 Dec) · Fed futures: 99% 25 bp hike (08 Dec) · US effective tariffs 6.78% (Sep 2026 · Stale)",
       "threshold": "Pivot",
       "status": "Threshold Not Met",
       "freshness": {
-        "as_of": "2026-12-07T00:00:00+00:00",
+        "as_of": "2026-12-08T00:00:00+00:00",
         "status": "current"
       },
       "source": "BEA release, Nasdaq via Yahoo Finance, Fed target via CDES · US10Y: U.S. Treasury · Tariffs: ETRX · Census imports, excluding HS 98/99 · CPI: BLS public API · CUSR0000SA0 · CDES Fed-funds-futures estimate",
       "trend_series": {
-        "as_of": "2026-12-07T00:00:00+00:00",
+        "as_of": "2026-12-08T00:00:00+00:00",
         "values": [
           25253.140625,
           25065.869140625,
@@ -1003,28 +1003,30 @@
           24689.009765625,
           24773.01953125,
           24186.779296875,
-          23826.0390625
+          23826.0390625,
+          24026.10546875
         ],
         "positions": [
+          0.033333333333333326,
           0.06666666666666665,
           0.09999999999999998,
           0.1333333333333333,
           0.16666666666666663,
-          0.19999999999999996,
+          0.2666666666666667,
           0.30000000000000004,
           0.33333333333333337,
           0.3666666666666667,
           0.4,
-          0.43333333333333335,
+          0.5,
           0.5333333333333333,
           0.5666666666666667,
-          0.6,
-          0.6666666666666667,
+          0.6333333333333333,
+          0.7333333333333334,
           0.7666666666666666,
           0.8,
           0.8333333333333334,
           0.8666666666666667,
-          0.9,
+          0.9666666666666667,
           1.0
         ],
         "period": "30 calendar days · Nasdaq trading closes"
@@ -1049,20 +1051,6 @@
   "price_chart": {
     "1h": {
       "candles": [
-        [
-          1794178800,
-          74089.8,
-          74689.9,
-          73955.0,
-          74387.1
-        ],
-        [
-          1794182400,
-          74387.1,
-          75622.8,
-          74365.5,
-          74737.9
-        ],
         [
           1794186000,
           74742.4,
@@ -6088,19 +6076,26 @@
           47537.9,
           47365.9,
           47409.8
+        ],
+        [
+          1796770800,
+          47409.7,
+          47619.8,
+          47278.1,
+          47527.8
+        ],
+        [
+          1796774400,
+          47527.8,
+          47559.0,
+          47188.6,
+          47285.0
         ]
       ],
       "stale": false
     },
     "4h": {
       "candles": [
-        [
-          1788984000,
-          78576.7,
-          78918.0,
-          78146.0,
-          78210.6
-        ],
         [
           1788998400,
           78210.6,
@@ -9880,19 +9875,19 @@
           47844.3,
           46180.0,
           47658.3
+        ],
+        [
+          1796774400,
+          47658.3,
+          47838.5,
+          47188.6,
+          47285.0
         ]
       ],
       "stale": false
     },
     "1d": {
       "candles": [
-        [
-          1765152000,
-          89240.1,
-          91713.7,
-          87777.0,
-          90435.1
-        ],
         [
           1765238400,
           90435.1,
@@ -12447,6 +12442,13 @@
           48736.6,
           45846.1,
           47400.0
+        ],
+        [
+          1796774400,
+          47400.0,
+          48143.7,
+          46180.0,
+          47285.0
         ]
       ],
       "stale": false
@@ -14312,7 +14314,7 @@
       "source": "ETRX · Census imports, excluding HS 98/99",
       "url": "https://etrxindex.com/latest.json",
       "next_release": "2026-12-08",
-      "status": "current"
+      "status": "stale"
     },
     "cpi": {
       "as_of": "2026-10-01",

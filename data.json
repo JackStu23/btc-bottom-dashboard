@@ -1,17 +1,17 @@
 {
   "meta": {
     "date": "9 December 2026",
-    "time_utc": "04:30 UTC",
-    "spot_price": "$47,347.00",
-    "monthly_change": "-36.69%",
+    "time_utc": "06:30 UTC",
+    "spot_price": "$47,603.00",
+    "monthly_change": "-36.03%",
     "score_delta_vs_prior": "Data Unavailable",
     "freshness": {
       "spot_price": {
-        "as_of": "2026-12-09T04:28:56+00:00",
+        "as_of": "2026-12-09T06:28:58+00:00",
         "status": "current"
       },
       "monthly_change": {
-        "as_of": "2026-12-09T04:28:56+00:00",
+        "as_of": "2026-12-09T06:28:58+00:00",
         "status": "current"
       }
     }
@@ -56,16 +56,16 @@
       }
     },
     "live_range": {
-      "as_of": "2026-12-09T04:30:22+00:00",
+      "as_of": "2026-12-09T06:30:45+00:00",
       "lower": 50.0,
-      "upper": 50.0,
+      "upper": 65.0,
       "internal": {
         "lower": 83.33,
         "upper": 83.33
       },
       "external": {
         "lower": 0.0,
-        "upper": 0.0
+        "upper": 37.5
       },
       "buckets": {
         "b1": {
@@ -86,14 +86,14 @@
         },
         "b5": {
           "lower": 0.0,
-          "upper": 0.0
+          "upper": 100.0
         }
       },
-      "covered": 15,
+      "covered": 14,
       "total": 15,
-      "missing": [],
-      "phase_label": "Late-Stage Bear Market — Value Without Liquidity",
-      "delta_vs_prior": -8.33
+      "missing": [
+        "Rates, Inflation & Risk Assets"
+      ]
     }
   },
   "floors": {
@@ -875,7 +875,7 @@
       "name": "Total Stablecoin Market Cap",
       "trend": "down",
       "color": "red",
-      "value": "$280.10B (-3.40% / 30d)",
+      "value": "$280.09B (-3.41% / 30d)",
       "threshold": "Flat/Exp.",
       "status": "Threshold Not Met",
       "freshness": {
@@ -916,7 +916,7 @@
           278137507259.0,
           278599498767.0,
           279389931351.0,
-          280101355038.53
+          280086835812.19
         ]
       }
     },
@@ -974,10 +974,10 @@
       "bucket": 5,
       "name": "Rates, Inflation & Risk Assets",
       "trend": "up",
-      "color": "red",
-      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · CPI +0.4% m/m (Oct 2026) · Fed target 3.75–4.00% · Nasdaq -4.9% (30d window) · US10Y 5.01% (08 Dec) · Fed futures: 97% 25 bp hike (08 Dec) · US effective tariffs 6.56% (Oct 2026)",
+      "color": "grey",
+      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · CPI +0.4% m/m (Oct 2026) · Fed target 3.75–4.00% · Nasdaq -4.9% (30d window) · US10Y 5.01% (08 Dec) · Fed futures: 70% 50 bp hike (09 Dec) · US effective tariffs 6.56% (Oct 2026)",
       "threshold": "Pivot",
-      "status": "Threshold Not Met",
+      "status": "Not Scored",
       "freshness": {
         "as_of": "2026-12-08T00:00:00+00:00",
         "status": "current"
@@ -1006,7 +1006,7 @@
           24773.01953125,
           24186.779296875,
           23826.0390625,
-          24026.10546875
+          24026.109375
         ],
         "positions": [
           0.033333333333333326,
@@ -1053,20 +1053,6 @@
   "price_chart": {
     "1h": {
       "candles": [
-        [
-          1794200400,
-          74764.5,
-          75000.0,
-          74654.0,
-          74722.4
-        ],
-        [
-          1794204000,
-          74722.4,
-          74722.4,
-          74228.5,
-          74381.6
-        ],
         [
           1794207600,
           74381.6,
@@ -6092,6 +6078,20 @@
           47447.6,
           46800.0,
           47411.1
+        ],
+        [
+          1796792400,
+          47411.1,
+          47540.9,
+          47305.5,
+          47520.0
+        ],
+        [
+          1796796000,
+          47520.0,
+          47649.5,
+          47418.6,
+          47528.9
         ]
       ],
       "stale": false

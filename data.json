@@ -1,17 +1,17 @@
 {
   "meta": {
     "date": "10 December 2026",
-    "time_utc": "04:33 UTC",
-    "spot_price": "$48,839.00",
-    "monthly_change": "-34.43%",
+    "time_utc": "06:24 UTC",
+    "spot_price": "$48,753.00",
+    "monthly_change": "-34.77%",
     "score_delta_vs_prior": "Data Unavailable",
     "freshness": {
       "spot_price": {
-        "as_of": "2026-12-10T04:31:56+00:00",
+        "as_of": "2026-12-10T06:21:53+00:00",
         "status": "current"
       },
       "monthly_change": {
-        "as_of": "2026-12-10T04:31:56+00:00",
+        "as_of": "2026-12-10T06:21:53+00:00",
         "status": "current"
       }
     }
@@ -56,7 +56,7 @@
       }
     },
     "live_range": {
-      "as_of": "2026-12-10T04:33:22+00:00",
+      "as_of": "2026-12-10T06:24:05+00:00",
       "lower": 58.33,
       "upper": 73.33,
       "internal": {
@@ -811,7 +811,7 @@
       "name": "U.S. Spot Bitcoin ETF Flows",
       "trend": "down",
       "color": "red",
-      "value": "+$116M 1d · -$0.503B 7d · -$0.627B MTD",
+      "value": "+$177M 1d · -$0.442B 7d · -$0.566B MTD",
       "threshold": "Neutral/Pos",
       "status": "Threshold Not Met",
       "freshness": {
@@ -843,7 +843,7 @@
           -535.7,
           214.0,
           418.2,
-          116.2
+          177.1
         ],
         "positions": [
           0.0,
@@ -877,7 +877,7 @@
       "name": "Total Stablecoin Market Cap",
       "trend": "down",
       "color": "red",
-      "value": "$280.80B (-2.88% / 30d)",
+      "value": "$280.79B (-2.88% / 30d)",
       "threshold": "Flat/Exp.",
       "status": "Threshold Not Met",
       "freshness": {
@@ -918,7 +918,7 @@
           278599498767.0,
           279389931351.0,
           280210779309.0,
-          280795192018.76
+          280786830527.95
         ]
       }
     },
@@ -977,7 +977,7 @@
       "name": "Rates, Inflation & Risk Assets",
       "trend": "up",
       "color": "grey",
-      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · CPI +0.4% m/m (Oct 2026) · Fed target 3.75–4.00% · Nasdaq -4.7% (30d window) · US10Y 4.92% (09 Dec) · Fed futures: 72% 50 bp hike (09 Dec) · US effective tariffs 6.56% (Oct 2026)",
+      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · CPI +0.4% m/m (Oct 2026) · Fed target 3.75–4.00% · Nasdaq -4.7% (30d window) · US10Y 4.92% (09 Dec) · Fed futures: 74% 50 bp hike (10 Dec) · US effective tariffs 6.56% (Oct 2026)",
       "threshold": "Pivot",
       "status": "Not Scored",
       "freshness": {
@@ -1009,7 +1009,7 @@
           24186.779296875,
           23826.0390625,
           24026.109375,
-          24063.3828125
+          24063.380859375
         ],
         "positions": [
           0.0,
@@ -1057,20 +1057,6 @@
   "price_chart": {
     "1h": {
       "candles": [
-        [
-          1794286800,
-          74464.3,
-          74735.6,
-          74448.0,
-          74680.0
-        ],
-        [
-          1794290400,
-          74680.0,
-          74888.8,
-          74640.1,
-          74720.9
-        ],
         [
           1794294000,
           74720.9,
@@ -6096,6 +6082,20 @@
           49166.1,
           48789.1,
           48875.9
+        ],
+        [
+          1796878800,
+          48875.9,
+          49016.2,
+          48650.0,
+          48791.2
+        ],
+        [
+          1796882400,
+          48791.3,
+          48841.0,
+          48505.5,
+          48637.9
         ]
       ],
       "stale": false

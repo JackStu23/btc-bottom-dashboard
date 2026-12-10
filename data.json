@@ -1,17 +1,17 @@
 {
   "meta": {
     "date": "10 December 2026",
-    "time_utc": "10:28 UTC",
-    "spot_price": "$47,861.00",
-    "monthly_change": "-35.71%",
+    "time_utc": "12:27 UTC",
+    "spot_price": "$48,276.00",
+    "monthly_change": "-35.06%",
     "score_delta_vs_prior": "Data Unavailable",
     "freshness": {
       "spot_price": {
-        "as_of": "2026-12-10T10:26:53+00:00",
+        "as_of": "2026-12-10T12:25:55+00:00",
         "status": "current"
       },
       "monthly_change": {
-        "as_of": "2026-12-10T10:26:53+00:00",
+        "as_of": "2026-12-10T12:25:55+00:00",
         "status": "current"
       }
     }
@@ -56,16 +56,16 @@
       }
     },
     "live_range": {
-      "as_of": "2026-12-10T10:28:12+00:00",
+      "as_of": "2026-12-10T12:27:24+00:00",
       "lower": 58.33,
-      "upper": 73.33,
+      "upper": 58.33,
       "internal": {
         "lower": 83.33,
         "upper": 83.33
       },
       "external": {
         "lower": 20.83,
-        "upper": 58.33
+        "upper": 20.83
       },
       "buckets": {
         "b1": {
@@ -86,14 +86,14 @@
         },
         "b5": {
           "lower": 0.0,
-          "upper": 100.0
+          "upper": 0.0
         }
       },
-      "covered": 14,
+      "covered": 15,
       "total": 15,
-      "missing": [
-        "Rates, Inflation & Risk Assets"
-      ]
+      "missing": [],
+      "phase_label": "Late-Stage Bear Market — Value Without Liquidity",
+      "delta_vs_prior": null
     }
   },
   "floors": {
@@ -918,7 +918,7 @@
           278599498767.0,
           279389931351.0,
           280210779309.0,
-          280786676048.43
+          280789306506.35
         ]
       }
     },
@@ -976,10 +976,10 @@
       "bucket": 5,
       "name": "Rates, Inflation & Risk Assets",
       "trend": "up",
-      "color": "grey",
-      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · CPI +0.4% m/m (Oct 2026) · Fed target 3.75–4.00% · Nasdaq -4.7% (30d window) · US10Y 4.92% (09 Dec) · Fed futures: 74% 50 bp hike (10 Dec) · US effective tariffs 6.56% (Oct 2026)",
+      "color": "red",
+      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · CPI +0.4% m/m (Oct 2026) · Fed target 3.75–4.00% · Nasdaq -4.7% (30d window) · US10Y 4.92% (09 Dec) · Fed futures: 76% 50 bp hike (10 Dec) · US effective tariffs 6.56% (Oct 2026)",
       "threshold": "Pivot",
-      "status": "Not Scored",
+      "status": "Threshold Not Met",
       "freshness": {
         "as_of": "2026-12-09T00:00:00+00:00",
         "status": "current"
@@ -1057,20 +1057,6 @@
   "price_chart": {
     "1h": {
       "candles": [
-        [
-          1794308400,
-          74413.3,
-          74457.4,
-          74020.3,
-          74136.8
-        ],
-        [
-          1794312000,
-          74131.4,
-          74377.8,
-          74036.3,
-          74313.3
-        ],
         [
           1794315600,
           74313.3,
@@ -6096,19 +6082,26 @@
           47947.7,
           47457.6,
           47749.6
+        ],
+        [
+          1796900400,
+          47759.3,
+          47934.4,
+          47727.7,
+          47889.5
+        ],
+        [
+          1796904000,
+          47891.1,
+          48298.8,
+          47829.3,
+          48229.7
         ]
       ],
       "stale": false
     },
     "4h": {
       "candles": [
-        [
-          1789113600,
-          76860.8,
-          77391.9,
-          76850.9,
-          77207.3
-        ],
         [
           1789128000,
           77207.3,
@@ -9888,6 +9881,13 @@
           49016.2,
           48337.6,
           48467.8
+        ],
+        [
+          1796904000,
+          48467.9,
+          48498.2,
+          47457.6,
+          48229.7
         ]
       ],
       "stale": false

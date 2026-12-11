@@ -1,17 +1,17 @@
 {
   "meta": {
     "date": "11 December 2026",
-    "time_utc": "06:30 UTC",
-    "spot_price": "$46,598.00",
-    "monthly_change": "-36.91%",
+    "time_utc": "08:25 UTC",
+    "spot_price": "$46,289.00",
+    "monthly_change": "-37.45%",
     "score_delta_vs_prior": "Data Unavailable",
     "freshness": {
       "spot_price": {
-        "as_of": "2026-12-11T06:28:51+00:00",
+        "as_of": "2026-12-11T08:23:58+00:00",
         "status": "current"
       },
       "monthly_change": {
-        "as_of": "2026-12-11T06:28:51+00:00",
+        "as_of": "2026-12-11T08:23:58+00:00",
         "status": "current"
       }
     }
@@ -56,7 +56,7 @@
       }
     },
     "live_range": {
-      "as_of": "2026-12-11T06:30:29+00:00",
+      "as_of": "2026-12-11T08:25:21+00:00",
       "lower": 66.67,
       "upper": 81.67,
       "internal": {
@@ -918,7 +918,7 @@
           279389931351.0,
           280210779309.0,
           280730670558.0,
-          280527588536.59
+          280525144613.03
         ]
       }
     },
@@ -977,7 +977,7 @@
       "name": "Rates, Inflation & Risk Assets",
       "trend": "up",
       "color": "grey",
-      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · CPI -0.1% m/m (Nov 2026) · Fed target 3.75–4.00% · Nasdaq -6.9% (30d window) · US10Y 4.93% (10 Dec) · Fed futures: 70% 50 bp hike (11 Dec) · US effective tariffs 6.56% (Oct 2026)",
+      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · CPI -0.1% m/m (Nov 2026) · Fed target 3.75–4.00% · Nasdaq -6.9% (30d window) · US10Y 4.93% (10 Dec) · Fed futures: 72% 50 bp hike (11 Dec) · US effective tariffs 6.56% (Oct 2026)",
       "threshold": "Pivot",
       "status": "Not Scored",
       "freshness": {
@@ -1057,20 +1057,6 @@
   "price_chart": {
     "1h": {
       "candles": [
-        [
-          1794380400,
-          73825.4,
-          73840.4,
-          73472.0,
-          73522.1
-        ],
-        [
-          1794384000,
-          73522.2,
-          74022.2,
-          73438.1,
-          73977.3
-        ],
         [
           1794387600,
           73994.1,
@@ -6096,19 +6082,26 @@
           46800.0,
           46550.1,
           46571.5
+        ],
+        [
+          1796972400,
+          46570.0,
+          46906.3,
+          46435.6,
+          46798.8
+        ],
+        [
+          1796976000,
+          46800.0,
+          46902.6,
+          46160.0,
+          46250.6
         ]
       ],
       "stale": false
     },
     "4h": {
       "candles": [
-        [
-          1789185600,
-          77210.9,
-          77371.7,
-          77194.4,
-          77262.0
-        ],
         [
           1789200000,
           77262.0,
@@ -9888,6 +9881,13 @@
           47424.2,
           46352.6,
           46613.7
+        ],
+        [
+          1796976000,
+          46606.1,
+          46973.9,
+          46160.0,
+          46250.6
         ]
       ],
       "stale": false

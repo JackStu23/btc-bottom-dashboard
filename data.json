@@ -1,17 +1,17 @@
 {
   "meta": {
     "date": "11 December 2026",
-    "time_utc": "08:25 UTC",
-    "spot_price": "$46,289.00",
-    "monthly_change": "-37.45%",
+    "time_utc": "10:32 UTC",
+    "spot_price": "$46,750.00",
+    "monthly_change": "-36.58%",
     "score_delta_vs_prior": "Data Unavailable",
     "freshness": {
       "spot_price": {
-        "as_of": "2026-12-11T08:23:58+00:00",
+        "as_of": "2026-12-11T10:31:49+00:00",
         "status": "current"
       },
       "monthly_change": {
-        "as_of": "2026-12-11T08:23:58+00:00",
+        "as_of": "2026-12-11T10:31:49+00:00",
         "status": "current"
       }
     }
@@ -56,7 +56,7 @@
       }
     },
     "live_range": {
-      "as_of": "2026-12-11T08:25:21+00:00",
+      "as_of": "2026-12-11T10:32:37+00:00",
       "lower": 66.67,
       "upper": 81.67,
       "internal": {
@@ -918,7 +918,7 @@
           279389931351.0,
           280210779309.0,
           280730670558.0,
-          280525144613.03
+          280533939380.02
         ]
       }
     },
@@ -977,7 +977,7 @@
       "name": "Rates, Inflation & Risk Assets",
       "trend": "up",
       "color": "grey",
-      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · CPI -0.1% m/m (Nov 2026) · Fed target 3.75–4.00% · Nasdaq -6.9% (30d window) · US10Y 4.93% (10 Dec) · Fed futures: 72% 50 bp hike (11 Dec) · US effective tariffs 6.56% (Oct 2026)",
+      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · CPI -0.1% m/m (Nov 2026) · Fed target 3.75–4.00% · Nasdaq -6.9% (30d window) · US10Y 4.93% (10 Dec) · Fed futures: 70% 50 bp hike (11 Dec) · US effective tariffs 6.56% (Oct 2026)",
       "threshold": "Pivot",
       "status": "Not Scored",
       "freshness": {
@@ -1057,20 +1057,6 @@
   "price_chart": {
     "1h": {
       "candles": [
-        [
-          1794387600,
-          73994.1,
-          74084.7,
-          73608.7,
-          73638.0
-        ],
-        [
-          1794391200,
-          73638.2,
-          73787.2,
-          73471.3,
-          73700.0
-        ],
         [
           1794394800,
           73700.0,
@@ -6096,6 +6082,20 @@
           46902.6,
           46160.0,
           46250.6
+        ],
+        [
+          1796979600,
+          46250.7,
+          46824.8,
+          46232.7,
+          46473.8
+        ],
+        [
+          1796983200,
+          46473.9,
+          46849.4,
+          46358.0,
+          46828.3
         ]
       ],
       "stale": false

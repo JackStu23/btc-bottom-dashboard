@@ -1,17 +1,17 @@
 {
   "meta": {
     "date": "13 December 2026",
-    "time_utc": "02:25 UTC",
-    "spot_price": "$47,863.00",
-    "monthly_change": "-32.48%",
+    "time_utc": "04:24 UTC",
+    "spot_price": "$47,920.00",
+    "monthly_change": "-30.44%",
     "score_delta_vs_prior": "Data Unavailable",
     "freshness": {
       "spot_price": {
-        "as_of": "2026-12-13T02:23:55+00:00",
+        "as_of": "2026-12-13T04:22:50+00:00",
         "status": "current"
       },
       "monthly_change": {
-        "as_of": "2026-12-13T02:23:55+00:00",
+        "as_of": "2026-12-13T04:22:50+00:00",
         "status": "current"
       }
     }
@@ -56,7 +56,7 @@
       }
     },
     "live_range": {
-      "as_of": "2026-12-13T02:25:15+00:00",
+      "as_of": "2026-12-13T04:24:13+00:00",
       "lower": 58.33,
       "upper": 58.33,
       "internal": {
@@ -93,19 +93,19 @@
       "total": 15,
       "missing": [],
       "phase_label": "Late-Stage Bear Market — Value Without Liquidity",
-      "delta_vs_prior": -8.34
+      "delta_vs_prior": 0.0
     }
   },
   "floors": {
-    "structural": "$51,039",
+    "structural": "$50,932",
     "structural_basis": "Coin Metrics · PriceUSD ÷ MVRV",
-    "structural_rationale": "Coin Metrics daily BTC PriceUSD divided by MVRV for the same UTC day. Observation: 2026-12-11.",
+    "structural_rationale": "Coin Metrics daily BTC PriceUSD divided by MVRV for the same UTC day. Observation: 2026-12-12.",
     "tail_risk": "$49,059",
     "tail_risk_basis": "Adler Insights · CVDD",
     "tail_risk_rationale": "Published Adler Insights CVDD model reference for the dated UTC observation. Observation: 2026-12-12.",
     "freshness": {
       "structural": {
-        "as_of": "2026-12-11T00:00:00+00:00",
+        "as_of": "2026-12-12T00:00:00+00:00",
         "status": "current"
       },
       "tail_risk": {
@@ -113,7 +113,7 @@
         "status": "current"
       }
     },
-    "structural_value_usd": 51039,
+    "structural_value_usd": 50932,
     "tail_risk_value_usd": 49059
   },
   "triggers": {
@@ -127,18 +127,17 @@
       "name": "MVRV Ratio",
       "trend": "down",
       "color": "green",
-      "value": "0.919",
+      "value": "0.934",
       "threshold": "< 1.00",
       "status": "Triggered",
       "freshness": {
-        "as_of": "2026-12-11T00:00:00+00:00",
+        "as_of": "2026-12-12T00:00:00+00:00",
         "status": "current"
       },
       "source": "Coin Metrics MVRV (CapMVRVCur)",
       "trend_series": {
-        "as_of": "2026-12-11T00:00:00+00:00",
+        "as_of": "2026-12-12T00:00:00+00:00",
         "values": [
-          1.3697141015171772,
           1.3241043539255377,
           1.2666155482492747,
           1.1877980830248365,
@@ -168,7 +167,8 @@
           0.9200855824067171,
           0.9818856668981362,
           0.9161951397485064,
-          0.9188892446463863
+          0.9188892446463863,
+          0.9339439797523627
         ]
       }
     },
@@ -177,18 +177,17 @@
       "name": "NUPL",
       "trend": "down",
       "color": "green",
-      "value": "-0.0883",
+      "value": "-0.0707",
       "threshold": "< 0.00",
       "status": "Triggered",
       "freshness": {
-        "as_of": "2026-12-11T00:00:00+00:00",
+        "as_of": "2026-12-12T00:00:00+00:00",
         "status": "current"
       },
       "source": "Derived from Coin Metrics MVRV (1 − 1 / MVRV)",
       "trend_series": {
-        "as_of": "2026-12-11T00:00:00+00:00",
+        "as_of": "2026-12-12T00:00:00+00:00",
         "values": [
-          0.269920636071177,
           0.2447725158252625,
           0.21049445399418365,
           0.15810606677070183,
@@ -218,7 +217,8 @@
           -0.08685541771478089,
           -0.01844851565975958,
           -0.09147053571414698,
-          -0.08827043718944316
+          -0.08827043718944316,
+          -0.07072803260121896
         ]
       }
     },
@@ -877,7 +877,7 @@
       "name": "Total Stablecoin Market Cap",
       "trend": "down",
       "color": "red",
-      "value": "$281.08B (-2.04% / 30d)",
+      "value": "$281.07B (-2.04% / 30d)",
       "threshold": "Flat/Exp.",
       "status": "Threshold Not Met",
       "freshness": {
@@ -918,7 +918,7 @@
           280730670558.0,
           280552777937.0,
           280854481623.0,
-          281082044381.6
+          281073406975.57
         ]
       }
     },
@@ -1057,20 +1057,6 @@
   "price_chart": {
     "1h": {
       "candles": [
-        [
-          1794538800,
-          70863.7,
-          70884.1,
-          69860.0,
-          70171.1
-        ],
-        [
-          1794542400,
-          70172.2,
-          70242.2,
-          68500.0,
-          68890.0
-        ],
         [
           1794546000,
           68873.7,
@@ -6096,19 +6082,26 @@
           47926.4,
           47673.8,
           47858.7
+        ],
+        [
+          1797130800,
+          47858.7,
+          47938.3,
+          47817.5,
+          47924.8
+        ],
+        [
+          1797134400,
+          47924.8,
+          48114.8,
+          47923.1,
+          47936.4
         ]
       ],
       "stale": false
     },
     "4h": {
       "candles": [
-        [
-          1789344000,
-          77253.9,
-          77400.0,
-          76600.0,
-          76800.2
-        ],
         [
           1789358400,
           76800.2,
@@ -9888,6 +9881,13 @@
           48137.9,
           47383.4,
           47602.1
+        ],
+        [
+          1797134400,
+          47602.7,
+          48114.8,
+          47581.5,
+          47936.4
         ]
       ],
       "stale": false

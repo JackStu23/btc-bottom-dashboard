@@ -1,17 +1,17 @@
 {
   "meta": {
     "date": "14 December 2026",
-    "time_utc": "00:24 UTC",
-    "spot_price": "$47,875.00",
-    "monthly_change": "-29.92%",
+    "time_utc": "02:30 UTC",
+    "spot_price": "$47,635.00",
+    "monthly_change": "-30.19%",
     "score_delta_vs_prior": "Data Unavailable",
     "freshness": {
       "spot_price": {
-        "as_of": "2026-12-14T00:22:53+00:00",
+        "as_of": "2026-12-14T02:28:45+00:00",
         "status": "current"
       },
       "monthly_change": {
-        "as_of": "2026-12-14T00:22:53+00:00",
+        "as_of": "2026-12-14T02:28:45+00:00",
         "status": "current"
       }
     }
@@ -56,16 +56,16 @@
       }
     },
     "live_range": {
-      "as_of": "2026-12-14T00:24:39+00:00",
-      "lower": 58.33,
-      "upper": 58.33,
+      "as_of": "2026-12-14T02:30:35+00:00",
+      "lower": 66.67,
+      "upper": 66.67,
       "internal": {
         "lower": 83.33,
         "upper": 83.33
       },
       "external": {
-        "lower": 20.83,
-        "upper": 20.83
+        "lower": 41.67,
+        "upper": 41.67
       },
       "buckets": {
         "b1": {
@@ -81,8 +81,8 @@
           "upper": 62.5
         },
         "b4": {
-          "lower": 33.33,
-          "upper": 33.33
+          "lower": 66.67,
+          "upper": 66.67
         },
         "b5": {
           "lower": 0.0,
@@ -92,29 +92,29 @@
       "covered": 15,
       "total": 15,
       "missing": [],
-      "phase_label": "Late-Stage Bear Market — Value Without Liquidity",
-      "delta_vs_prior": 0.0
+      "phase_label": "Late-Stage Bear Market — Transitioning to Recovery",
+      "delta_vs_prior": 8.34
     }
   },
   "floors": {
     "structural": "$50,932",
     "structural_basis": "Coin Metrics · PriceUSD ÷ MVRV",
     "structural_rationale": "Coin Metrics daily BTC PriceUSD divided by MVRV for the same UTC day. Observation: 2026-12-12.",
-    "tail_risk": "$49,059",
+    "tail_risk": "$49,103",
     "tail_risk_basis": "Adler Insights · CVDD",
-    "tail_risk_rationale": "Published Adler Insights CVDD model reference for the dated UTC observation. Observation: 2026-12-12.",
+    "tail_risk_rationale": "Published Adler Insights CVDD model reference for the dated UTC observation. Observation: 2026-12-13.",
     "freshness": {
       "structural": {
         "as_of": "2026-12-12T00:00:00+00:00",
         "status": "current"
       },
       "tail_risk": {
-        "as_of": "2026-12-12T00:00:00+00:00",
+        "as_of": "2026-12-13T00:00:00+00:00",
         "status": "current"
       }
     },
     "structural_value_usd": 50932,
-    "tail_risk_value_usd": 49059
+    "tail_risk_value_usd": 49103
   },
   "triggers": {
     "etf": "Pending (Net Outflows)",
@@ -395,18 +395,17 @@
       "name": "Puell Multiple",
       "trend": "down",
       "color": "ochre",
-      "value": "0.70×",
+      "value": "0.76×",
       "threshold": "< 0.50",
       "status": "Near Trigger",
       "freshness": {
-        "as_of": "2026-12-12T00:00:00+00:00",
+        "as_of": "2026-12-13T00:00:00+00:00",
         "status": "current"
       },
       "source": "Coin Metrics issuance",
       "trend_series": {
-        "as_of": "2026-12-12T00:00:00+00:00",
+        "as_of": "2026-12-13T00:00:00+00:00",
         "values": [
-          0.7783383767285292,
           0.7073790306539239,
           0.79889604976395,
           1.0326698051172152,
@@ -436,7 +435,8 @@
           0.6302260605904906,
           0.6153212157873872,
           0.5128158797560615,
-          0.70207787910101
+          0.70207787910101,
+          0.7634488589909656
         ]
       }
     },
@@ -445,18 +445,17 @@
       "name": "Hash Ribbons",
       "trend": "down",
       "color": "green",
-      "value": "0.987×",
+      "value": "0.995×",
       "threshold": "< 1.00",
       "status": "Triggered",
       "freshness": {
-        "as_of": "2026-12-12T00:00:00+00:00",
+        "as_of": "2026-12-13T00:00:00+00:00",
         "status": "current"
       },
       "source": "Coin Metrics HashRate · 30D / 60D SMA",
       "trend_series": {
-        "as_of": "2026-12-12T00:00:00+00:00",
+        "as_of": "2026-12-13T00:00:00+00:00",
         "values": [
-          1.0257678086564597,
           1.0200935564833997,
           1.0188006055376806,
           1.0189667332988326,
@@ -486,7 +485,8 @@
           0.9823565818109884,
           0.9828948639129664,
           0.9804545385430797,
-          0.9866943782304832
+          0.9866943782304832,
+          0.9953179072164099
         ]
       }
     },
@@ -877,18 +877,17 @@
       "name": "Total Stablecoin Market Cap",
       "trend": "down",
       "color": "red",
-      "value": "$281.09B (-2.03% / 30d)",
+      "value": "$281.07B (-1.79% / 30d)",
       "threshold": "Flat/Exp.",
       "status": "Threshold Not Met",
       "freshness": {
-        "as_of": "2026-12-13T00:00:00+00:00",
+        "as_of": "2026-12-14T00:00:00+00:00",
         "status": "current"
       },
       "source": "DefiLlama USD-pegged series",
       "trend_series": {
-        "as_of": "2026-12-13T00:00:00+00:00",
+        "as_of": "2026-12-14T00:00:00+00:00",
         "values": [
-          286924830282.0,
           286195420134.0,
           286249312906.0,
           286186643710.0,
@@ -918,7 +917,8 @@
           280730670558.0,
           280552777937.0,
           280854481623.0,
-          281088810372.89
+          281088810373.0,
+          281072750306.92
         ]
       }
     },
@@ -926,19 +926,18 @@
       "bucket": 4,
       "name": "Exchange BTC Netflow",
       "trend": "down",
-      "color": "red",
-      "value": "+87,273.66 BTC",
+      "color": "green",
+      "value": "-2,201.78 BTC",
       "threshold": "Net Outflow",
-      "status": "Threshold Not Met",
+      "status": "Triggered",
       "freshness": {
-        "as_of": "2026-12-12T00:00:00+00:00",
+        "as_of": "2026-12-13T00:00:00+00:00",
         "status": "current"
       },
       "source": "Coin Metrics",
       "trend_series": {
-        "as_of": "2026-12-12T00:00:00+00:00",
+        "as_of": "2026-12-13T00:00:00+00:00",
         "values": [
-          -909.6528100599971,
           -2129.48199235,
           -3376.160683000002,
           -12011.92860222,
@@ -968,7 +967,8 @@
           -20503.037306109996,
           -206130.99862909,
           -187207.52845077,
-          87273.65985098001
+          87273.65985098001,
+          -2201.7802871000004
         ]
       }
     },
@@ -977,7 +977,7 @@
       "name": "Rates, Inflation & Risk Assets",
       "trend": "up",
       "color": "red",
-      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · CPI -0.1% m/m (Nov 2026) · Fed target 4.00–4.25% · Nasdaq -7.4% (30d window) · US10Y 4.88% (11 Dec) · Fed futures: 82% 25 bp hike (13 Dec) · US effective tariffs 6.56% (Oct 2026)",
+      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · CPI -0.1% m/m (Nov 2026) · Fed target 4.00–4.25% · Nasdaq -7.4% (30d window) · US10Y 4.88% (11 Dec) · Fed futures: 84% 25 bp hike (13 Dec) · US effective tariffs 6.56% (Oct 2026)",
       "threshold": "Pivot",
       "status": "Threshold Not Met",
       "freshness": {
@@ -1057,20 +1057,6 @@
   "price_chart": {
     "1h": {
       "candles": [
-        [
-          1794618000,
-          68237.4,
-          68369.7,
-          68063.8,
-          68261.7
-        ],
-        [
-          1794621600,
-          68261.8,
-          68334.9,
-          68136.1,
-          68211.7
-        ],
         [
           1794625200,
           68211.8,
@@ -6096,6 +6082,20 @@
           47990.8,
           47563.4,
           47570.5
+        ],
+        [
+          1797210000,
+          47570.5,
+          47989.6,
+          47540.9,
+          47696.0
+        ],
+        [
+          1797213600,
+          47691.1,
+          47740.0,
+          47128.4,
+          47128.4
         ]
       ],
       "stale": false

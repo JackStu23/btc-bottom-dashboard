@@ -1,17 +1,17 @@
 {
   "meta": {
-    "date": "13 December 2026",
-    "time_utc": "22:31 UTC",
-    "spot_price": "$47,713.00",
-    "monthly_change": "-30.18%",
+    "date": "14 December 2026",
+    "time_utc": "00:24 UTC",
+    "spot_price": "$47,875.00",
+    "monthly_change": "-29.92%",
     "score_delta_vs_prior": "Data Unavailable",
     "freshness": {
       "spot_price": {
-        "as_of": "2026-12-13T22:30:56+00:00",
+        "as_of": "2026-12-14T00:22:53+00:00",
         "status": "current"
       },
       "monthly_change": {
-        "as_of": "2026-12-13T22:30:56+00:00",
+        "as_of": "2026-12-14T00:22:53+00:00",
         "status": "current"
       }
     }
@@ -56,7 +56,7 @@
       }
     },
     "live_range": {
-      "as_of": "2026-12-13T22:31:18+00:00",
+      "as_of": "2026-12-14T00:24:39+00:00",
       "lower": 58.33,
       "upper": 58.33,
       "internal": {
@@ -495,18 +495,17 @@
       "name": "Est. Production Cost & Ratio",
       "trend": "flat",
       "color": "green",
-      "value": "$50,012 · 0.95× close/cost",
+      "value": "$63,674 · 0.75× close/cost",
       "threshold": "< 1.00x",
       "status": "Triggered",
       "freshness": {
-        "as_of": "2026-12-12T00:00:00+00:00",
+        "as_of": "2026-12-13T00:00:00+00:00",
         "status": "current"
       },
       "source": "BTCBTFD all-in cost model · Kraken BTC/USD daily close",
       "trend_series": {
-        "as_of": "2026-12-12T00:00:00+00:00",
+        "as_of": "2026-12-13T00:00:00+00:00",
         "values": [
-          1.2032229230983005,
           1.2544090587847185,
           1.3095763967330245,
           1.168499250573987,
@@ -536,7 +535,8 @@
           0.8400955090028243,
           0.8282239821969819,
           0.7881070520387377,
-          0.9518133822341321
+          0.9518133822341321,
+          0.7470964440677179
         ],
         "positions": [
           0.0,
@@ -583,14 +583,13 @@
       "threshold": "< 0.80",
       "status": "Triggered",
       "freshness": {
-        "as_of": "2026-12-12T00:00:00+00:00",
+        "as_of": "2026-12-13T00:00:00+00:00",
         "status": "current"
       },
       "source": "Kraken BTC/USD",
       "trend_series": {
-        "as_of": "2026-12-12T00:00:00+00:00",
+        "as_of": "2026-12-13T00:00:00+00:00",
         "values": [
-          0.976587659123594,
           0.9342773606776491,
           0.8785906985927332,
           0.8956682692642278,
@@ -620,7 +619,8 @@
           0.7175633920586093,
           0.6682921160613732,
           0.6706851394805147,
-          0.6816256076474331
+          0.6816256076474331,
+          0.6824810169477179
         ]
       }
     },
@@ -629,17 +629,16 @@
       "name": "Crypto Fear & Greed Index",
       "trend": "down",
       "color": "green",
-      "value": "7",
+      "value": "6",
       "threshold": "10–20",
       "status": "Triggered",
       "freshness": {
-        "as_of": "2026-12-13T00:00:00+00:00",
+        "as_of": "2026-12-14T00:00:00+00:00",
         "status": "current"
       },
       "trend_series": {
-        "as_of": "2026-12-13T00:00:00+00:00",
+        "as_of": "2026-12-14T00:00:00+00:00",
         "values": [
-          20,
           13,
           10,
           10,
@@ -669,7 +668,8 @@
           5,
           5,
           7,
-          7
+          7,
+          6
         ]
       },
       "source": "Alternative.me"
@@ -679,18 +679,17 @@
       "name": "Cycle Clock",
       "trend": "up",
       "color": "red",
-      "value": "433d / 61.9w",
+      "value": "434d / 62.0w",
       "threshold": "55–60w",
       "status": "Threshold Not Met",
       "freshness": {
-        "as_of": "2026-12-13T00:00:00+00:00",
+        "as_of": "2026-12-14T00:00:00+00:00",
         "status": "current"
       },
       "source": "Cycle high on 2025-10-06",
       "trend_series": {
-        "as_of": "2026-12-13T00:00:00+00:00",
+        "as_of": "2026-12-14T00:00:00+00:00",
         "values": [
-          403,
           404,
           405,
           406,
@@ -720,7 +719,8 @@
           430,
           431,
           432,
-          433
+          433,
+          434
         ]
       }
     },
@@ -729,18 +729,17 @@
       "name": "Futures Open Interest",
       "trend": "down",
       "color": "ochre",
-      "value": "$20.8B (-23.5% / 29d)",
+      "value": "$20.6B (-18.6% / 29d)",
       "threshold": "Deleveraged",
       "status": "Partial Reset",
       "freshness": {
-        "as_of": "2026-12-12T00:00:00+00:00",
+        "as_of": "2026-12-13T00:00:00+00:00",
         "status": "current"
       },
       "source": "Liqwall · covered BTC futures exchanges, USD",
       "trend_series": {
-        "as_of": "2026-12-12T00:00:00+00:00",
+        "as_of": "2026-12-13T00:00:00+00:00",
         "values": [
-          27.2,
           25.3,
           25.0,
           24.5,
@@ -769,7 +768,8 @@
           22.1,
           20.6,
           20.4,
-          20.8
+          20.8,
+          20.6
         ],
         "positions": [
           0.033333333333333326,
@@ -918,7 +918,7 @@
           280730670558.0,
           280552777937.0,
           280854481623.0,
-          281088415092.97
+          281088810372.89
         ]
       }
     },
@@ -977,7 +977,7 @@
       "name": "Rates, Inflation & Risk Assets",
       "trend": "up",
       "color": "red",
-      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · CPI -0.1% m/m (Nov 2026) · Fed target 4.00–4.25% · Nasdaq -7.4% (30d window) · US10Y 4.88% (11 Dec) · Fed futures: 80% 25 bp hike (11 Dec) · US effective tariffs 6.56% (Oct 2026)",
+      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · CPI -0.1% m/m (Nov 2026) · Fed target 4.00–4.25% · Nasdaq -7.4% (30d window) · US10Y 4.88% (11 Dec) · Fed futures: 82% 25 bp hike (13 Dec) · US effective tariffs 6.56% (Oct 2026)",
       "threshold": "Pivot",
       "status": "Threshold Not Met",
       "freshness": {
@@ -1057,20 +1057,6 @@
   "price_chart": {
     "1h": {
       "candles": [
-        [
-          1794610800,
-          68322.6,
-          68414.4,
-          67900.0,
-          68189.2
-        ],
-        [
-          1794614400,
-          68189.2,
-          68254.9,
-          67794.8,
-          68235.9
-        ],
         [
           1794618000,
           68237.4,
@@ -6096,19 +6082,26 @@
           47984.5,
           47750.1,
           47862.0
+        ],
+        [
+          1797202800,
+          47862.0,
+          47929.4,
+          47576.8,
+          47810.3
+        ],
+        [
+          1797206400,
+          47810.3,
+          47990.8,
+          47563.4,
+          47570.5
         ]
       ],
       "stale": false
     },
     "4h": {
       "candles": [
-        [
-          1789416000,
-          78553.7,
-          79309.7,
-          78403.8,
-          79000.0
-        ],
         [
           1789430400,
           79000.1,
@@ -9888,19 +9881,19 @@
           48232.3,
           47376.4,
           47937.8
+        ],
+        [
+          1797206400,
+          47937.8,
+          48025.4,
+          47563.4,
+          47570.5
         ]
       ],
       "stale": false
     },
     "1d": {
       "candles": [
-        [
-          1765584000,
-          92541.0,
-          92751.0,
-          89500.0,
-          90277.2
-        ],
         [
           1765670400,
           90277.2,
@@ -12455,6 +12448,13 @@
           48259.4,
           46915.1,
           47602.1
+        ],
+        [
+          1797206400,
+          47602.7,
+          48700.0,
+          47376.4,
+          47570.5
         ]
       ],
       "stale": false

@@ -1,17 +1,17 @@
 {
   "meta": {
     "date": "15 December 2026",
-    "time_utc": "20:31 UTC",
-    "spot_price": "$45,350.00",
-    "monthly_change": "-30.14%",
+    "time_utc": "22:32 UTC",
+    "spot_price": "$45,283.00",
+    "monthly_change": "-30.32%",
     "score_delta_vs_prior": "Data Unavailable",
     "freshness": {
       "spot_price": {
-        "as_of": "2026-12-15T20:29:44+00:00",
+        "as_of": "2026-12-15T22:30:54+00:00",
         "status": "current"
       },
       "monthly_change": {
-        "as_of": "2026-12-15T20:29:44+00:00",
+        "as_of": "2026-12-15T22:30:54+00:00",
         "status": "current"
       }
     }
@@ -56,7 +56,7 @@
       }
     },
     "live_range": {
-      "as_of": "2026-12-15T20:31:21+00:00",
+      "as_of": "2026-12-15T22:32:36+00:00",
       "lower": 66.67,
       "upper": 66.67,
       "internal": {
@@ -873,7 +873,7 @@
       "name": "Total Stablecoin Market Cap",
       "trend": "down",
       "color": "red",
-      "value": "$280.73B (-1.93% / 30d)",
+      "value": "$280.72B (-1.93% / 30d)",
       "threshold": "Flat/Exp.",
       "status": "Threshold Not Met",
       "freshness": {
@@ -914,7 +914,7 @@
           280854481623.0,
           281088810373.0,
           281059983985.0,
-          280727883058.39
+          280716168431.25
         ]
       }
     },
@@ -973,7 +973,7 @@
       "name": "Rates, Inflation & Risk Assets",
       "trend": "up",
       "color": "red",
-      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · CPI -0.1% m/m (Nov 2026) · Fed target 4.00–4.25% · Nasdaq -4.9% (30d window) · US10Y 4.86% (14 Dec) · Fed futures: 82% 25 bp hike (15 Dec) · US effective tariffs 6.56% (Oct 2026)",
+      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · CPI -0.1% m/m (Nov 2026) · Fed target 4.00–4.25% · Nasdaq -4.9% (30d window) · US10Y 4.84% (15 Dec) · Fed futures: 82% 25 bp hike (15 Dec) · US effective tariffs 6.56% (Oct 2026)",
       "threshold": "Pivot",
       "status": "Threshold Not Met",
       "freshness": {
@@ -1049,20 +1049,6 @@
   "price_chart": {
     "1h": {
       "candles": [
-        [
-          1794776400,
-          64907.3,
-          65157.7,
-          64653.3,
-          65093.7
-        ],
-        [
-          1794780000,
-          65093.7,
-          65286.8,
-          64857.6,
-          64956.2
-        ],
         [
           1794783600,
           64983.4,
@@ -6088,6 +6074,20 @@
           45727.9,
           45282.8,
           45412.2
+        ],
+        [
+          1797368400,
+          45413.6,
+          45506.0,
+          45261.9,
+          45366.2
+        ],
+        [
+          1797372000,
+          45369.4,
+          45413.7,
+          45091.4,
+          45175.7
         ]
       ],
       "stale": false
@@ -14300,8 +14300,8 @@
   },
   "macro_context": {
     "us10y": {
-      "as_of": "2026-12-14",
-      "value": 4.86,
+      "as_of": "2026-12-15",
+      "value": 4.84,
       "source": "U.S. Treasury",
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
       "status": "current"

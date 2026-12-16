@@ -1,17 +1,17 @@
 {
   "meta": {
     "date": "16 December 2026",
-    "time_utc": "04:32 UTC",
-    "spot_price": "$45,003.00",
-    "monthly_change": "-30.84%",
+    "time_utc": "06:28 UTC",
+    "spot_price": "$44,477.00",
+    "monthly_change": "-30.94%",
     "score_delta_vs_prior": "Data Unavailable",
     "freshness": {
       "spot_price": {
-        "as_of": "2026-12-16T04:30:55+00:00",
+        "as_of": "2026-12-16T06:27:57+00:00",
         "status": "current"
       },
       "monthly_change": {
-        "as_of": "2026-12-16T04:30:55+00:00",
+        "as_of": "2026-12-16T06:27:57+00:00",
         "status": "current"
       }
     }
@@ -56,16 +56,16 @@
       }
     },
     "live_range": {
-      "as_of": "2026-12-16T04:32:45+00:00",
+      "as_of": "2026-12-16T06:28:25+00:00",
       "lower": 58.33,
-      "upper": 58.33,
+      "upper": 73.33,
       "internal": {
         "lower": 83.33,
         "upper": 83.33
       },
       "external": {
         "lower": 20.83,
-        "upper": 20.83
+        "upper": 58.33
       },
       "buckets": {
         "b1": {
@@ -86,14 +86,14 @@
         },
         "b5": {
           "lower": 0.0,
-          "upper": 0.0
+          "upper": 100.0
         }
       },
-      "covered": 15,
+      "covered": 14,
       "total": 15,
-      "missing": [],
-      "phase_label": "Late-Stage Bear Market — Value Without Liquidity",
-      "delta_vs_prior": 0.0
+      "missing": [
+        "Rates, Inflation & Risk Assets"
+      ]
     }
   },
   "floors": {
@@ -811,7 +811,7 @@
       "name": "U.S. Spot Bitcoin ETF Flows",
       "trend": "down",
       "color": "red",
-      "value": "-$110M 1d · -$0.460B 7d · -$1.203B MTD",
+      "value": "-$251M 1d · -$0.601B 7d · -$1.344B MTD",
       "threshold": "Neutral/Pos",
       "status": "Threshold Not Met",
       "freshness": {
@@ -842,7 +842,7 @@
           -40.8,
           -197.2,
           -289.0,
-          -110.1
+          -250.8
         ],
         "positions": [
           0.033333333333333326,
@@ -875,7 +875,7 @@
       "name": "Total Stablecoin Market Cap",
       "trend": "down",
       "color": "red",
-      "value": "$280.49B (-1.99% / 30d)",
+      "value": "$280.50B (-1.99% / 30d)",
       "threshold": "Flat/Exp.",
       "status": "Threshold Not Met",
       "freshness": {
@@ -916,7 +916,7 @@
           281088810373.0,
           281059983985.0,
           280688207099.0,
-          280488698393.93
+          280504284089.96
         ]
       }
     },
@@ -980,7 +980,7 @@
       "status": "Threshold Not Met",
       "freshness": {
         "as_of": "2026-12-15T00:00:00+00:00",
-        "status": "current"
+        "status": "stale"
       },
       "source": "BEA release, Nasdaq via Yahoo Finance, Fed target via CDES · US10Y: U.S. Treasury · Tariffs: ETRX · Census imports, excluding HS 98/99 · CPI: BLS public API · CUSR0000SA0 · CDES Fed-funds-futures estimate",
       "trend_series": {
@@ -1053,20 +1053,6 @@
   "price_chart": {
     "1h": {
       "candles": [
-        [
-          1794805200,
-          65053.4,
-          65128.9,
-          64729.2,
-          64758.1
-        ],
-        [
-          1794808800,
-          64758.1,
-          64867.9,
-          64300.1,
-          64413.2
-        ],
         [
           1794812400,
           64414.0,
@@ -6092,6 +6078,20 @@
           44837.0,
           44590.2,
           44765.2
+        ],
+        [
+          1797397200,
+          44765.2,
+          45196.0,
+          44765.2,
+          44998.0
+        ],
+        [
+          1797400800,
+          44997.1,
+          45178.8,
+          44665.6,
+          44699.2
         ]
       ],
       "stale": false

@@ -1,17 +1,17 @@
 {
   "meta": {
     "date": "16 December 2026",
-    "time_utc": "14:24 UTC",
-    "spot_price": "$43,466.00",
-    "monthly_change": "-32.22%",
+    "time_utc": "16:24 UTC",
+    "spot_price": "$42,826.00",
+    "monthly_change": "-33.54%",
     "score_delta_vs_prior": "Data Unavailable",
     "freshness": {
       "spot_price": {
-        "as_of": "2026-12-16T14:22:55+00:00",
+        "as_of": "2026-12-16T16:23:49+00:00",
         "status": "current"
       },
       "monthly_change": {
-        "as_of": "2026-12-16T14:22:55+00:00",
+        "as_of": "2026-12-16T16:23:49+00:00",
         "status": "current"
       }
     }
@@ -56,7 +56,7 @@
       }
     },
     "live_range": {
-      "as_of": "2026-12-16T14:24:49+00:00",
+      "as_of": "2026-12-16T16:24:21+00:00",
       "lower": 58.33,
       "upper": 58.33,
       "internal": {
@@ -93,7 +93,7 @@
       "total": 15,
       "missing": [],
       "phase_label": "Late-Stage Bear Market — Value Without Liquidity",
-      "delta_vs_prior": null
+      "delta_vs_prior": 0.0
     }
   },
   "floors": {
@@ -875,7 +875,7 @@
       "name": "Total Stablecoin Market Cap",
       "trend": "down",
       "color": "red",
-      "value": "$280.53B (-1.98% / 30d)",
+      "value": "$280.51B (-1.98% / 30d)",
       "threshold": "Flat/Exp.",
       "status": "Threshold Not Met",
       "freshness": {
@@ -916,7 +916,7 @@
           281088810373.0,
           281059983985.0,
           280688207099.0,
-          280529204410.2
+          280513671779.65
         ]
       }
     },
@@ -975,7 +975,7 @@
       "name": "Rates, Inflation & Risk Assets",
       "trend": "up",
       "color": "red",
-      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · CPI -0.1% m/m (Nov 2026) · Fed target 4.00–4.25% · Nasdaq -5.7% (30d window) · US10Y 4.84% (15 Dec) · Fed futures: 82% 25 bp hike (16 Dec) · US effective tariffs 6.56% (Oct 2026)",
+      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · CPI -0.1% m/m (Nov 2026) · Fed target 4.00–4.25% · Nasdaq -5.7% (30d window) · US10Y 4.84% (15 Dec) · Fed futures: 80% 25 bp hike (16 Dec) · US effective tariffs 6.56% (Oct 2026)",
       "threshold": "Pivot",
       "status": "Threshold Not Met",
       "freshness": {
@@ -1053,20 +1053,6 @@
   "price_chart": {
     "1h": {
       "candles": [
-        [
-          1794841200,
-          64114.4,
-          65633.5,
-          63944.9,
-          65100.1
-        ],
-        [
-          1794844800,
-          65100.1,
-          65110.6,
-          64042.9,
-          64400.0
-        ],
         [
           1794848400,
           64400.1,
@@ -6092,19 +6078,26 @@
           44176.6,
           43660.1,
           43747.4
+        ],
+        [
+          1797433200,
+          43747.4,
+          43827.8,
+          43212.0,
+          43407.8
+        ],
+        [
+          1797436800,
+          43402.7,
+          43414.8,
+          42621.1,
+          42796.3
         ]
       ],
       "stale": false
     },
     "4h": {
       "candles": [
-        [
-          1789646400,
-          76385.7,
-          76689.3,
-          76102.9,
-          76406.9
-        ],
         [
           1789660800,
           76398.3,
@@ -9884,6 +9877,13 @@
           44540.5,
           43333.0,
           43922.1
+        ],
+        [
+          1797436800,
+          43922.1,
+          44380.6,
+          42621.1,
+          42796.3
         ]
       ],
       "stale": false

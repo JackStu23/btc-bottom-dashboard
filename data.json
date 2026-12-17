@@ -1,17 +1,17 @@
 {
   "meta": {
     "date": "17 December 2026",
-    "time_utc": "12:39 UTC",
-    "spot_price": "$45,799.00",
-    "monthly_change": "-29.47%",
+    "time_utc": "14:29 UTC",
+    "spot_price": "$45,247.00",
+    "monthly_change": "-30.47%",
     "score_delta_vs_prior": "Data Unavailable",
     "freshness": {
       "spot_price": {
-        "as_of": "2026-12-17T12:37:55+00:00",
+        "as_of": "2026-12-17T14:27:55+00:00",
         "status": "current"
       },
       "monthly_change": {
-        "as_of": "2026-12-17T12:37:55+00:00",
+        "as_of": "2026-12-17T14:27:55+00:00",
         "status": "current"
       }
     }
@@ -56,7 +56,7 @@
       }
     },
     "live_range": {
-      "as_of": "2026-12-17T12:39:42+00:00",
+      "as_of": "2026-12-17T14:29:18+00:00",
       "lower": 58.33,
       "upper": 58.33,
       "internal": {
@@ -811,7 +811,7 @@
       "name": "U.S. Spot Bitcoin ETF Flows",
       "trend": "down",
       "color": "red",
-      "value": "-$282M 1d · -$1.059B 7d · -$1.626B MTD",
+      "value": "-$282M 1d · -$1.064B 7d · -$1.630B MTD",
       "threshold": "Neutral/Pos",
       "status": "Threshold Not Met",
       "freshness": {
@@ -841,7 +841,7 @@
           177.1,
           -40.8,
           -197.2,
-          -289.0,
+          -293.2,
           -250.8,
           -281.6
         ],
@@ -918,7 +918,7 @@
           281059983985.0,
           280688207099.0,
           280500265758.0,
-          279795645937.0
+          279797413044.14
         ]
       }
     },
@@ -977,7 +977,7 @@
       "name": "Rates, Inflation & Risk Assets",
       "trend": "up",
       "color": "red",
-      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · CPI -0.1% m/m (Nov 2026) · Fed target 4.00–4.25% · Nasdaq -4.3% (30d window) · US10Y 4.90% (16 Dec) · Fed futures: 82% 25 bp hike (17 Dec) · US effective tariffs 6.56% (Oct 2026)",
+      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · CPI -0.1% m/m (Nov 2026) · Fed target 4.00–4.25% · Nasdaq -4.3% (30d window) · US10Y 4.90% (16 Dec) · Fed futures: 86% 25 bp hike (17 Dec) · US effective tariffs 6.56% (Oct 2026)",
       "threshold": "Pivot",
       "status": "Threshold Not Met",
       "freshness": {
@@ -1057,20 +1057,6 @@
   "price_chart": {
     "1h": {
       "candles": [
-        [
-          1794920400,
-          64924.4,
-          65064.0,
-          64752.2,
-          64995.4
-        ],
-        [
-          1794924000,
-          64997.2,
-          65100.0,
-          64809.8,
-          65088.5
-        ],
         [
           1794927600,
           65081.2,
@@ -6096,6 +6082,20 @@
           45800.0,
           45379.6,
           45707.3
+        ],
+        [
+          1797512400,
+          45707.4,
+          45882.0,
+          45520.1,
+          45548.4
+        ],
+        [
+          1797516000,
+          45548.4,
+          45579.1,
+          45402.6,
+          45508.9
         ]
       ],
       "stale": false

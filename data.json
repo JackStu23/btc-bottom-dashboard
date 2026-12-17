@@ -1,17 +1,17 @@
 {
   "meta": {
     "date": "17 December 2026",
-    "time_utc": "06:26 UTC",
-    "spot_price": "$44,967.00",
-    "monthly_change": "-30.59%",
+    "time_utc": "08:38 UTC",
+    "spot_price": "$45,129.00",
+    "monthly_change": "-30.24%",
     "score_delta_vs_prior": "Data Unavailable",
     "freshness": {
       "spot_price": {
-        "as_of": "2026-12-17T06:25:55+00:00",
+        "as_of": "2026-12-17T08:35:57+00:00",
         "status": "current"
       },
       "monthly_change": {
-        "as_of": "2026-12-17T06:25:55+00:00",
+        "as_of": "2026-12-17T08:35:57+00:00",
         "status": "current"
       }
     }
@@ -56,7 +56,7 @@
       }
     },
     "live_range": {
-      "as_of": "2026-12-17T06:26:47+00:00",
+      "as_of": "2026-12-17T08:38:15+00:00",
       "lower": 58.33,
       "upper": 58.33,
       "internal": {
@@ -227,19 +227,17 @@
       "name": "STH SOPR",
       "trend": "down",
       "color": "green",
-      "value": "0.9859",
+      "value": "0.9333",
       "threshold": "< 1.00",
       "status": "Triggered",
       "freshness": {
-        "as_of": "2026-12-14T00:00:00+00:00",
+        "as_of": "2026-12-16T00:00:00+00:00",
         "status": "current"
       },
       "source": "BGeometrics public daily reports",
       "trend_series": {
-        "as_of": "2026-12-14T00:00:00+00:00",
+        "as_of": "2026-12-16T00:00:00+00:00",
         "values": [
-          0.9898,
-          0.9895,
           0.9821,
           0.989,
           0.9901,
@@ -268,7 +266,9 @@
           0.9175,
           0.9959,
           0.9915,
-          0.9859
+          0.9859,
+          0.9746,
+          0.9333
         ],
         "positions": [
           0.0,
@@ -311,19 +311,17 @@
       "name": "LTH SOPR / Realized Loss",
       "trend": "down",
       "color": "green",
-      "value": "0.6728",
+      "value": "0.5421",
       "threshold": "< 1.00",
       "status": "Triggered",
       "freshness": {
-        "as_of": "2026-12-14T00:00:00+00:00",
+        "as_of": "2026-12-16T00:00:00+00:00",
         "status": "current"
       },
       "source": "BGeometrics public daily reports",
       "trend_series": {
-        "as_of": "2026-12-14T00:00:00+00:00",
+        "as_of": "2026-12-16T00:00:00+00:00",
         "values": [
-          1.0909,
-          0.7559,
           0.8486,
           0.8513,
           0.7195,
@@ -352,7 +350,9 @@
           0.6618,
           0.7496,
           0.6031,
-          0.6728
+          0.6728,
+          0.9573,
+          0.5421
         ],
         "positions": [
           0.0,
@@ -918,7 +918,7 @@
           281059983985.0,
           280688207099.0,
           280500265758.0,
-          279778057008.1
+          279779424706.67
         ]
       }
     },
@@ -977,7 +977,7 @@
       "name": "Rates, Inflation & Risk Assets",
       "trend": "up",
       "color": "red",
-      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · CPI -0.1% m/m (Nov 2026) · Fed target 4.00–4.25% · Nasdaq -4.3% (30d window) · US10Y 4.90% (16 Dec) · Fed futures: 80% 25 bp hike (17 Dec) · US effective tariffs 6.56% (Oct 2026)",
+      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · CPI -0.1% m/m (Nov 2026) · Fed target 4.00–4.25% · Nasdaq -4.3% (30d window) · US10Y 4.90% (16 Dec) · Fed futures: 82% 25 bp hike (17 Dec) · US effective tariffs 6.56% (Oct 2026)",
       "threshold": "Pivot",
       "status": "Threshold Not Met",
       "freshness": {
@@ -1057,20 +1057,6 @@
   "price_chart": {
     "1h": {
       "candles": [
-        [
-          1794898800,
-          64750.1,
-          64764.1,
-          64247.4,
-          64492.1
-        ],
-        [
-          1794902400,
-          64494.2,
-          64685.8,
-          64490.6,
-          64676.6
-        ],
         [
           1794906000,
           64674.2,
@@ -6096,19 +6082,26 @@
           45115.2,
           44895.0,
           45045.4
+        ],
+        [
+          1797490800,
+          45045.0,
+          45210.2,
+          44934.3,
+          45059.1
+        ],
+        [
+          1797494400,
+          45059.1,
+          45281.8,
+          45020.7,
+          45172.6
         ]
       ],
       "stale": false
     },
     "4h": {
       "candles": [
-        [
-          1789704000,
-          76354.7,
-          77530.3,
-          76231.0,
-          77303.0
-        ],
         [
           1789718400,
           77309.7,
@@ -9888,6 +9881,13 @@
           45322.1,
           43810.7,
           45047.7
+        ],
+        [
+          1797494400,
+          45047.7,
+          45281.8,
+          44872.0,
+          45172.6
         ]
       ],
       "stale": false

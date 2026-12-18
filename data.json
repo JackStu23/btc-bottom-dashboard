@@ -1,17 +1,17 @@
 {
   "meta": {
     "date": "18 December 2026",
-    "time_utc": "00:33 UTC",
-    "spot_price": "$45,350.00",
-    "monthly_change": "-30.11%",
+    "time_utc": "02:27 UTC",
+    "spot_price": "$44,566.00",
+    "monthly_change": "-30.65%",
     "score_delta_vs_prior": "Data Unavailable",
     "freshness": {
       "spot_price": {
-        "as_of": "2026-12-18T00:31:59+00:00",
+        "as_of": "2026-12-18T02:25:58+00:00",
         "status": "current"
       },
       "monthly_change": {
-        "as_of": "2026-12-18T00:31:59+00:00",
+        "as_of": "2026-12-18T02:25:58+00:00",
         "status": "current"
       }
     }
@@ -56,7 +56,7 @@
       }
     },
     "live_range": {
-      "as_of": "2026-12-18T00:33:15+00:00",
+      "as_of": "2026-12-18T02:27:24+00:00",
       "lower": 58.33,
       "upper": 58.33,
       "internal": {
@@ -100,21 +100,21 @@
     "structural": "$50,300",
     "structural_basis": "Coin Metrics · PriceUSD ÷ MVRV",
     "structural_rationale": "Coin Metrics daily BTC PriceUSD divided by MVRV for the same UTC day. Observation: 2026-12-16.",
-    "tail_risk": "$49,260",
+    "tail_risk": "$49,340",
     "tail_risk_basis": "Adler Insights · CVDD",
-    "tail_risk_rationale": "Published Adler Insights CVDD model reference for the dated UTC observation. Observation: 2026-12-16.",
+    "tail_risk_rationale": "Published Adler Insights CVDD model reference for the dated UTC observation. Observation: 2026-12-17.",
     "freshness": {
       "structural": {
         "as_of": "2026-12-16T00:00:00+00:00",
         "status": "current"
       },
       "tail_risk": {
-        "as_of": "2026-12-16T00:00:00+00:00",
+        "as_of": "2026-12-17T00:00:00+00:00",
         "status": "current"
       }
     },
     "structural_value_usd": 50300,
-    "tail_risk_value_usd": 49260
+    "tail_risk_value_usd": 49340
   },
   "triggers": {
     "etf": "Pending (Net Outflows)",
@@ -811,18 +811,17 @@
       "name": "U.S. Spot Bitcoin ETF Flows",
       "trend": "down",
       "color": "red",
-      "value": "-$282M 1d · -$1.064B 7d · -$1.630B MTD",
+      "value": "-$53M 1d · -$1.076B 7d · -$1.683B MTD",
       "threshold": "Neutral/Pos",
       "status": "Threshold Not Met",
       "freshness": {
-        "as_of": "2026-12-16T00:00:00+00:00",
+        "as_of": "2026-12-17T00:00:00+00:00",
         "status": "current"
       },
       "source": "Farside Investors · published 21bitcoin CSV",
       "trend_series": {
-        "as_of": "2026-12-16T00:00:00+00:00",
+        "as_of": "2026-12-17T00:00:00+00:00",
         "values": [
-          7.9,
           -239.9,
           -306.5,
           -582.3,
@@ -843,28 +842,29 @@
           -197.2,
           -293.2,
           -250.8,
-          -281.6
+          -281.6,
+          -53.0
         ],
         "positions": [
           0.0,
           0.033333333333333326,
           0.06666666666666665,
           0.09999999999999998,
-          0.1333333333333333,
+          0.19999999999999996,
           0.23333333333333328,
           0.2666666666666667,
-          0.30000000000000004,
-          0.3666666666666667,
+          0.33333333333333337,
+          0.43333333333333335,
           0.4666666666666667,
           0.5,
           0.5333333333333333,
           0.5666666666666667,
-          0.6,
+          0.6666666666666667,
           0.7,
           0.7333333333333334,
           0.7666666666666666,
           0.8,
-          0.8333333333333334,
+          0.9,
           0.9333333333333333,
           0.9666666666666667,
           1.0
@@ -877,18 +877,17 @@
       "name": "Total Stablecoin Market Cap",
       "trend": "down",
       "color": "red",
-      "value": "$279.85B (-2.01% / 30d)",
+      "value": "$279.98B (-1.90% / 30d)",
       "threshold": "Flat/Exp.",
       "status": "Threshold Not Met",
       "freshness": {
-        "as_of": "2026-12-17T00:00:00+00:00",
+        "as_of": "2026-12-18T00:00:00+00:00",
         "status": "current"
       },
       "source": "DefiLlama USD-pegged series",
       "trend_series": {
-        "as_of": "2026-12-17T00:00:00+00:00",
+        "as_of": "2026-12-18T00:00:00+00:00",
         "values": [
-          285592997279.0,
           285399804020.0,
           284387080424.0,
           282568589526.0,
@@ -918,7 +917,8 @@
           281059983985.0,
           280688207099.0,
           280500265758.0,
-          279845906185.7
+          279845906186.0,
+          279976371157.33
         ]
       }
     },
@@ -1057,20 +1057,6 @@
   "price_chart": {
     "1h": {
       "candles": [
-        [
-          1794963600,
-          64876.9,
-          64928.1,
-          64629.3,
-          64719.5
-        ],
-        [
-          1794967200,
-          64719.5,
-          64719.5,
-          64228.7,
-          64235.2
-        ],
         [
           1794970800,
           64233.2,
@@ -6096,6 +6082,20 @@
           45682.2,
           44467.2,
           44774.6
+        ],
+        [
+          1797555600,
+          44774.6,
+          45405.3,
+          44753.0,
+          45190.0
+        ],
+        [
+          1797559200,
+          45190.0,
+          45456.9,
+          45091.4,
+          45169.3
         ]
       ],
       "stale": false

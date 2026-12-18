@@ -1,17 +1,17 @@
 {
   "meta": {
     "date": "18 December 2026",
-    "time_utc": "19:54 UTC",
-    "spot_price": "$45,573.00",
-    "monthly_change": "-27.80%",
+    "time_utc": "23:32 UTC",
+    "spot_price": "$45,693.00",
+    "monthly_change": "-26.52%",
     "score_delta_vs_prior": "Data Unavailable",
     "freshness": {
       "spot_price": {
-        "as_of": "2026-12-18T19:52:46+00:00",
+        "as_of": "2026-12-18T23:30:53+00:00",
         "status": "current"
       },
       "monthly_change": {
-        "as_of": "2026-12-18T19:52:46+00:00",
+        "as_of": "2026-12-18T23:30:53+00:00",
         "status": "current"
       }
     }
@@ -56,7 +56,7 @@
       }
     },
     "live_range": {
-      "as_of": "2026-12-18T19:54:09+00:00",
+      "as_of": "2026-12-18T23:32:04+00:00",
       "lower": 58.33,
       "upper": 58.33,
       "internal": {
@@ -877,7 +877,7 @@
       "name": "Total Stablecoin Market Cap",
       "trend": "down",
       "color": "red",
-      "value": "$280.10B (-1.86% / 30d)",
+      "value": "$280.13B (-1.85% / 30d)",
       "threshold": "Flat/Exp.",
       "status": "Threshold Not Met",
       "freshness": {
@@ -918,7 +918,7 @@
           280688207099.0,
           280500265758.0,
           279845906186.0,
-          280104576510.6
+          280131404128.02
         ]
       }
     },
@@ -977,7 +977,7 @@
       "name": "Rates, Inflation & Risk Assets",
       "trend": "up",
       "color": "red",
-      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · CPI -0.1% m/m (Nov 2026) · Fed target 4.00–4.25% · Nasdaq +0.4% (30d window) · US10Y 4.99% (17 Dec) · Fed futures: 86% 25 bp hike (18 Dec) · US effective tariffs 6.56% (Oct 2026)",
+      "value": "PCE 3.8% / core 3.3% y/y (Oct 2026) · CPI -0.1% m/m (Nov 2026) · Fed target 4.00–4.25% · Nasdaq +0.4% (30d window) · US10Y 4.98% (18 Dec) · Fed futures: 84% 25 bp hike (18 Dec) · US effective tariffs 6.56% (Oct 2026)",
       "threshold": "Pivot",
       "status": "Threshold Not Met",
       "freshness": {
@@ -1057,34 +1057,6 @@
   "price_chart": {
     "1h": {
       "candles": [
-        [
-          1795032000,
-          63108.2,
-          63108.2,
-          62504.9,
-          62666.0
-        ],
-        [
-          1795035600,
-          62666.4,
-          62728.3,
-          62360.8,
-          62539.3
-        ],
-        [
-          1795039200,
-          62541.7,
-          62572.8,
-          62218.1,
-          62257.6
-        ],
-        [
-          1795042800,
-          62257.6,
-          62553.2,
-          62000.0,
-          62166.6
-        ],
         [
           1795046400,
           62164.5,
@@ -6096,19 +6068,40 @@
           45947.0,
           45614.8,
           45751.1
+        ],
+        [
+          1797624000,
+          45751.2,
+          45847.0,
+          45461.1,
+          45736.4
+        ],
+        [
+          1797627600,
+          45736.4,
+          45746.9,
+          45422.0,
+          45626.2
+        ],
+        [
+          1797631200,
+          45640.6,
+          46178.2,
+          45465.8,
+          45991.4
+        ],
+        [
+          1797634800,
+          45991.5,
+          46085.1,
+          45502.3,
+          45687.8
         ]
       ],
       "stale": false
     },
     "4h": {
       "candles": [
-        [
-          1789833600,
-          81283.2,
-          81915.0,
-          81152.7,
-          81608.6
-        ],
         [
           1789848000,
           81608.7,
@@ -9888,6 +9881,13 @@
           45475.0,
           43772.8,
           45323.9
+        ],
+        [
+          1797624000,
+          45323.9,
+          45947.0,
+          45000.0,
+          45736.4
         ]
       ],
       "stale": false
@@ -14308,8 +14308,8 @@
   },
   "macro_context": {
     "us10y": {
-      "as_of": "2026-12-17",
-      "value": 4.99,
+      "as_of": "2026-12-18",
+      "value": 4.98,
       "source": "U.S. Treasury",
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
       "status": "current"

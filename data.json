@@ -1,17 +1,17 @@
 {
   "meta": {
     "date": "23 December 2026",
-    "time_utc": "03:15 UTC",
-    "spot_price": "$47,251.00",
-    "monthly_change": "-21.93%",
+    "time_utc": "10:30 UTC",
+    "spot_price": "$47,195.00",
+    "monthly_change": "-23.10%",
     "score_delta_vs_prior": "Data Unavailable",
     "freshness": {
       "spot_price": {
-        "as_of": "2026-12-23T03:13:59+00:00",
+        "as_of": "2026-12-23T10:28:51+00:00",
         "status": "current"
       },
       "monthly_change": {
-        "as_of": "2026-12-23T03:13:59+00:00",
+        "as_of": "2026-12-23T10:28:51+00:00",
         "status": "current"
       }
     }
@@ -56,21 +56,21 @@
       }
     },
     "live_range": {
-      "as_of": "2026-12-23T03:15:12+00:00",
-      "lower": 42.5,
-      "upper": 42.5,
+      "as_of": "2026-12-23T10:30:17+00:00",
+      "lower": 36.25,
+      "upper": 51.25,
       "internal": {
-        "lower": 70.83,
-        "upper": 70.83
+        "lower": 60.42,
+        "upper": 60.42
       },
       "external": {
         "lower": 0.0,
-        "upper": 0.0
+        "upper": 37.5
       },
       "buckets": {
         "b1": {
-          "lower": 100.0,
-          "upper": 100.0
+          "lower": 75.0,
+          "upper": 75.0
         },
         "b2": {
           "lower": 50.0,
@@ -86,14 +86,14 @@
         },
         "b5": {
           "lower": 0.0,
-          "upper": 0.0
+          "upper": 100.0
         }
       },
-      "covered": 15,
+      "covered": 14,
       "total": 15,
-      "missing": [],
-      "phase_label": "Mid-Stage Bear / Distribution",
-      "delta_vs_prior": -5.0
+      "missing": [
+        "Rates, Inflation & Risk Assets"
+      ]
     }
   },
   "floors": {
@@ -227,18 +227,17 @@
       "name": "STH SOPR",
       "trend": "down",
       "color": "green",
-      "value": "0.9684",
+      "value": "0.9986",
       "threshold": "< 1.00",
       "status": "Triggered",
       "freshness": {
-        "as_of": "2026-12-21T00:00:00+00:00",
+        "as_of": "2026-12-22T00:00:00+00:00",
         "status": "current"
       },
       "source": "BGeometrics public daily reports",
       "trend_series": {
-        "as_of": "2026-12-21T00:00:00+00:00",
+        "as_of": "2026-12-22T00:00:00+00:00",
         "values": [
-          0.9867,
           0.9983,
           0.9946,
           0.9921,
@@ -268,7 +267,8 @@
           0.9829,
           0.9944,
           0.995,
-          0.9684
+          0.9684,
+          0.9986
         ],
         "positions": [
           0.0,
@@ -310,19 +310,18 @@
       "bucket": 1,
       "name": "LTH SOPR / Realized Loss",
       "trend": "down",
-      "color": "green",
-      "value": "0.5324",
+      "color": "red",
+      "value": "1.2763",
       "threshold": "< 1.00",
-      "status": "Triggered",
+      "status": "Threshold Not Met",
       "freshness": {
-        "as_of": "2026-12-21T00:00:00+00:00",
+        "as_of": "2026-12-22T00:00:00+00:00",
         "status": "current"
       },
       "source": "BGeometrics public daily reports",
       "trend_series": {
-        "as_of": "2026-12-21T00:00:00+00:00",
+        "as_of": "2026-12-22T00:00:00+00:00",
         "values": [
-          0.7738,
           0.8499,
           0.6696,
           0.715,
@@ -352,7 +351,8 @@
           0.9358,
           0.7668,
           3.0835,
-          0.5324
+          0.5324,
+          1.2763
         ],
         "positions": [
           0.0,
@@ -811,7 +811,7 @@
       "name": "U.S. Spot Bitcoin ETF Flows",
       "trend": "down",
       "color": "red",
-      "value": "-$86M 1d · -$0.661B 7d · -$2.009B MTD",
+      "value": "-$77M 1d · -$0.652B 7d · -$2.001B MTD",
       "threshold": "Neutral/Pos",
       "status": "Threshold Not Met",
       "freshness": {
@@ -842,7 +842,7 @@
           -89.4,
           12.6,
           -216.6,
-          -85.6
+          -77.3
         ],
         "positions": [
           0.033333333333333326,
@@ -875,7 +875,7 @@
       "name": "Total Stablecoin Market Cap",
       "trend": "down",
       "color": "red",
-      "value": "$278.53B (-1.19% / 30d)",
+      "value": "$278.51B (-1.19% / 30d)",
       "threshold": "Flat/Exp.",
       "status": "Threshold Not Met",
       "freshness": {
@@ -916,7 +916,7 @@
           279004693427.0,
           279076667504.0,
           278890347946.0,
-          278527698020.27
+          278506499977.78
         ]
       }
     },
@@ -980,7 +980,7 @@
       "status": "Threshold Not Met",
       "freshness": {
         "as_of": "2026-12-22T00:00:00+00:00",
-        "status": "current"
+        "status": "stale"
       },
       "source": "BEA release, Nasdaq via Yahoo Finance, Fed target via CDES · US10Y: U.S. Treasury · Tariffs: ETRX · Census imports, excluding HS 98/99 · CPI: BLS public API · CUSR0000SA0 · CDES Fed-funds-futures estimate",
       "trend_series": {
@@ -1053,55 +1053,6 @@
   "price_chart": {
     "1h": {
       "candles": [
-        [
-          1795406400,
-          60517.8,
-          61886.1,
-          60506.5,
-          61186.8
-        ],
-        [
-          1795410000,
-          61188.4,
-          61394.2,
-          60973.0,
-          61150.5
-        ],
-        [
-          1795413600,
-          61150.5,
-          61718.0,
-          61014.6,
-          61593.5
-        ],
-        [
-          1795417200,
-          61593.6,
-          61732.7,
-          61312.1,
-          61380.9
-        ],
-        [
-          1795420800,
-          61380.9,
-          61480.4,
-          61324.6,
-          61371.2
-        ],
-        [
-          1795424400,
-          61373.8,
-          61520.8,
-          61056.1,
-          61434.2
-        ],
-        [
-          1795428000,
-          61434.2,
-          61845.0,
-          61199.9,
-          61369.2
-        ],
         [
           1795431600,
           61369.2,
@@ -6092,26 +6043,61 @@
           47466.8,
           46639.2,
           47413.2
+        ],
+        [
+          1797998400,
+          47413.2,
+          47449.9,
+          46892.6,
+          46986.8
+        ],
+        [
+          1798002000,
+          46986.8,
+          47343.3,
+          46881.5,
+          47179.8
+        ],
+        [
+          1798005600,
+          47179.8,
+          47200.0,
+          46934.6,
+          47055.9
+        ],
+        [
+          1798009200,
+          47056.0,
+          47239.6,
+          47017.2,
+          47213.4
+        ],
+        [
+          1798012800,
+          47214.4,
+          47445.4,
+          47181.8,
+          47384.7
+        ],
+        [
+          1798016400,
+          47383.3,
+          47416.2,
+          47161.8,
+          47236.5
+        ],
+        [
+          1798020000,
+          47235.8,
+          47374.4,
+          47082.0,
+          47114.1
         ]
       ],
       "stale": false
     },
     "4h": {
       "candles": [
-        [
-          1790208000,
-          84500.0,
-          84650.0,
-          84200.8,
-          84384.6
-        ],
-        [
-          1790222400,
-          84384.5,
-          84473.6,
-          83730.1,
-          83923.3
-        ],
         [
           1790236800,
           83923.3,
@@ -9884,6 +9870,20 @@
           49500.0,
           45371.3,
           47965.6
+        ],
+        [
+          1797998400,
+          47961.0,
+          48079.8,
+          46639.2,
+          46986.8
+        ],
+        [
+          1798012800,
+          46986.8,
+          47445.4,
+          46881.5,
+          47384.7
         ]
       ],
       "stale": false

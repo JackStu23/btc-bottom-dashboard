@@ -1,17 +1,17 @@
 {
   "meta": {
     "date": "24 December 2026",
-    "time_utc": "17:21 UTC",
-    "spot_price": "$49,823.00",
-    "monthly_change": "-16.09%",
+    "time_utc": "22:05 UTC",
+    "spot_price": "$48,575.00",
+    "monthly_change": "-18.82%",
     "score_delta_vs_prior": "Data Unavailable",
     "freshness": {
       "spot_price": {
-        "as_of": "2026-12-24T17:20:52+00:00",
+        "as_of": "2026-12-24T22:02:51+00:00",
         "status": "current"
       },
       "monthly_change": {
-        "as_of": "2026-12-24T17:20:52+00:00",
+        "as_of": "2026-12-24T22:02:51+00:00",
         "status": "current"
       }
     }
@@ -56,7 +56,7 @@
       }
     },
     "live_range": {
-      "as_of": "2026-12-24T17:21:47+00:00",
+      "as_of": "2026-12-24T22:05:19+00:00",
       "lower": 55.83,
       "upper": 55.83,
       "internal": {
@@ -877,7 +877,7 @@
       "name": "Total Stablecoin Market Cap",
       "trend": "down",
       "color": "red",
-      "value": "$278.22B (-1.47% / 30d)",
+      "value": "$278.26B (-1.45% / 30d)",
       "threshold": "Flat/Exp.",
       "status": "Threshold Not Met",
       "freshness": {
@@ -918,7 +918,7 @@
           279072860443.0,
           278886558019.0,
           278512889264.0,
-          278221472762.25
+          278255154391.16
         ]
       }
     },
@@ -977,7 +977,7 @@
       "name": "Rates, Inflation & Risk Assets",
       "trend": "up",
       "color": "red",
-      "value": "PCE 3.8% / core 3.4% y/y (Nov 2026) · CPI -0.1% m/m (Nov 2026) · Fed target 4.00–4.25% · Nasdaq +3.9% (30d window) · US10Y 5.03% (23 Dec) · Fed futures: 86% 25 bp hike (24 Dec) · US effective tariffs 6.56% (Oct 2026)",
+      "value": "PCE 3.8% / core 3.4% y/y (Nov 2026) · CPI -0.1% m/m (Nov 2026) · Fed target 4.00–4.25% · Nasdaq +3.9% (30d window) · US10Y 5.04% (24 Dec) · Fed futures: 86% 25 bp hike (24 Dec) · US effective tariffs 6.56% (Oct 2026)",
       "threshold": "Pivot",
       "status": "Threshold Not Met",
       "freshness": {
@@ -1057,41 +1057,6 @@
   "price_chart": {
     "1h": {
       "candles": [
-        [
-          1795543200,
-          59342.5,
-          60081.2,
-          59197.4,
-          60040.1
-        ],
-        [
-          1795546800,
-          60037.8,
-          60209.2,
-          59810.0,
-          59810.4
-        ],
-        [
-          1795550400,
-          59810.1,
-          59997.0,
-          59600.1,
-          59602.0
-        ],
-        [
-          1795554000,
-          59602.0,
-          59822.2,
-          59397.2,
-          59697.7
-        ],
-        [
-          1795557600,
-          59697.8,
-          59886.7,
-          59622.7,
-          59823.1
-        ],
         [
           1795561200,
           59819.9,
@@ -6096,19 +6061,47 @@
           49918.9,
           49321.9,
           49757.3
+        ],
+        [
+          1798135200,
+          49757.3,
+          49854.6,
+          49411.0,
+          49577.2
+        ],
+        [
+          1798138800,
+          49575.5,
+          49581.3,
+          48424.0,
+          48658.4
+        ],
+        [
+          1798142400,
+          48658.4,
+          48686.9,
+          48268.1,
+          48350.7
+        ],
+        [
+          1798146000,
+          48346.1,
+          48621.6,
+          48172.3,
+          48569.5
+        ],
+        [
+          1798149600,
+          48569.6,
+          48583.8,
+          48387.9,
+          48569.9
         ]
       ],
       "stale": false
     },
     "4h": {
       "candles": [
-        [
-          1790352000,
-          84574.5,
-          84684.9,
-          83163.6,
-          83777.5
-        ],
         [
           1790366400,
           83777.6,
@@ -9888,6 +9881,13 @@
           49858.2,
           48114.8,
           49337.7
+        ],
+        [
+          1798142400,
+          49337.5,
+          49918.9,
+          48268.1,
+          48350.7
         ]
       ],
       "stale": false
@@ -14308,8 +14308,8 @@
   },
   "macro_context": {
     "us10y": {
-      "as_of": "2026-12-23",
-      "value": 5.03,
+      "as_of": "2026-12-24",
+      "value": 5.04,
       "source": "U.S. Treasury",
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
       "status": "current"

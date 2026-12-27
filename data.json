@@ -1,17 +1,17 @@
 {
   "meta": {
-    "date": "26 December 2026",
-    "time_utc": "23:05 UTC",
-    "spot_price": "$49,257.00",
-    "monthly_change": "-18.55%",
+    "date": "27 December 2026",
+    "time_utc": "02:40 UTC",
+    "spot_price": "$49,132.00",
+    "monthly_change": "-19.00%",
     "score_delta_vs_prior": "Data Unavailable",
     "freshness": {
       "spot_price": {
-        "as_of": "2026-12-26T23:03:55+00:00",
+        "as_of": "2026-12-27T02:39:48+00:00",
         "status": "current"
       },
       "monthly_change": {
-        "as_of": "2026-12-26T23:03:55+00:00",
+        "as_of": "2026-12-27T02:39:48+00:00",
         "status": "current"
       }
     }
@@ -56,16 +56,16 @@
       }
     },
     "live_range": {
-      "as_of": "2026-12-26T23:05:42+00:00",
-      "lower": 54.79,
-      "upper": 54.79,
+      "as_of": "2026-12-27T02:40:45+00:00",
+      "lower": 46.46,
+      "upper": 46.46,
       "internal": {
         "lower": 63.54,
         "upper": 63.54
       },
       "external": {
-        "lower": 41.67,
-        "upper": 41.67
+        "lower": 20.83,
+        "upper": 20.83
       },
       "buckets": {
         "b1": {
@@ -81,8 +81,8 @@
           "upper": 50.0
         },
         "b4": {
-          "lower": 66.67,
-          "upper": 66.67
+          "lower": 33.33,
+          "upper": 33.33
         },
         "b5": {
           "lower": 0.0,
@@ -93,28 +93,28 @@
       "total": 15,
       "missing": [],
       "phase_label": "Late-Stage Bear Market — Value Without Liquidity",
-      "delta_vs_prior": 0.0
+      "delta_vs_prior": -8.33
     }
   },
   "floors": {
     "structural": "$49,442",
     "structural_basis": "Coin Metrics · PriceUSD ÷ MVRV",
     "structural_rationale": "Coin Metrics daily BTC PriceUSD divided by MVRV for the same UTC day. Observation: 2026-12-25.",
-    "tail_risk": "$42,761",
+    "tail_risk": "$42,320",
     "tail_risk_basis": "Adler Insights · CVDD",
-    "tail_risk_rationale": "Published Adler Insights CVDD model reference for the dated UTC observation. Observation: 2026-12-24.",
+    "tail_risk_rationale": "Published Adler Insights CVDD model reference for the dated UTC observation. Observation: 2026-12-25.",
     "freshness": {
       "structural": {
         "as_of": "2026-12-25T00:00:00+00:00",
         "status": "current"
       },
       "tail_risk": {
-        "as_of": "2026-12-24T00:00:00+00:00",
+        "as_of": "2026-12-25T00:00:00+00:00",
         "status": "current"
       }
     },
     "structural_value_usd": 49442,
-    "tail_risk_value_usd": 42761
+    "tail_risk_value_usd": 42320
   },
   "triggers": {
     "etf": "Pending (Net Outflows)",
@@ -395,18 +395,17 @@
       "name": "Puell Multiple",
       "trend": "down",
       "color": "ochre",
-      "value": "0.61×",
+      "value": "0.69×",
       "threshold": "< 0.50",
       "status": "Near Trigger",
       "freshness": {
-        "as_of": "2026-12-25T00:00:00+00:00",
+        "as_of": "2026-12-26T00:00:00+00:00",
         "status": "current"
       },
       "source": "Coin Metrics issuance",
       "trend_series": {
-        "as_of": "2026-12-25T00:00:00+00:00",
+        "as_of": "2026-12-26T00:00:00+00:00",
         "values": [
-          0.8940420602620341,
           0.7574824699648814,
           0.7618703475041071,
           0.7293580400042577,
@@ -436,7 +435,8 @@
           0.6188666652025899,
           0.5330731903395626,
           0.5976082900336953,
-          0.6067621378505635
+          0.6067621378505635,
+          0.6914507136618342
         ]
       }
     },
@@ -445,18 +445,17 @@
       "name": "Hash Ribbons",
       "trend": "down",
       "color": "green",
-      "value": "0.961×",
+      "value": "0.966×",
       "threshold": "< 1.00",
       "status": "Triggered",
       "freshness": {
-        "as_of": "2026-12-25T00:00:00+00:00",
+        "as_of": "2026-12-26T00:00:00+00:00",
         "status": "current"
       },
       "source": "Coin Metrics HashRate · 30D / 60D SMA",
       "trend_series": {
-        "as_of": "2026-12-25T00:00:00+00:00",
+        "as_of": "2026-12-26T00:00:00+00:00",
         "values": [
-          0.9918759525953522,
           0.9862761899084079,
           0.9871102637503802,
           0.9881481898127277,
@@ -486,7 +485,8 @@
           0.972135116608446,
           0.9643800211667827,
           0.9646295127319988,
-          0.9614257391076858
+          0.9614257391076858,
+          0.9657929786350273
         ]
       }
     },
@@ -495,18 +495,17 @@
       "name": "Est. Production Cost & Ratio",
       "trend": "flat",
       "color": "green",
-      "value": "$50,338 · 0.99× close/cost",
+      "value": "$51,504 · 0.96× close/cost",
       "threshold": "< 1.00x",
       "status": "Triggered",
       "freshness": {
-        "as_of": "2026-12-25T00:00:00+00:00",
+        "as_of": "2026-12-26T00:00:00+00:00",
         "status": "current"
       },
       "source": "BTCBTFD all-in cost model · Kraken BTC/USD daily close",
       "trend_series": {
-        "as_of": "2026-12-25T00:00:00+00:00",
+        "as_of": "2026-12-26T00:00:00+00:00",
         "values": [
-          1.0535763032706618,
           0.9340653115991181,
           1.0909726926807666,
           1.012016480889592,
@@ -536,7 +535,8 @@
           1.0055462708177325,
           0.8741937889598907,
           1.0374609672578643,
-          0.9905880457620692
+          0.9905880457620692,
+          0.9571765809575882
         ],
         "positions": [
           0.0,
@@ -579,18 +579,17 @@
       "name": "Mayer Multiple",
       "trend": "down",
       "color": "green",
-      "value": "0.729×",
+      "value": "0.721×",
       "threshold": "< 0.80",
       "status": "Triggered",
       "freshness": {
-        "as_of": "2026-12-25T00:00:00+00:00",
+        "as_of": "2026-12-26T00:00:00+00:00",
         "status": "current"
       },
       "source": "Kraken BTC/USD",
       "trend_series": {
-        "as_of": "2026-12-25T00:00:00+00:00",
+        "as_of": "2026-12-26T00:00:00+00:00",
         "values": [
-          0.8381204630141927,
           0.841199170997683,
           0.8336302824206888,
           0.8273229963004465,
@@ -620,7 +619,8 @@
           0.6986887401283227,
           0.6853817951743316,
           0.7178846563718536,
-          0.7285373401740136
+          0.7285373401740136,
+          0.7209117776752246
         ]
       }
     },
@@ -629,17 +629,16 @@
       "name": "Crypto Fear & Greed Index",
       "trend": "down",
       "color": "green",
-      "value": "15",
+      "value": "16",
       "threshold": "10–20",
       "status": "Triggered",
       "freshness": {
-        "as_of": "2026-12-26T00:00:00+00:00",
+        "as_of": "2026-12-27T00:00:00+00:00",
         "status": "current"
       },
       "trend_series": {
-        "as_of": "2026-12-26T00:00:00+00:00",
+        "as_of": "2026-12-27T00:00:00+00:00",
         "values": [
-          11,
           12,
           10,
           11,
@@ -669,7 +668,8 @@
           10,
           13,
           15,
-          15
+          15,
+          16
         ]
       },
       "source": "Alternative.me"
@@ -679,18 +679,17 @@
       "name": "Cycle Clock",
       "trend": "up",
       "color": "red",
-      "value": "446d / 63.7w",
+      "value": "447d / 63.9w",
       "threshold": "55–60w",
       "status": "Threshold Not Met",
       "freshness": {
-        "as_of": "2026-12-26T00:00:00+00:00",
+        "as_of": "2026-12-27T00:00:00+00:00",
         "status": "current"
       },
       "source": "Cycle high on 2025-10-06",
       "trend_series": {
-        "as_of": "2026-12-26T00:00:00+00:00",
+        "as_of": "2026-12-27T00:00:00+00:00",
         "values": [
-          416,
           417,
           418,
           419,
@@ -720,7 +719,8 @@
           443,
           444,
           445,
-          446
+          446,
+          447
         ]
       }
     },
@@ -729,18 +729,17 @@
       "name": "Futures Open Interest",
       "trend": "down",
       "color": "red",
-      "value": "$22.8B (-5.0% / 29d)",
+      "value": "$22.2B (-6.3% / 29d)",
       "threshold": "Deleveraged",
       "status": "Threshold Not Met",
       "freshness": {
-        "as_of": "2026-12-25T00:00:00+00:00",
+        "as_of": "2026-12-26T00:00:00+00:00",
         "status": "current"
       },
       "source": "Liqwall · covered BTC futures exchanges, USD",
       "trend_series": {
-        "as_of": "2026-12-25T00:00:00+00:00",
+        "as_of": "2026-12-26T00:00:00+00:00",
         "values": [
-          24.0,
           23.7,
           23.9,
           23.7,
@@ -769,7 +768,8 @@
           21.2,
           21.4,
           22.1,
-          22.8
+          22.8,
+          22.2
         ],
         "positions": [
           0.033333333333333326,
@@ -877,18 +877,17 @@
       "name": "Total Stablecoin Market Cap",
       "trend": "down",
       "color": "red",
-      "value": "$278.94B (-0.85% / 30d)",
+      "value": "$279.06B (-0.71% / 30d)",
       "threshold": "Flat/Exp.",
       "status": "Threshold Not Met",
       "freshness": {
-        "as_of": "2026-12-26T00:00:00+00:00",
+        "as_of": "2026-12-27T00:00:00+00:00",
         "status": "current"
       },
       "source": "DefiLlama USD-pegged series",
       "trend_series": {
-        "as_of": "2026-12-26T00:00:00+00:00",
+        "as_of": "2026-12-27T00:00:00+00:00",
         "values": [
-          281339492145.0,
           281052483181.0,
           281317315835.0,
           280749668961.0,
@@ -918,7 +917,8 @@
           278512889264.0,
           278251338979.0,
           278813189288.0,
-          278937049721.16
+          278941145093.0,
+          279062467061.53
         ]
       }
     },
@@ -926,19 +926,18 @@
       "bucket": 4,
       "name": "Exchange BTC Netflow",
       "trend": "down",
-      "color": "green",
-      "value": "-2,993.30 BTC",
+      "color": "red",
+      "value": "+258.44 BTC",
       "threshold": "Net Outflow",
-      "status": "Triggered",
+      "status": "Threshold Not Met",
       "freshness": {
-        "as_of": "2026-12-25T00:00:00+00:00",
+        "as_of": "2026-12-26T00:00:00+00:00",
         "status": "current"
       },
       "source": "Coin Metrics",
       "trend_series": {
-        "as_of": "2026-12-25T00:00:00+00:00",
+        "as_of": "2026-12-26T00:00:00+00:00",
         "values": [
-          2340.2390434900008,
           -2869.0553603099997,
           -1223.7422446700002,
           3775.196381079997,
@@ -968,7 +967,8 @@
           1171.1148450699984,
           -52476.627681080005,
           -38900.356809799996,
-          -2993.302779399999
+          -2993.302779399999,
+          258.4366694500004
         ]
       }
     },
@@ -1057,27 +1057,6 @@
   "price_chart": {
     "1h": {
       "candles": [
-        [
-          1795737600,
-          60466.5,
-          60513.3,
-          60325.0,
-          60499.2
-        ],
-        [
-          1795741200,
-          60498.0,
-          60672.7,
-          60393.5,
-          60614.7
-        ],
-        [
-          1795744800,
-          60614.7,
-          60790.1,
-          60537.5,
-          60648.1
-        ],
         [
           1795748400,
           60648.2,
@@ -6096,19 +6075,33 @@
           49378.1,
           48908.4,
           49222.5
+        ],
+        [
+          1798329600,
+          49222.5,
+          49319.6,
+          49198.2,
+          49298.1
+        ],
+        [
+          1798333200,
+          49298.1,
+          49419.7,
+          49188.5,
+          49191.5
+        ],
+        [
+          1798336800,
+          49191.6,
+          49313.3,
+          49130.3,
+          49245.3
         ]
       ],
       "stale": false
     },
     "4h": {
       "candles": [
-        [
-          1790539200,
-          84450.2,
-          84828.3,
-          84314.9,
-          84716.5
-        ],
         [
           1790553600,
           84716.5,
@@ -9888,19 +9881,19 @@
           49687.3,
           49228.8,
           49457.6
+        ],
+        [
+          1798329600,
+          49457.6,
+          49457.6,
+          48908.4,
+          49298.1
         ]
       ],
       "stale": false
     },
     "1d": {
       "candles": [
-        [
-          1766707200,
-          87613.7,
-          88547.9,
-          86944.9,
-          87198.0
-        ],
         [
           1766793600,
           87183.0,
@@ -12455,6 +12448,13 @@
           51340.0,
           49081.9,
           49864.7
+        ],
+        [
+          1798329600,
+          49864.8,
+          50085.4,
+          48627.7,
+          49298.1
         ]
       ],
       "stale": false

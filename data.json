@@ -1,17 +1,17 @@
 {
   "meta": {
     "date": "1 January 2027",
-    "time_utc": "02:36 UTC",
-    "spot_price": "$49,183.00",
-    "monthly_change": "-17.53%",
+    "time_utc": "10:14 UTC",
+    "spot_price": "$49,487.00",
+    "monthly_change": "-17.03%",
     "score_delta_vs_prior": "Data Unavailable",
     "freshness": {
       "spot_price": {
-        "as_of": "2027-01-01T02:34:55+00:00",
+        "as_of": "2027-01-01T10:12:52+00:00",
         "status": "current"
       },
       "monthly_change": {
-        "as_of": "2027-01-01T02:34:55+00:00",
+        "as_of": "2027-01-01T10:12:52+00:00",
         "status": "current"
       }
     }
@@ -56,12 +56,12 @@
       }
     },
     "live_range": {
-      "as_of": "2027-01-01T02:36:50+00:00",
-      "lower": 57.92,
-      "upper": 57.92,
+      "as_of": "2027-01-01T10:14:35+00:00",
+      "lower": 61.04,
+      "upper": 61.04,
       "internal": {
-        "lower": 68.75,
-        "upper": 68.75
+        "lower": 73.96,
+        "upper": 73.96
       },
       "external": {
         "lower": 41.67,
@@ -69,8 +69,8 @@
       },
       "buckets": {
         "b1": {
-          "lower": 75.0,
-          "upper": 75.0
+          "lower": 87.5,
+          "upper": 87.5
         },
         "b2": {
           "lower": 83.33,
@@ -92,20 +92,20 @@
       "covered": 15,
       "total": 15,
       "missing": [],
-      "phase_label": "Late-Stage Bear Market — Value Without Liquidity",
-      "delta_vs_prior": 0.0
+      "phase_label": "Late-Stage Bear Market — Transitioning to Recovery",
+      "delta_vs_prior": 3.12
     }
   },
   "floors": {
-    "structural": "$49,295",
+    "structural": "$49,264",
     "structural_basis": "Coin Metrics · PriceUSD ÷ MVRV",
-    "structural_rationale": "Coin Metrics daily BTC PriceUSD divided by MVRV for the same UTC day. Observation: 2026-12-30.",
+    "structural_rationale": "Coin Metrics daily BTC PriceUSD divided by MVRV for the same UTC day. Observation: 2026-12-31.",
     "tail_risk": "$42,345",
     "tail_risk_basis": "Adler Insights · CVDD",
     "tail_risk_rationale": "Published Adler Insights CVDD model reference for the dated UTC observation. Observation: 2026-12-31.",
     "freshness": {
       "structural": {
-        "as_of": "2026-12-30T00:00:00+00:00",
+        "as_of": "2026-12-31T00:00:00+00:00",
         "status": "current"
       },
       "tail_risk": {
@@ -113,7 +113,7 @@
         "status": "current"
       }
     },
-    "structural_value_usd": 49295,
+    "structural_value_usd": 49264,
     "tail_risk_value_usd": 42345
   },
   "triggers": {
@@ -126,19 +126,18 @@
       "bucket": 1,
       "name": "MVRV Ratio",
       "trend": "down",
-      "color": "ochre",
-      "value": "1.011",
+      "color": "green",
+      "value": "1.000",
       "threshold": "< 1.00",
-      "status": "Near Trigger",
+      "status": "Triggered",
       "freshness": {
-        "as_of": "2026-12-30T00:00:00+00:00",
+        "as_of": "2026-12-31T00:00:00+00:00",
         "status": "current"
       },
       "source": "Coin Metrics MVRV (CapMVRVCur)",
       "trend_series": {
-        "as_of": "2026-12-30T00:00:00+00:00",
+        "as_of": "2026-12-31T00:00:00+00:00",
         "values": [
-          1.1263540218247103,
           1.1277365338009064,
           1.1157941007953422,
           1.0106494025130808,
@@ -168,7 +167,8 @@
           0.9945831856230829,
           0.9920680683286619,
           0.9746128537821435,
-          1.0113413241473221
+          1.0113413241473221,
+          0.9999745828576848
         ]
       }
     },
@@ -176,19 +176,18 @@
       "bucket": 1,
       "name": "NUPL",
       "trend": "down",
-      "color": "ochre",
-      "value": "0.0112",
+      "color": "green",
+      "value": "-0.0000",
       "threshold": "< 0.00",
-      "status": "Near Trigger",
+      "status": "Triggered",
       "freshness": {
-        "as_of": "2026-12-30T00:00:00+00:00",
+        "as_of": "2026-12-31T00:00:00+00:00",
         "status": "current"
       },
       "source": "Derived from Coin Metrics MVRV (1 − 1 / MVRV)",
       "trend_series": {
-        "as_of": "2026-12-30T00:00:00+00:00",
+        "as_of": "2026-12-31T00:00:00+00:00",
         "values": [
-          0.11217966942579471,
           0.11326806392481148,
           0.10377730148672037,
           0.010537187759276367,
@@ -218,7 +217,8 @@
           -0.005446316060052414,
           -0.00799535024315512,
           -0.026048441819064516,
-          0.01121414093988915
+          0.01121414093988915,
+          -2.5417788362736005e-05
         ]
       }
     },
@@ -226,19 +226,18 @@
       "bucket": 1,
       "name": "STH SOPR",
       "trend": "down",
-      "color": "green",
-      "value": "0.9970",
+      "color": "ochre",
+      "value": "1.0003",
       "threshold": "< 1.00",
-      "status": "Triggered",
+      "status": "Near Trigger",
       "freshness": {
-        "as_of": "2026-12-30T00:00:00+00:00",
+        "as_of": "2026-12-31T00:00:00+00:00",
         "status": "current"
       },
       "source": "BGeometrics public daily reports",
       "trend_series": {
-        "as_of": "2026-12-30T00:00:00+00:00",
+        "as_of": "2026-12-31T00:00:00+00:00",
         "values": [
-          0.9838,
           0.996,
           0.9894,
           0.9655,
@@ -268,7 +267,8 @@
           1.0001,
           0.9916,
           0.9918,
-          0.997
+          0.997,
+          1.0003
         ],
         "positions": [
           0.0,
@@ -311,18 +311,17 @@
       "name": "LTH SOPR / Realized Loss",
       "trend": "down",
       "color": "green",
-      "value": "0.7680",
+      "value": "0.6685",
       "threshold": "< 1.00",
       "status": "Triggered",
       "freshness": {
-        "as_of": "2026-12-30T00:00:00+00:00",
+        "as_of": "2026-12-31T00:00:00+00:00",
         "status": "current"
       },
       "source": "BGeometrics public daily reports",
       "trend_series": {
-        "as_of": "2026-12-30T00:00:00+00:00",
+        "as_of": "2026-12-31T00:00:00+00:00",
         "values": [
-          0.7761,
           0.7301,
           0.8989,
           0.7048,
@@ -352,7 +351,8 @@
           0.7526,
           0.5607,
           0.8123,
-          0.768
+          0.768,
+          0.6685
         ],
         "positions": [
           0.0,
@@ -877,7 +877,7 @@
       "name": "Total Stablecoin Market Cap",
       "trend": "down",
       "color": "red",
-      "value": "$278.10B (-0.87% / 30d)",
+      "value": "$278.14B (-0.85% / 30d)",
       "threshold": "Flat/Exp.",
       "status": "Threshold Not Met",
       "freshness": {
@@ -918,7 +918,7 @@
           278698626818.0,
           278624635535.0,
           278618475056.0,
-          278097948079.37
+          278144432103.53
         ]
       }
     },
@@ -1009,7 +1009,7 @@
           25090.630859375,
           24936.330078125,
           24729.8203125,
-          24493.16796875
+          24493.169921875
         ],
         "positions": [
           0.0,
@@ -1057,62 +1057,6 @@
   "price_chart": {
     "1h": {
       "candles": [
-        [
-          1796180400,
-          59643.8,
-          60065.8,
-          59537.8,
-          59725.6
-        ],
-        [
-          1796184000,
-          59725.6,
-          59894.0,
-          59452.7,
-          59787.3
-        ],
-        [
-          1796187600,
-          59787.5,
-          60207.0,
-          59754.6,
-          60073.8
-        ],
-        [
-          1796191200,
-          60079.9,
-          60184.7,
-          59733.6,
-          59850.5
-        ],
-        [
-          1796194800,
-          59850.5,
-          59913.1,
-          59671.4,
-          59815.7
-        ],
-        [
-          1796198400,
-          59815.7,
-          60160.5,
-          59614.4,
-          60120.4
-        ],
-        [
-          1796202000,
-          60122.2,
-          60682.3,
-          59900.7,
-          60010.7
-        ],
-        [
-          1796205600,
-          60010.7,
-          60016.5,
-          59581.8,
-          59636.5
-        ],
         [
           1796209200,
           59643.5,
@@ -6096,26 +6040,68 @@
           49306.3,
           49053.4,
           49184.3
+        ],
+        [
+          1798772400,
+          49176.6,
+          49401.7,
+          49119.5,
+          49314.9
+        ],
+        [
+          1798776000,
+          49314.9,
+          49397.4,
+          49153.7,
+          49161.2
+        ],
+        [
+          1798779600,
+          49161.3,
+          49207.5,
+          49041.7,
+          49085.2
+        ],
+        [
+          1798783200,
+          49085.2,
+          49160.9,
+          49059.6,
+          49105.0
+        ],
+        [
+          1798786800,
+          49105.0,
+          49388.0,
+          49100.1,
+          49328.0
+        ],
+        [
+          1798790400,
+          49328.0,
+          49389.0,
+          49249.7,
+          49352.3
+        ],
+        [
+          1798794000,
+          49352.3,
+          49389.0,
+          49302.4,
+          49329.2
+        ],
+        [
+          1798797600,
+          49325.7,
+          49538.4,
+          49325.6,
+          49435.6
         ]
       ],
       "stale": false
     },
     "4h": {
       "candles": [
-        [
-          1790985600,
-          84300.1,
-          84560.6,
-          84205.8,
-          84503.7
-        ],
-        [
-          1791000000,
-          84503.7,
-          84707.3,
-          84431.7,
-          84684.3
-        ],
         [
           1791014400,
           84684.4,
@@ -9888,6 +9874,20 @@
           49667.2,
           49100.0,
           49331.0
+        ],
+        [
+          1798776000,
+          49331.0,
+          49433.7,
+          49053.4,
+          49161.2
+        ],
+        [
+          1798790400,
+          49161.3,
+          49389.0,
+          49041.7,
+          49352.3
         ]
       ],
       "stale": false
